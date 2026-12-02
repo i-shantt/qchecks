@@ -244,3 +244,36 @@ def test_q7_hard_pool():
     hp = short.q7_hard_pool()
     assert len({i["id"] for i in hp}) == 60 and hp[1]["gold"] == hp[1]["prompt"].split("'")[1][::-1]
     assert hp[0]["gold"] == str(hp[0]["prompt"].split("'")[3].count(hp[0]["prompt"].split("'")[1]))
+
+
+def test_q5_retries_once_on_model_refusal():
+    from qchecks import suite
+    man = json.loads((ROOT / "validation" / "manifest.anthropic.json").read_text())
+    L = M.listings(man, ["anthropic/claude-haiku-5-5"], base_url_override="http://h/v1",
+                   overlay={"*": {"context_cap": 4000}})[0]
+    seen = {"probes": 0}
+
+    def make(refuse_n):
+        def handler(req):
+            body = json.loads(req.content)
+            text = body["messages"][0]["content"][0]["text"]
+            pt = len(text) // 4
+            if "catalogue numbers for three folders" in text:
+                seen["probes"] += 1
+                if seen["probes"] <= refuse_n:
+                    return httpx.Response(200, json={"content": [], "stop_reason": "refusal",
+                                                     "usage": {"input_tokens": pt, "output_tokens": 0}})
+                import re
+                codes = re.findall(r"The catalogue number of the (\w+) folder is (\d+)\.", text)
+                ans = ", ".join(f"{v}: {c}" for v, c in codes)
+                return httpx.Response(200, json={"content": [{"type": "text", "text": ans}], "stop_reason": "end_turn",
+                                                 "usage": {"input_tokens": pt, "output_tokens": 9}})
+            return httpx.Response(200, json={"content": [{"type": "text", "text": "OK"}], "stop_reason": "end_turn",
+                                             "usage": {"input_tokens": pt, "output_tokens": 1}})
+        return handler
+
+    sr = suite.run(L, only=["Q5"], client=ChatClient(L.endpoint, transport=httpx.MockTransport(make(1))))
+    assert sr.results[0].status == "PASS" and sr.results[0].metrics["refused_first_probe"]
+    seen["probes"] = 0
+    sr = suite.run(L, only=["Q5"], client=ChatClient(L.endpoint, transport=httpx.MockTransport(make(2))))
+    assert sr.results[0].status == "ERROR"

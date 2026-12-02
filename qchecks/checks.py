@@ -381,6 +381,19 @@ def run_q5(ctx: Ctx) -> CheckResult:
     hay, q, codes = ctxpool.build(n_chars, seed)
     est = int((len(hay) + len(q)) * tpc)
     rep = ctx.client.chat([{"role": "user", "content": hay + q}], temperature=0, max_tokens=64, think=False)
+    refused = []
+    if rep.ok and rep.finish_reason == "refusal":
+        # Amendment 7: the model's own safety classifier declined this haystack (stop_reason "refusal").
+        # That says nothing about context handling, so retry once with a fresh haystack.
+        refused.append(rep.prompt_tokens)
+        hay, q, codes = ctxpool.build(n_chars, seed + 7919)
+        est = int((len(hay) + len(q)) * tpc)
+        rep = ctx.client.chat([{"role": "user", "content": hay + q}], temperature=0, max_tokens=64, think=False)
+        if rep.ok and rep.finish_reason == "refusal":
+            r.status = ERROR
+            r.metrics = {"probe_tokens_est": est, "refusals": 2, "declared": L.context_length}
+            r.summary = "inconclusive: the model declined two different haystacks (stop_reason refusal)"
+            return m.fill(r)
     if not rep.ok:
         r.status = FAIL
         r.metrics = {"probe_tokens_est": est, "http_status": rep.status, "declared": L.context_length}
@@ -391,8 +404,8 @@ def run_q5(ctx: Ctx) -> CheckResult:
     fail = ratio < t["q5_min_prompt_token_ratio"] or len(found) < t["q5_min_needles"]
     r.status = _decide(fail, "required")
     r.metrics = {"probe_tokens_est": est, "prompt_tokens_reported": rep.prompt_tokens, "ratio": round(ratio, 3),
-                 "needles_found": len(found), "declared": L.context_length}
-    r.summary = (f"~{est:,}-token probe: billed {rep.prompt_tokens} prompt tokens ({ratio:.0%} of size sent), "
+                 "needles_found": len(found), "declared": L.context_length, "refused_first_probe": bool(refused)}
+    r.summary = (("first probe declined by the model, retried; " if refused else "") + f"~{est:,}-token probe: billed {rep.prompt_tokens} prompt tokens ({ratio:.0%} of size sent), "
                  f"{len(found)}/3 facts recalled")
     r.items = [{"answer": rep.text[:200], "codes": codes, "finish_reason": rep.finish_reason}]
     return m.fill(r)

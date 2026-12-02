@@ -1,0 +1,882 @@
+{
+ "configs": {
+  "clean": {
+   "split": "dev",
+   "kind": "clean",
+   "fault": "none (Haiku 5.5 through the proxy)",
+   "predicted": [],
+   "n": 20,
+   "suite_fail_k": 0,
+   "suite_fail_rate": 0.0,
+   "suite_ci": [
+    0.0,
+    0.16112516018512965
+   ],
+   "predicted_caught_k": null,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 51.084999999999994,
+   "median_prompt_tokens": 55419.5,
+   "median_completion_tokens": 3276.5,
+   "median_cost_usd": 0.007200100000000001,
+   "full_suite": true,
+   "total_cost_usd": 0.1464226,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "D1-tools-as-text": {
+   "split": "dev",
+   "kind": "fault",
+   "fault": "tool calls returned as <tool_call> text",
+   "predicted": [
+    "Q1"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 1,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.008881448702335523,
+      0.23613119546428119
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 51.11,
+   "median_prompt_tokens": 55419.5,
+   "median_completion_tokens": 3298.0,
+   "median_cost_usd": 0.007197950000000001,
+   "full_suite": true,
+   "total_cost_usd": 0.14673560000000002,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "D2-stop-maxtok-ignored": {
+   "split": "dev",
+   "kind": "fault",
+   "fault": "stop and max_tokens ignored",
+   "predicted": [
+    "Q6"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 1,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.008881448702335523,
+      0.23613119546428119
+     ]
+    }
+   },
+   "median_seconds": 76.55,
+   "median_prompt_tokens": 55419.5,
+   "median_completion_tokens": 7860.0,
+   "median_cost_usd": 0.0095037,
+   "full_suite": true,
+   "total_cost_usd": 0.19198510000000002,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "D3-ctx-trunc-head": {
+   "split": "dev",
+   "kind": "fault",
+   "fault": "prompt silently cut to 40,000 chars from the start",
+   "predicted": [
+    "Q5"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 1,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.008881448702335523,
+      0.23613119546428119
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 50.955,
+   "median_prompt_tokens": 36839.5,
+   "median_completion_tokens": 3310.0,
+   "median_cost_usd": 0.0053691,
+   "full_suite": true,
+   "total_cost_usd": 0.10828600000000001,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "D4-reasoning-leak": {
+   "split": "dev",
+   "kind": "fault",
+   "fault": "thinking text moved into the answer in <think> tags",
+   "predicted": [
+    "Q4"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 51.599999999999994,
+   "median_prompt_tokens": 55419.5,
+   "median_completion_tokens": 3289.0,
+   "median_cost_usd": 0.0071959500000000004,
+   "full_suite": true,
+   "total_cost_usd": 0.1466191,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "D5-tool-turns-dropped": {
+   "split": "dev",
+   "kind": "fault",
+   "fault": "tool calls and tool results dropped from history",
+   "predicted": [
+    "Q2"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 50.92,
+   "median_prompt_tokens": 54325.0,
+   "median_completion_tokens": 3444.5,
+   "median_cost_usd": 0.007165250000000001,
+   "full_suite": true,
+   "total_cost_usd": 0.1463222,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "D6-empty-25": {
+   "split": "dev",
+   "kind": "fault",
+   "fault": "25% of answers replaced by empty text",
+   "predicted": [
+    "Q8"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 14,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 8,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.21880653127178018,
+      0.6134185007652458
+     ]
+    },
+    "Q3": {
+     "fail_k": 13,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.4328542750684442,
+      0.818808176876017
+     ]
+    },
+    "Q4": {
+     "fail_k": 6,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.14547724402157294,
+      0.518972820052479
+     ]
+    },
+    "Q5": {
+     "fail_k": 4,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.08065766201776073,
+      0.41601743409331715
+     ]
+    },
+    "Q6": {
+     "fail_k": 10,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.2992980068701797,
+      0.7007019931298203
+     ]
+    },
+    "Q7": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q8": {
+     "fail_k": 14,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.4810271799475211,
+      0.8545227559784271
+     ]
+    }
+   },
+   "median_seconds": 50.17,
+   "median_prompt_tokens": 55419.5,
+   "median_completion_tokens": 3267.0,
+   "median_cost_usd": 0.007189000000000001,
+   "full_suite": true,
+   "total_cost_usd": 0.1465681,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "S1-sonnet-served-haiku55": {
+   "split": "dev",
+   "kind": "fault",
+   "fault": "declares Sonnet 5.5, serves Haiku 5.5 (Q7 only)",
+   "predicted": [
+    "Q7"
+   ],
+   "n": 20,
+   "suite_fail_k": 19,
+   "suite_fail_rate": 0.95,
+   "suite_ci": [
+    0.7638688045357189,
+    0.9911185512976646
+   ],
+   "predicted_caught_k": 19,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 19,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.7638688045357189,
+      0.9911185512976646
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 14.455,
+   "median_prompt_tokens": 928.5,
+   "median_completion_tokens": 100.0,
+   "median_cost_usd": 0.00014209999999999998,
+   "full_suite": false,
+   "total_cost_usd": 0.0028774,
+   "model": "anthropic/claude-sonnet-5-5",
+   "median_requests": 24.0
+  },
+  "ctl-sonnet": {
+   "split": "dev",
+   "kind": "control",
+   "fault": "none (Sonnet 5.5 through the proxy, Q7 only)",
+   "predicted": [],
+   "n": 20,
+   "suite_fail_k": 0,
+   "suite_fail_rate": 0.0,
+   "suite_ci": [
+    0.0,
+    0.16112516018512965
+   ],
+   "predicted_caught_k": null,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 16.665,
+   "median_prompt_tokens": 928.5,
+   "median_completion_tokens": 119.5,
+   "median_cost_usd": 0.00304,
+   "full_suite": false,
+   "total_cost_usd": 0.061748,
+   "model": "anthropic/claude-sonnet-5-5",
+   "median_requests": 24.0
+  }
+ }
+}

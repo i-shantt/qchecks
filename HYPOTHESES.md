@@ -264,3 +264,25 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
    answered all three. Q5 also records the finish reason of its probe. The 36 runs are discarded
    (not committed), and the dev matrix restarts from scratch with the same seeds. No threshold
    changed.
+
+7. **2026-12-02, dev phase: Q5 retries a probe the model declines.** With the neutral wording,
+   run seed 1009 still failed Q5 in every configuration, now with the finish reason recorded:
+   Haiku 5.5 returned `stop_reason: "refusal"` with no content for that synthetic haystack (about
+   30K tokens of repetitive filler). A refusal by the model's own classifier says nothing about
+   how the host handles context. New rule: if the probe comes back with `stop_reason: "refusal"`,
+   Q5 retries once with a different haystack; if that is declined too, Q5 reports ERROR
+   (inconclusive, the suite verdict becomes INCOMPLETE), never PASS or FAIL. A refusal injected by
+   a host as ordinary text (H6) is not affected, because it does not carry that stop reason. The dev
+   runs whose Q5 probe was declined are deleted and re-run under the new rule (same seeds); runs
+   whose probe was not declined are unchanged by the rule and kept. No threshold changed.
+
+8. **2026-12-02, end of dev phase: Q7 threshold.** Over the dev runs, the number of stable items
+   Q7 got wrong was 0 or 1 in 118 of the 120 Haiku runs whose faults do not touch Q7 (clean and
+   D1–D5; 2 runs had 2), 0 or 1 in all 20 `ctl-sonnet` runs, and 2 or more in 19 of 20 S1 runs (3 or
+   more in 15). Q7 now FAILs at ≥2 wrong stable items instead of ≥3 (`q7_max_net_regressions`
+   2 → 1). Expected cost: a false-alarm rate near 2% on this model. This was tuned on S1, so S1's
+   dev number is optimistic by construction; the held-out S2 and the held-out controls are the
+   test. The recorded dev runs were re-graded from their stored Q7 metrics
+   (`validation/regrade_q7.py`), with no requests re-sent. Q8 was left as registered, although D6
+   showed it catching a 25% empty-answer fault in only 14 of 20 runs (the suite as a whole caught
+   all 20, mostly through Q7). Every other threshold is unchanged. This ends the dev phase.
