@@ -130,3 +130,17 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
    injected with `--chat-template-file` and two small template files in `validation/templates/`
    (Llama-2 `[INST]` format; plain ChatML without tool or reasoning handling). The fault
    descriptions, predictions and thresholds are unchanged.
+
+2. **2026-12-02, after recording the reference, before any fault run: Q1 structural rule is
+   paired when a reference exists.** The reference answers 6 of the 64 Q1 pool items in text
+   instead of calling the tool (always the same phrasing, "Where is my order ORD-…?"; the model
+   replies that it cannot look orders up). These items fail on any correct server, so the absolute
+   rule (FAIL at ≥2 of 8 structurally invalid) would flag a correct server in about 17% of runs by
+   arithmetic alone. New rule: FAIL at ≥2 items that are structurally invalid where the reference
+   was structurally valid. Without a reference the absolute rule still applies. The pool is not
+   changed.
+3. **Same time: Q3 string fields use containment.** In 10 of 36 reference items the model wrote
+   the line-item description as "7 x ink cartridge" for the text "7 x ink cartridge at £21.25
+   each"; the grader required "ink cartridge" exactly. A string field now matches when the gold
+   value appears in the extracted string. The reference outcomes were re-derived from the cached
+   replies (`validation/regrade_reference.py`), not re-queried.

@@ -80,7 +80,8 @@ def _eq(a, b) -> bool:
     if isinstance(b, (int, float)) and isinstance(a, (int, float)):
         return abs(float(a) - float(b)) < 1e-6
     if isinstance(b, str) and isinstance(a, str):
-        return " ".join(a.lower().split()) == " ".join(b.lower().split())
+        # the gold value must appear in the extracted string ("7 x ink cartridge" counts for "ink cartridge")
+        return " ".join(b.lower().split()) in " ".join(a.lower().split())
     if isinstance(b, dict) and isinstance(a, dict):
         return all(k in a and _eq(a[k], v) for k, v in b.items())
     if isinstance(b, list) and isinstance(a, list):

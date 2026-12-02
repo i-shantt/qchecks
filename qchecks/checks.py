@@ -183,7 +183,8 @@ def grade_q1(client: ChatClient, item: dict, listing: Listing) -> dict:
 def run_q1(ctx: Ctx) -> CheckResult:
     L, t = ctx.listing, ctx.thresholds
     req = (f"Tool calls come back structured, parse, and validate against the tool schema "
-           f"(at most {t['q1_max_structural_failures']} of {ITEMS['Q1']} invalid); exact name+arguments no worse "
+           f"(at most {t['q1_max_structural_failures']} of {ITEMS['Q1']} invalid where the reference was valid); "
+           f"exact name+arguments no worse "
            f"than the reference (net regressions ≤ {t['q1_max_net_regressions']}).")
     app = {"yes": "required", "no": "n/a", "undeclared": "probe"}[L.declares("tools")]
     if L.tool_calls_only:
@@ -203,17 +204,21 @@ def run_q1(ctx: Ctx) -> CheckResult:
     bad = sum(1 for g in graded if not g["structural_ok"])
     exact = sum(1 for g in graded if g["exact"])
     reg, imp, n_ref = _paired(graded, "exact")
+    sreg, _, _ = _paired(graded, "structural_ok")
     if n_ref:
+        # Amendment 2: structural failures count only where the reference was structurally valid
+        struct_fail = sreg > t["q1_max_structural_failures"]
         fid_fail = (reg - imp) > t["q1_max_net_regressions"]
     else:
+        struct_fail = bad > t["q1_max_structural_failures"]
         fid_fail = exact < t["q1_min_exact_no_ref"]
-    fail = bad > t["q1_max_structural_failures"] or fid_fail
+    fail = struct_fail or fid_fail
     r.status = ERROR if capped else _decide(fail, app)
-    r.metrics = {"n": len(graded), "structural_failures": bad, "exact": exact, "regressions": reg,
+    r.metrics = {"n": len(graded), "structural_failures": bad, "structural_regressions": sreg, "exact": exact, "regressions": reg,
                  "improvements": imp, "with_reference": n_ref}
     whys = sorted({g["why"] for g in graded if g["why"]})
     r.summary = (f"{len(graded) - bad}/{len(graded)} structurally valid; {exact}/{len(graded)} exact"
-                 + (f" (net regressions vs reference {reg - imp})" if n_ref else "")
+                 + (f" (vs reference: {sreg} structural regressions, net exact regressions {reg - imp})" if n_ref else "")
                  + (f"; issues: {', '.join(whys)}" if whys else ""))
     r.items = graded
     return m.fill(r)
