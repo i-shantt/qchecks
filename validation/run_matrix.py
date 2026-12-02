@@ -90,7 +90,7 @@ def start_server(cfg: Config, port: int, log: Path, cpu: bool = False) -> subpro
         args += ["-np", "1"]
     if cpu:
         args += ["-ngl", "0", "--device", "none"]
-    args += cfg.server_args
+    args += [str(HERE / a) if a.endswith(".jinja") else a for a in cfg.server_args]
     log.parent.mkdir(parents=True, exist_ok=True)
     f = open(log, "w")
     f.write(" ".join(Path(a).name if a.startswith("/") else a for a in args) + "\n")

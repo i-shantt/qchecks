@@ -1,0 +1,5 @@
+{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"role": "assistant", "content": "",
+  "reasoning_content": "Okay, the user is asking for the weather in Paris in Celsius. There's a function called get_weather that requires city and unit.\n",
+  "tool_calls": [{"type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Paris\", \"unit\": \"celsius\"}"}, "id": "jUBcnDNJhPtnQS7xgAyidGb98uS6jF08"}]}}],
+ "created": 1796247726, "model": "qwen3-1.7b", "system_fingerprint": "b12930-7d58ebd90", "object": "chat.completion",
+ "usage": {"completion_tokens": 119, "prompt_tokens": 176, "total_tokens": 295}, "id": "chatcmpl-qYRRTemxPTR57enDZvyDJv0XouvmYbjR"}

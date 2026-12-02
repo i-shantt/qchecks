@@ -1,0 +1,7 @@
+{#- Plain ChatML with no tool or reasoning handling (fault H2). Same wrapper tokens as Qwen3's own template. -#}
+{%- for m in messages -%}
+<|im_start|>{{ m['role'] }}
+{% if m['content'] %}{{ m['content'] }}{% endif %}<|im_end|>
+{% endfor -%}
+{%- if add_generation_prompt -%}<|im_start|>assistant
+{% endif -%}

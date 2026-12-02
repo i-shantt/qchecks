@@ -123,4 +123,10 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
 
 ## Amendments
 
-(none yet)
+1. **2026-12-02, before any fault run: how D6 and H2 are injected.** The table says
+   `--chat-template llama2` and `--chat-template chatml`. With `--jinja` on, llama-server b12930
+   treats that argument as a literal Jinja template: `/apply-template` returned the prompt
+   `"llama2"` for every conversation, which is not the fault described. The faults are now
+   injected with `--chat-template-file` and two small template files in `validation/templates/`
+   (Llama-2 `[INST]` format; plain ChatML without tool or reasoning handling). The fault
+   descriptions, predictions and thresholds are unchanged.
