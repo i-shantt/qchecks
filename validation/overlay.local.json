@@ -1,0 +1,7 @@
+{
+  "*": {
+    "think_off_extra": { "chat_template_kwargs": { "enable_thinking": false } },
+    "think_on_extra": { "chat_template_kwargs": { "enable_thinking": true } },
+    "reasoning": true
+  }
+}
