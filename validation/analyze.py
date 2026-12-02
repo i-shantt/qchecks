@@ -47,7 +47,7 @@ def main() -> None:
             "median_prompt_tokens": statistics.median(r["prompt_tokens"] for r in runs),
             "median_completion_tokens": statistics.median(r["completion_tokens"] for r in runs),
             "median_cost_usd": statistics.median(r.get("cost_usd_actual", r.get("cost_usd_at_declared_price") or 0) for r in runs),
-            "total_cost_usd": sum(r.get("cost_usd_actual", 0) for r in runs), "model": cfg.model,
+            "full_suite": cfg.only is None, "total_cost_usd": sum(r.get("cost_usd_actual", 0) for r in runs), "model": cfg.model,
             "median_requests": statistics.median(r["requests"] for r in runs),
         }
         rows.append(cfg)

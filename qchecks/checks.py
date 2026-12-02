@@ -394,7 +394,7 @@ def run_q5(ctx: Ctx) -> CheckResult:
                  "needles_found": len(found), "declared": L.context_length}
     r.summary = (f"~{est:,}-token probe: billed {rep.prompt_tokens} prompt tokens ({ratio:.0%} of size sent), "
                  f"{len(found)}/3 facts recalled")
-    r.items = [{"answer": rep.text[:200], "codes": codes}]
+    r.items = [{"answer": rep.text[:200], "codes": codes, "finish_reason": rep.finish_reason}]
     return m.fill(r)
 
 

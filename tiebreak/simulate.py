@@ -68,7 +68,8 @@ def load_rates(path: Path | None) -> dict:
     if path and path.exists():
         s = json.loads(path.read_text())
         det = {c: v["suite_fail_rate"] for c, v in s["configs"].items() if v["kind"] == "fault"}
-        clean = [v for v in s["configs"].values() if v["kind"] in ("clean", "control")]
+        # false alarms from full-suite clean/control runs only (Q7-only controls would understate them)
+        clean = [v for v in s["configs"].values() if v["kind"] in ("clean", "control") and v.get("full_suite", True)]
         fa = sum(v["suite_fail_k"] for v in clean) / max(1, sum(v["n"] for v in clean))
         return {"detection": det, "false_alarm": fa, "source": str(path.relative_to(HERE.parent))}
     return {"detection": {"illustrative": 0.9}, "false_alarm": 0.05,

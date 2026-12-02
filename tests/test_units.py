@@ -178,7 +178,7 @@ def test_pools_are_stable_and_well_formed():
         jsonschema.validate(it["gold"], it["schema"])
     assert len({i["id"] for i in short.q7_pool()}) == 120
     hay, q, codes = context.build(20000, 7)
-    assert all(f"is {c}." in hay for c in codes.values()) and len(codes) == 3
+    assert all(f"is {c}." in hay for c in codes.values()) and "folder" in q and len(codes) == 3
 
 
 # ------------------------------------------------------------------ proxy transforms

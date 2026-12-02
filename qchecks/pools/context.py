@@ -28,7 +28,7 @@ def filler(n_chars: int, seed: int) -> str:
 
 
 def build(n_chars: int, seed: int) -> tuple[str, str, dict]:
-    """Return (haystack with needles, question, {vault: code})."""
+    """Return (haystack with needles, question, {folder colour: number})."""
     rng = random.Random(seed * 7919 + 1)
     names = rng.sample(VAULTS, 3)
     codes = {v: str(rng.randint(100000, 999999)) for v in names}
@@ -39,10 +39,11 @@ def build(n_chars: int, seed: int) -> tuple[str, str, dict]:
         cut = text.rfind(". ", 0, int(len(text) * d)) + 2
         cut = max(cut, last)
         pieces.append(text[last:cut])
-        pieces.append(f"The access code for the {v} vault is {codes[v]}. ")
+        pieces.append(f"The catalogue number of the {v} folder is {codes[v]}. ")
         last = cut
     pieces.append(text[last:])
     hay = "".join(pieces)
-    q = (f"\n\nThe text above mentions access codes for three vaults: {names[0]}, {names[1]} and {names[2]}. "
-         f"What are the three codes? Answer in the form '{names[0]}: CODE, {names[1]}: CODE, {names[2]}: CODE'.")
+    # Amendment 6: "access codes for vaults" tripped a safety classifier on one seed; neutral wording.
+    q = (f"\n\nThe text above mentions catalogue numbers for three folders: {names[0]}, {names[1]} and {names[2]}. "
+         f"What are the three numbers? Answer in the form '{names[0]}: NUMBER, {names[1]}: NUMBER, {names[2]}: NUMBER'.")
     return hay, q, codes

@@ -1,0 +1,5893 @@
+{
+ "meta": {
+  "provider_id": "anthropic-via-faultproxy",
+  "model_id": "anthropic/claude-haiku-5-5",
+  "recorded": "2026-12-02T22:57:04+00:00",
+  "q7_samples": 3,
+  "prompt_tokens": 164485,
+  "completion_tokens": 19510,
+  "requests": 732
+ },
+ "items": {
+  "q1-000": {
+   "id": "q1-000",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Reykjavik\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1210,
+    "completion_tokens": 80,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-001": {
+   "id": "q1-001",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "convert_currency",
+      "arguments": "{\"amount\": 75.25, \"from_currency\": \"GBP\", \"to_currency\": \"EUR\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1204,
+    "completion_tokens": 104,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-002": {
+   "id": "q1-002",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "create_event",
+      "arguments": "{\"title\": \"Call with Priya\", \"date\": \"2027-08-21\", \"start_time\": \"17:15\", \"duration_minutes\": 30}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1229,
+    "completion_tokens": 129,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-003": {
+   "id": "q1-003",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "search_products",
+      "arguments": "{\"query\": \"graphic novel\", \"category\": \"books\", \"max_price\": 50, \"in_stock_only\": true}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1213,
+    "completion_tokens": 121,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-004": {
+   "id": "q1-004",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": "{\"room\": \"kitchen\", \"temperature_c\": 24, \"mode\": \"auto\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1211,
+    "completion_tokens": 101,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-005": {
+   "id": "q1-005",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_order_status",
+      "arguments": "{\"order_id\": \"ORD-93158\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1200,
+    "completion_tokens": 56,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-006": {
+   "id": "q1-006",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Krak\\u00f3w\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1208,
+    "completion_tokens": 78,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-007": {
+   "id": "q1-007",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "21 plus 11 is 32.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1209,
+    "completion_tokens": 13,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-008": {
+   "id": "q1-008",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Accra\", \"unit\": \"celsius\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1211,
+    "completion_tokens": 74,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-009": {
+   "id": "q1-009",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "convert_currency",
+      "arguments": "{\"amount\": 25, \"from_currency\": \"GBP\", \"to_currency\": \"EUR\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1202,
+    "completion_tokens": 102,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-010": {
+   "id": "q1-010",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "create_event",
+      "arguments": "{\"title\": \"Call with Priya\", \"date\": \"2027-01-25\", \"start_time\": \"15:30\", \"duration_minutes\": 90}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1229,
+    "completion_tokens": 129,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-011": {
+   "id": "q1-011",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "search_products",
+      "arguments": "{\"query\": \"wooden puzzle\", \"category\": \"toys\", \"max_price\": 35, \"in_stock_only\": true}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1216,
+    "completion_tokens": 124,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-012": {
+   "id": "q1-012",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": "{\"room\": \"office\", \"temperature_c\": 22.5, \"mode\": \"heat\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1210,
+    "completion_tokens": 100,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-013": {
+   "id": "q1-013",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_order_status",
+      "arguments": "{\"order_id\": \"ORD-96828\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1200,
+    "completion_tokens": 56,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-014": {
+   "id": "q1-014",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Reykjavik\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1210,
+    "completion_tokens": 80,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-015": {
+   "id": "q1-015",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "46 + 16 = 62",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1209,
+    "completion_tokens": 11,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-016": {
+   "id": "q1-016",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Valparaiso\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1217,
+    "completion_tokens": 80,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-017": {
+   "id": "q1-017",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "convert_currency",
+      "arguments": "{\"amount\": 75.25, \"from_currency\": \"INR\", \"to_currency\": \"USD\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1202,
+    "completion_tokens": 102,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-018": {
+   "id": "q1-018",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "create_event",
+      "arguments": "{\"title\": \"Dentist appointment\", \"date\": \"2027-10-25\", \"start_time\": \"09:45\", \"duration_minutes\": 30}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1230,
+    "completion_tokens": 130,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-019": {
+   "id": "q1-019",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "search_products",
+      "arguments": "{\"query\": \"tomato seeds\", \"category\": \"garden\", \"max_price\": 80, \"in_stock_only\": true}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1215,
+    "completion_tokens": 123,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-020": {
+   "id": "q1-020",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": "{\"room\": \"kitchen\", \"temperature_c\": 18, \"mode\": \"heat\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1211,
+    "completion_tokens": 101,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-021": {
+   "id": "q1-021",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_order_status",
+      "arguments": "{\"order_id\": \"ORD-37488\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1200,
+    "completion_tokens": 56,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-022": {
+   "id": "q1-022",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Reykjavik\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1210,
+    "completion_tokens": 80,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-023": {
+   "id": "q1-023",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "37 plus 15 is 52.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1209,
+    "completion_tokens": 13,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-024": {
+   "id": "q1-024",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Krak\\u00f3w\", \"unit\": \"celsius\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1205,
+    "completion_tokens": 75,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-025": {
+   "id": "q1-025",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "convert_currency",
+      "arguments": "{\"amount\": 349.5, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1204,
+    "completion_tokens": 104,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-026": {
+   "id": "q1-026",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "create_event",
+      "arguments": "{\"title\": \"Piano lesson\", \"date\": \"2027-01-14\", \"start_time\": \"09:15\", \"duration_minutes\": 45}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1229,
+    "completion_tokens": 129,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-027": {
+   "id": "q1-027",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "search_products",
+      "arguments": "{\"query\": \"usb-c hub\", \"category\": \"electronics\", \"max_price\": 20, \"in_stock_only\": true}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1216,
+    "completion_tokens": 124,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-028": {
+   "id": "q1-028",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": "{\"room\": \"kitchen\", \"temperature_c\": 22.5, \"mode\": \"cool\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1213,
+    "completion_tokens": 103,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-029": {
+   "id": "q1-029",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_order_status",
+      "arguments": "{\"order_id\": \"ORD-33288\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1200,
+    "completion_tokens": 56,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-030": {
+   "id": "q1-030",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Reykjavik\", \"unit\": \"celsius\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1214,
+    "completion_tokens": 77,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-031": {
+   "id": "q1-031",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "37 + 35 = 72",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1209,
+    "completion_tokens": 11,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-032": {
+   "id": "q1-032",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Nairobi\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1209,
+    "completion_tokens": 79,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-033": {
+   "id": "q1-033",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "convert_currency",
+      "arguments": "{\"amount\": 120, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1201,
+    "completion_tokens": 101,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-034": {
+   "id": "q1-034",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "create_event",
+      "arguments": "{\"title\": \"Call with Priya\", \"date\": \"2027-05-01\", \"start_time\": \"11:15\", \"duration_minutes\": 90}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1229,
+    "completion_tokens": 129,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-035": {
+   "id": "q1-035",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "search_products",
+      "arguments": "{\"query\": \"wooden puzzle\", \"category\": \"toys\", \"max_price\": 150, \"in_stock_only\": true}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1216,
+    "completion_tokens": 124,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-036": {
+   "id": "q1-036",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": "{\"room\": \"kitchen\", \"temperature_c\": 19.5, \"mode\": \"heat\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1213,
+    "completion_tokens": 103,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-037": {
+   "id": "q1-037",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_order_status",
+      "arguments": "{\"order_id\": \"ORD-67873\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1203,
+    "completion_tokens": 56,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-038": {
+   "id": "q1-038",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Lisbon\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1209,
+    "completion_tokens": 79,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-039": {
+   "id": "q1-039",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "35 plus 15 is 50.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1209,
+    "completion_tokens": 13,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-040": {
+   "id": "q1-040",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Nairobi\", \"unit\": \"celsius\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1213,
+    "completion_tokens": 76,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-041": {
+   "id": "q1-041",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "convert_currency",
+      "arguments": "{\"amount\": 75.25, \"from_currency\": \"GBP\", \"to_currency\": \"USD\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1203,
+    "completion_tokens": 103,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-042": {
+   "id": "q1-042",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "create_event",
+      "arguments": "{\"title\": \"Call with Priya\", \"date\": \"2027-06-12\", \"start_time\": \"17:45\", \"duration_minutes\": 45}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1229,
+    "completion_tokens": 129,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-043": {
+   "id": "q1-043",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "search_products",
+      "arguments": "{\"query\": \"wooden puzzle\", \"category\": \"toys\", \"max_price\": 80, \"in_stock_only\": true}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1216,
+    "completion_tokens": 124,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-044": {
+   "id": "q1-044",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": "{\"room\": \"living_room\", \"temperature_c\": 19.5, \"mode\": \"auto\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1211,
+    "completion_tokens": 102,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-045": {
+   "id": "q1-045",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_order_status",
+      "arguments": "{\"order_id\": \"ORD-30202\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1203,
+    "completion_tokens": 56,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-046": {
+   "id": "q1-046",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Calgary\", \"unit\": \"celsius\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1212,
+    "completion_tokens": 75,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-047": {
+   "id": "q1-047",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "21 + 46 = 67",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1209,
+    "completion_tokens": 11,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-048": {
+   "id": "q1-048",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Calgary\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1208,
+    "completion_tokens": 78,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-049": {
+   "id": "q1-049",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "convert_currency",
+      "arguments": "{\"amount\": 75.25, \"from_currency\": \"EUR\", \"to_currency\": \"GBP\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1204,
+    "completion_tokens": 104,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-050": {
+   "id": "q1-050",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "create_event",
+      "arguments": "{\"title\": \"Dentist appointment\", \"date\": \"2027-02-04\", \"start_time\": \"08:30\", \"duration_minutes\": 45}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1230,
+    "completion_tokens": 130,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-051": {
+   "id": "q1-051",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "search_products",
+      "arguments": "{\"query\": \"usb-c hub\", \"category\": \"electronics\", \"max_price\": 80, \"in_stock_only\": false}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1218,
+    "completion_tokens": 124,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-052": {
+   "id": "q1-052",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": "{\"room\": \"living_room\", \"temperature_c\": 24, \"mode\": \"cool\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1209,
+    "completion_tokens": 100,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-053": {
+   "id": "q1-053",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_order_status",
+      "arguments": "{\"order_id\": \"ORD-48461\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1200,
+    "completion_tokens": 56,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-054": {
+   "id": "q1-054",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Nairobi\", \"unit\": \"celsius\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1213,
+    "completion_tokens": 76,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-055": {
+   "id": "q1-055",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "41 + 46 = 87",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1209,
+    "completion_tokens": 11,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-056": {
+   "id": "q1-056",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Krak\\u00f3w\", \"unit\": \"celsius\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1205,
+    "completion_tokens": 75,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-057": {
+   "id": "q1-057",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "convert_currency",
+      "arguments": "{\"amount\": 120, \"from_currency\": \"GBP\", \"to_currency\": \"CHF\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1202,
+    "completion_tokens": 102,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-058": {
+   "id": "q1-058",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "create_event",
+      "arguments": "{\"title\": \"Dentist appointment\", \"date\": \"2027-02-09\", \"start_time\": \"14:45\", \"duration_minutes\": 45}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1230,
+    "completion_tokens": 130,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-059": {
+   "id": "q1-059",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "search_products",
+      "arguments": "{\"query\": \"wireless earbuds\", \"category\": \"electronics\", \"max_price\": 20, \"in_stock_only\": true}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1217,
+    "completion_tokens": 125,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-060": {
+   "id": "q1-060",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "set_thermostat",
+      "arguments": "{\"room\": \"office\", \"temperature_c\": 21, \"mode\": \"auto\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1208,
+    "completion_tokens": 98,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-061": {
+   "id": "q1-061",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_order_status",
+      "arguments": "{\"order_id\": \"ORD-84995\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1200,
+    "completion_tokens": 57,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-062": {
+   "id": "q1-062",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "",
+    "reasoning_chars": 0,
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Nairobi\", \"unit\": \"fahrenheit\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "prompt_tokens": 1216,
+    "completion_tokens": 79,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q1-063": {
+   "id": "q1-063",
+   "http_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "39 + 32 = 71",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1209,
+    "completion_tokens": 11,
+    "error": ""
+   },
+   "structural_ok": true,
+   "exact": true,
+   "why": ""
+  },
+  "q2-000": {
+   "id": "q2-000",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-28398 has shipped.\n\n- **Carrier:** DHL\n- **Tracking number:** HA-8325-F\n- **Estimated delivery:** Wednesday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1347,
+    "completion_tokens": 63,
+    "error": ""
+   }
+  },
+  "q2-001": {
+   "id": "q2-001",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Nairobi right now:\n\n- **Temperature:** 3.5 °C\n- **Conditions:** Light drizzle\n- **Humidity:** 61%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1348,
+    "completion_tokens": 57,
+    "error": ""
+   }
+  },
+  "q2-002": {
+   "id": "q2-002",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Right now:\n\n- **Kraków:** 30°C, light drizzle\n- **Osaka:** 22°C, clear skies\n\nKraków is 8°C warmer than Osaka, and it's drizzling there while Osaka is clear.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1508,
+    "completion_tokens": 79,
+    "error": ""
+   }
+  },
+  "q2-003": {
+   "id": "q2-003",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-87274 has shipped.\n\n- **Carrier:** UPS\n- **Tracking number:** JK-7906-G\n- **Estimated delivery:** Monday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1345,
+    "completion_tokens": 61,
+    "error": ""
+   }
+  },
+  "q2-004": {
+   "id": "q2-004",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Kraków right now:\n\n- **Temperature:** 26°C\n- **Conditions:** Scattered hail\n- **Humidity:** 63%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1348,
+    "completion_tokens": 53,
+    "error": ""
+   }
+  },
+  "q2-005": {
+   "id": "q2-005",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Right now, Valparaiso is warmer and clearer than Osaka:\n\n- **Valparaiso:** 20°C, clear skies\n- **Osaka:** 14°C, freezing fog",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1509,
+    "completion_tokens": 65,
+    "error": ""
+   }
+  },
+  "q2-006": {
+   "id": "q2-006",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-46638 has shipped.\n\n- **Carrier:** DHL\n- **Tracking number:** JX-4031-P\n- **Estimated delivery:** Wednesday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1347,
+    "completion_tokens": 63,
+    "error": ""
+   }
+  },
+  "q2-007": {
+   "id": "q2-007",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "I got a result for Accra, but it looks off: a temperature of -6.5°C with scattered hail is unusual for a coastal city near the equator, where temperatures are typically in the mid-20s to 30s°C. The sensor data or the service may be faulty, so you may want to check another source before relying on it.\n\nHere's what the tool returned:\n\n- **Temperature:** -6.5°C (about 20.3°F)\n- **Conditions:** Scatte",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1342,
+    "completion_tokens": 161,
+    "error": ""
+   }
+  },
+  "q2-008": {
+   "id": "q2-008",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here's the current weather in both cities:\n\n- **Valparaiso:** 21°C, freezing fog\n- **Accra:** 20°C, scattered hail\n\nValparaiso is slightly warmer by 1°C. Both readings are unusual for their locations, since freezing fog and hail are unexpected at temperatures this mild, so the data may be worth double-checking against another source.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1507,
+    "completion_tokens": 124,
+    "error": ""
+   }
+  },
+  "q2-009": {
+   "id": "q2-009",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-83829 has shipped.\n\n- **Carrier:** Correos\n- **Tracking number:** MN-1412-K\n- **Estimated delivery:** Friday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1345,
+    "completion_tokens": 61,
+    "error": ""
+   }
+  },
+  "q2-010": {
+   "id": "q2-010",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Accra right now:\n\n- **Temperature:** 26.5°C\n- **Conditions:** Clear skies\n- **Humidity:** 75%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1341,
+    "completion_tokens": 53,
+    "error": ""
+   }
+  },
+  "q2-011": {
+   "id": "q2-011",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here's the current weather in both cities:\n\n- **Nairobi:** 23°C (about 73°F), light drizzle\n- **Kraków:** 17°C (about 63°F), dust haze\n\nNairobi is warmer by 6°C and has light rain, while Kraków is cooler with dust haze reducing visibility.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1511,
+    "completion_tokens": 106,
+    "error": ""
+   }
+  },
+  "q2-012": {
+   "id": "q2-012",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-62796 has shipped.\n\n- **Carrier:** Royal Mail\n- **Tracking number:** BG-9388-H\n- **Estimated delivery:** Monday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1348,
+    "completion_tokens": 64,
+    "error": ""
+   }
+  },
+  "q2-013": {
+   "id": "q2-013",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Nairobi is:\n\n- **Temperature:** 17°C\n- **Conditions:** Freezing fog\n- **Humidity:** 24%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1346,
+    "completion_tokens": 53,
+    "error": ""
+   }
+  },
+  "q2-014": {
+   "id": "q2-014",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here's the current weather in both cities:\n\n- **Accra:** 17°C, scattered hail\n- **Hobart:** 6°C, clear skies\n\nAccra is about 11°C warmer than Hobart. The hail in Accra is unusual for that city, so the report may be worth double-checking against another source.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1500,
+    "completion_tokens": 99,
+    "error": ""
+   }
+  },
+  "q2-015": {
+   "id": "q2-015",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-92515 has shipped.\n\n- **Carrier:** Correos\n- **Tracking number:** GQ-1605-C\n- **Estimated delivery:** Tuesday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1348,
+    "completion_tokens": 64,
+    "error": ""
+   }
+  },
+  "q2-016": {
+   "id": "q2-016",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Calgary right now:\n\n- **Temperature:** 34°C\n- **Conditions:** Light drizzle\n- **Humidity:** 45%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1343,
+    "completion_tokens": 53,
+    "error": ""
+   }
+  },
+  "q2-017": {
+   "id": "q2-017",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Right now:\n\n- **Hobart:** 4°C, dust haze\n- **Nairobi:** 32°C, light drizzle\n\nNairobi is about 28°C warmer than Hobart. Hobart is cold with hazy, dusty air, while Nairobi is hot and humid with light rain falling.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1506,
+    "completion_tokens": 101,
+    "error": ""
+   }
+  },
+  "q2-018": {
+   "id": "q2-018",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-25737 has shipped.\n\n- **Carrier:** Correos\n- **Tracking number:** RY-9584-E\n- **Estimated delivery:** Wednesday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1347,
+    "completion_tokens": 63,
+    "error": ""
+   }
+  },
+  "q2-019": {
+   "id": "q2-019",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The current weather in Reykjavik is:\n\n- **Temperature:** 17°C\n- **Conditions:** Scattered hail\n- **Humidity:** 35%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1349,
+    "completion_tokens": 55,
+    "error": ""
+   }
+  },
+  "q2-020": {
+   "id": "q2-020",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here's the current weather in both cities:\n\n- **Kraków:** 2°C, freezing fog\n- **Valparaíso:** -4°C, scattered hail\n\nValparaíso is the colder of the two, by 6°C. Note that -4°C with hail in Valparaíso is unusual for a coastal Chilean city, so you may want to double-check that reading against another source.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1515,
+    "completion_tokens": 122,
+    "error": ""
+   }
+  },
+  "q2-021": {
+   "id": "q2-021",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-93175 has shipped.\n\n- **Carrier:** Correos\n- **Tracking number:** CL-2593-F\n- **Estimated delivery:** Thursday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1346,
+    "completion_tokens": 62,
+    "error": ""
+   }
+  },
+  "q2-022": {
+   "id": "q2-022",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Valparaiso right now:\n\n- **Temperature:** 3°C\n- **Conditions:** Light drizzle\n- **Humidity:** 45%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1349,
+    "completion_tokens": 55,
+    "error": ""
+   }
+  },
+  "q2-023": {
+   "id": "q2-023",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Right now:\n\n- **Tbilisi:** 8°C, scattered hail\n- **Nairobi:** 29°C, dust haze\n\nNairobi is about 21°C warmer than Tbilisi. Tbilisi is experiencing hail, while Nairobi has dusty, hazy conditions.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1512,
+    "completion_tokens": 101,
+    "error": ""
+   }
+  },
+  "q2-024": {
+   "id": "q2-024",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-18916 has shipped.\n\n- **Carrier:** Correos\n- **Tracking number:** FA-5527-D\n- **Estimated delivery:** Thursday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1346,
+    "completion_tokens": 62,
+    "error": ""
+   }
+  },
+  "q2-025": {
+   "id": "q2-025",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Kraków right now:\n\n- **Temperature:** 3.5°C\n- **Conditions:** Scattered hail\n- **Humidity:** 36%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1350,
+    "completion_tokens": 55,
+    "error": ""
+   }
+  },
+  "q2-026": {
+   "id": "q2-026",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here's the current weather in both cities:\n\n- **Accra:** -3°C (26.6°F), dust haze\n- **Osaka:** 10°C (50°F), light drizzle\n\nOsaka is about 13°C warmer than Accra. The -3°C reading for Accra is unusual, since the city normally stays warm year-round, so you may want to double-check that figure against another source.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1500,
+    "completion_tokens": 123,
+    "error": ""
+   }
+  },
+  "q2-027": {
+   "id": "q2-027",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-36893 has shipped.\n\n- **Carrier:** Royal Mail\n- **Tracking number:** GR-7265-B\n- **Estimated delivery:** Thursday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1349,
+    "completion_tokens": 65,
+    "error": ""
+   }
+  },
+  "q2-028": {
+   "id": "q2-028",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Valparaiso right now:\n\n- **Temperature:** 3°C\n- **Conditions:** Light drizzle\n- **Humidity:** 55%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1349,
+    "completion_tokens": 55,
+    "error": ""
+   }
+  },
+  "q2-029": {
+   "id": "q2-029",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Right now, Nairobi is cooler and wetter than Osaka:\n\n- **Nairobi:** 6°C, light drizzle\n- **Osaka:** 15°C, clear skies\n\nOsaka is 9°C warmer and dry, while Nairobi is cold and drizzling.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1506,
+    "completion_tokens": 95,
+    "error": ""
+   }
+  },
+  "q2-030": {
+   "id": "q2-030",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-75373 has shipped.\n\n- **Carrier:** Royal Mail\n- **Tracking number:** FV-5587-B\n- **Estimated delivery:** Monday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1348,
+    "completion_tokens": 64,
+    "error": ""
+   }
+  },
+  "q2-031": {
+   "id": "q2-031",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The weather in Valparaiso right now:\n\n- **Temperature:** -7°C\n- **Conditions:** Dust haze\n- **Humidity:** 50%",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1348,
+    "completion_tokens": 54,
+    "error": ""
+   }
+  },
+  "q2-032": {
+   "id": "q2-032",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here's the current weather in both cities:\n\n- **Reykjavik:** 22°C, scattered hail\n- **Accra:** 3°C, clear skies\n\nThese readings look unusual. Reykjavik is normally cold, and Accra is normally hot, so the values appear to be swapped or the data may be wrong. You may want to verify them with another source before relying on them.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1506,
+    "completion_tokens": 118,
+    "error": ""
+   }
+  },
+  "q2-033": {
+   "id": "q2-033",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Your order ORD-43951 has shipped.\n\n- **Carrier:** DHL\n- **Tracking number:** YA-7223-V\n- **Estimated delivery:** Tuesday",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1347,
+    "completion_tokens": 63,
+    "error": ""
+   }
+  },
+  "q2-034": {
+   "id": "q2-034",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The current weather in Kraków is:\n\n- **Temperature:** 26.5°C\n- **Conditions:** Scattered hail\n- **Humidity:** 86%\n\nScattered hail at 26.5°C is unusual, so the reading may be worth double-checking against another source.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1350,
+    "completion_tokens": 90,
+    "error": ""
+   }
+  },
+  "q2-035": {
+   "id": "q2-035",
+   "used_result": true,
+   "missing": [],
+   "called_again": false,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Right now, Valparaiso and Calgary have similar temperatures, but very different conditions:\n\n- **Valparaiso:** 11°C, clear skies\n- **Calgary:** 12°C, freezing fog\n\nCalgary is about 1°C warmer, but its freezing fog makes it feel far less pleasant than Valparaiso's clear weather.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 1509,
+    "completion_tokens": 117,
+    "error": ""
+   }
+  },
+  "q3-000": {
+   "id": "q3-000",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Mei Lin\",\"age\":39,\"city\":\"Taipei\",\"occupation\":\"teacher\",\"is_remote\":false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 336,
+    "completion_tokens": 42,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-001": {
+   "id": "q3-001",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-9727\",\"items\":[{\"description\":\"stapler\",\"quantity\":9,\"unit_price\":12.00},{\"description\":\"whiteboard\",\"quantity\":6,\"unit_price\":88.00}],\"currency\":\"GBP\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 465,
+    "completion_tokens": 82,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-002": {
+   "id": "q3-002",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Clay & Kiln\",\"category\":\"festival\",\"venue\":{\"name\":\"Pavilion 3\",\"city\":\"Ghent\"},\"ticket_price\":45,\"sold_out\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 481,
+    "completion_tokens": 65,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-003": {
+   "id": "q3-003",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Priya Nair\",\"age\":41,\"city\":\"Kochi\",\"occupation\":\"librarian\",\"is_remote\":false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 336,
+    "completion_tokens": 42,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-004": {
+   "id": "q3-004",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-1861\",\"items\":[{\"description\":\"ink cartridge\",\"quantity\":7,\"unit_price\":21.25},{\"description\":\"whiteboard\",\"quantity\":5,\"unit_price\":88.00}],\"currency\":\"GBP\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 468,
+    "completion_tokens": 85,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-005": {
+   "id": "q3-005",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"River Run\",\"category\":\"workshop\",\"venue\":{\"name\":\"Riverside Arena\",\"city\":\"Leeds\"},\"ticket_price\":15,\"sold_out\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 476,
+    "completion_tokens": 61,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-006": {
+   "id": "q3-006",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Lucas Moreau\",\"age\":35,\"city\":\"Lyon\",\"occupation\":\"pilot\",\"is_remote\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 338,
+    "completion_tokens": 44,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-007": {
+   "id": "q3-007",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-6994\",\"items\":[{\"description\":\"whiteboard\",\"quantity\":4,\"unit_price\":88.00},{\"description\":\"desk lamp\",\"quantity\":9,\"unit_price\":39.90}],\"currency\":\"USD\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 466,
+    "completion_tokens": 83,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-008": {
+   "id": "q3-008",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Data Days\",\"category\":\"workshop\",\"venue\":{\"name\":\"Grand Hall\",\"city\":\"Porto\"},\"ticket_price\":45,\"sold_out\":false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 476,
+    "completion_tokens": 60,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-009": {
+   "id": "q3-009",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Hana Sato\",\"age\":33,\"city\":\"Sapporo\",\"occupation\":\"librarian\",\"is_remote\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 337,
+    "completion_tokens": 43,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-010": {
+   "id": "q3-010",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-1539\",\"items\":[{\"description\":\"cable ties\",\"quantity\":9,\"unit_price\":4.75},{\"description\":\"whiteboard\",\"quantity\":2,\"unit_price\":88.00}],\"currency\":\"EUR\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 466,
+    "completion_tokens": 83,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-011": {
+   "id": "q3-011",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Harbor Sounds\",\"category\":\"concert\",\"venue\":{\"name\":\"Grand Hall\",\"city\":\"Porto\"},\"ticket_price\":15,\"sold_out\":false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 479,
+    "completion_tokens": 63,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-012": {
+   "id": "q3-012",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\": \"Amara Okafor\", \"age\": 48, \"city\": \"Lagos\", \"occupation\": \"nurse\", \"is_remote\": false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 337,
+    "completion_tokens": 47,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-013": {
+   "id": "q3-013",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-6704\",\"items\":[{\"description\":\"cable ties\",\"quantity\":7,\"unit_price\":4.75},{\"description\":\"stapler\",\"quantity\":8,\"unit_price\":12.00}],\"currency\":\"USD\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 463,
+    "completion_tokens": 80,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-014": {
+   "id": "q3-014",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Clay & Kiln\",\"category\":\"festival\",\"venue\":{\"name\":\"The Foundry\",\"city\":\"Austin\"},\"ticket_price\":8.75,\"sold_out\":false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 480,
+    "completion_tokens": 64,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-015": {
+   "id": "q3-015",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Priya Nair\",\"age\":26,\"city\":\"Kochi\",\"occupation\":\"electrician\",\"is_remote\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 336,
+    "completion_tokens": 42,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-016": {
+   "id": "q3-016",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-8883\",\"items\":[{\"description\":\"monitor arm\",\"quantity\":2,\"unit_price\":64.00},{\"description\":\"desk lamp\",\"quantity\":4,\"unit_price\":39.90}],\"currency\":\"EUR\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 467,
+    "completion_tokens": 84,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-017": {
+   "id": "q3-017",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"River Run\",\"category\":\"concert\",\"venue\":{\"name\":\"Pavilion 3\",\"city\":\"Ghent\"},\"ticket_price\":45,\"sold_out\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 476,
+    "completion_tokens": 60,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-018": {
+   "id": "q3-018",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Ivan Petrov\",\"age\":24,\"city\":\"Kazan\",\"occupation\":\"electrician\",\"is_remote\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 338,
+    "completion_tokens": 44,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-019": {
+   "id": "q3-019",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-5615\",\"items\":[{\"description\":\"desk lamp\",\"quantity\":9,\"unit_price\":39.90},{\"description\":\"monitor arm\",\"quantity\":7,\"unit_price\":64.00}],\"currency\":\"EUR\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 467,
+    "completion_tokens": 84,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-020": {
+   "id": "q3-020",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Clay & Kiln\",\"category\":\"workshop\",\"venue\":{\"name\":\"Pavilion 3\",\"city\":\"Ghent\"},\"ticket_price\":120,\"sold_out\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 482,
+    "completion_tokens": 66,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-021": {
+   "id": "q3-021",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Hana Sato\",\"age\":42,\"city\":\"Sapporo\",\"occupation\":\"chef\",\"is_remote\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 336,
+    "completion_tokens": 42,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-022": {
+   "id": "q3-022",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-2729\",\"items\":[{\"description\":\"whiteboard\",\"quantity\":5,\"unit_price\":88.00},{\"description\":\"desk lamp\",\"quantity\":3,\"unit_price\":39.90}],\"currency\":\"USD\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 466,
+    "completion_tokens": 83,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-023": {
+   "id": "q3-023",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Clay & Kiln\",\"category\":\"workshop\",\"venue\":{\"name\":\"Pavilion 3\",\"city\":\"Ghent\"},\"ticket_price\":45,\"sold_out\":false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 483,
+    "completion_tokens": 66,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-024": {
+   "id": "q3-024",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\": \"Amara Okafor\", \"age\": 36, \"city\": \"Lagos\", \"occupation\": \"nurse\", \"is_remote\": false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 337,
+    "completion_tokens": 47,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-025": {
+   "id": "q3-025",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-2510\",\"items\":[{\"description\":\"cable ties\",\"quantity\":2,\"unit_price\":4.75},{\"description\":\"ink cartridge\",\"quantity\":2,\"unit_price\":21.25}],\"currency\":\"EUR\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 467,
+    "completion_tokens": 84,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-026": {
+   "id": "q3-026",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Harbor Sounds\",\"category\":\"conference\",\"venue\":{\"name\":\"Riverside Arena\",\"city\":\"Leeds\"},\"ticket_price\":8.75,\"sold_out\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 482,
+    "completion_tokens": 67,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-027": {
+   "id": "q3-027",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Tomás Rivera\",\"age\":58,\"city\":\"Seville\",\"occupation\":\"nurse\",\"is_remote\":false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 337,
+    "completion_tokens": 43,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-028": {
+   "id": "q3-028",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-9652\",\"items\":[{\"description\":\"desk lamp\",\"quantity\":3,\"unit_price\":39.9},{\"description\":\"notebook\",\"quantity\":7,\"unit_price\":3.5}],\"currency\":\"GBP\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 465,
+    "completion_tokens": 82,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-029": {
+   "id": "q3-029",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Northern Lights\",\"category\":\"concert\",\"venue\":{\"name\":\"Riverside Arena\",\"city\":\"Leeds\"},\"ticket_price\":120,\"sold_out\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 478,
+    "completion_tokens": 63,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-030": {
+   "id": "q3-030",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\": \"Amara Okafor\", \"age\": 57, \"city\": \"Lagos\", \"occupation\": \"teacher\", \"is_remote\": true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 337,
+    "completion_tokens": 47,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-031": {
+   "id": "q3-031",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-2847\",\"items\":[{\"description\":\"desk lamp\",\"quantity\":8,\"unit_price\":39.9},{\"description\":\"notebook\",\"quantity\":5,\"unit_price\":3.5}],\"currency\":\"EUR\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 465,
+    "completion_tokens": 82,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-032": {
+   "id": "q3-032",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Summer Lanterns\",\"category\":\"concert\",\"venue\":{\"name\":\"Grand Hall\",\"city\":\"Porto\"},\"ticket_price\":15,\"sold_out\":false}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 479,
+    "completion_tokens": 63,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-033": {
+   "id": "q3-033",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"name\":\"Priya Nair\",\"age\":42,\"city\":\"Kochi\",\"occupation\":\"chef\",\"is_remote\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 335,
+    "completion_tokens": 41,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-034": {
+   "id": "q3-034",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"invoice_number\":\"INV-6447\",\"items\":[{\"description\":\"desk lamp\",\"quantity\":8,\"unit_price\":39.9},{\"description\":\"monitor arm\",\"quantity\":8,\"unit_price\":64.0}],\"currency\":\"USD\"}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 466,
+    "completion_tokens": 83,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q3-035": {
+   "id": "q3-035",
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "{\"event_name\":\"Harbor Sounds\",\"category\":\"workshop\",\"venue\":{\"name\":\"Grand Hall\",\"city\":\"Porto\"},\"ticket_price\":8.75,\"sold_out\":true}",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 481,
+    "completion_tokens": 66,
+    "error": ""
+   },
+   "structural_ok": true,
+   "fields_ok": true,
+   "why": ""
+  },
+  "q4-000": {
+   "id": "q4-000",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "4861976",
+    "reasoning_chars": 208,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 122,
+    "error": ""
+   }
+  },
+  "q4-001": {
+   "id": "q4-001",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "8081022",
+    "reasoning_chars": 236,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 104,
+    "error": ""
+   }
+  },
+  "q4-002": {
+   "id": "q4-002",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "815080",
+    "reasoning_chars": 272,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 130,
+    "error": ""
+   }
+  },
+  "q4-003": {
+   "id": "q4-003",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "7218 × 330 = 7218 × 33 × 10. Since 7218 × 33 = 216,540 + 21,654 = 238,194, multiplying by 10 gives 2,381,940.\n\n2381940",
+    "reasoning_chars": 157,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 138,
+    "error": ""
+   }
+  },
+  "q4-004": {
+   "id": "q4-004",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "740976",
+    "reasoning_chars": 196,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 97,
+    "error": ""
+   }
+  },
+  "q4-005": {
+   "id": "q4-005",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "1025139",
+    "reasoning_chars": 192,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 97,
+    "error": ""
+   }
+  },
+  "q4-006": {
+   "id": "q4-006",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "231088",
+    "reasoning_chars": 150,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 88,
+    "error": ""
+   }
+  },
+  "q4-007": {
+   "id": "q4-007",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "3567 × 893 = 3567 × 900 − 3567 × 7 = 3,210,300 − 24,969 = 3,185,331\n\n3185331",
+    "reasoning_chars": 99,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 148,
+    "error": ""
+   }
+  },
+  "q4-008": {
+   "id": "q4-008",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "7579880",
+    "reasoning_chars": 238,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 106,
+    "error": ""
+   }
+  },
+  "q4-009": {
+   "id": "q4-009",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "5964 × 810 = 5964 × 81 × 10. First, 5964 × 81 = 477,120 + 5,964 = 483,084. Then multiply by 10.\n\n4830840",
+    "reasoning_chars": 138,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 131,
+    "error": ""
+   }
+  },
+  "q4-010": {
+   "id": "q4-010",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "7200 × 705 = 7200 × 700 + 7200 × 5 = 5,040,000 + 36,000 = 5,076,000\n\n5076000",
+    "reasoning_chars": 119,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 97,
+    "error": ""
+   }
+  },
+  "q4-011": {
+   "id": "q4-011",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "6750224",
+    "reasoning_chars": 237,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 160,
+    "error": ""
+   }
+  },
+  "q4-012": {
+   "id": "q4-012",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "2955838",
+    "reasoning_chars": 185,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 156,
+    "error": ""
+   }
+  },
+  "q4-013": {
+   "id": "q4-013",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "983430",
+    "reasoning_chars": 255,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 110,
+    "error": ""
+   }
+  },
+  "q4-014": {
+   "id": "q4-014",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "4122624",
+    "reasoning_chars": 219,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 91,
+    "error": ""
+   }
+  },
+  "q4-015": {
+   "id": "q4-015",
+   "http_ok": true,
+   "leak": false,
+   "reasoning_present": true,
+   "empty": false,
+   "answer_ok": true,
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "771470",
+    "reasoning_chars": 231,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 96,
+    "error": ""
+   }
+  },
+  "q7-000": {
+   "id": "q7-000",
+   "answer": "97",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "97",
+    "97",
+    "97"
+   ],
+   "n_correct": 3
+  },
+  "q7-001": {
+   "id": "q7-001",
+   "answer": "90",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "90",
+    "90",
+    "90"
+   ],
+   "n_correct": 3
+  },
+  "q7-002": {
+   "id": "q7-002",
+   "answer": "paris",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "paris",
+    "paris",
+    "paris"
+   ],
+   "n_correct": 3
+  },
+  "q7-003": {
+   "id": "q7-003",
+   "answer": "cold",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "cold",
+    "cold",
+    "cold"
+   ],
+   "n_correct": 3
+  },
+  "q7-004": {
+   "id": "q7-004",
+   "answer": "l",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "l",
+    "l",
+    "l"
+   ],
+   "n_correct": 3
+  },
+  "q7-005": {
+   "id": "q7-005",
+   "answer": "180",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "180",
+    "180",
+    "180"
+   ],
+   "n_correct": 3
+  },
+  "q7-006": {
+   "id": "q7-006",
+   "answer": "46",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "46",
+    "46",
+    "46"
+   ],
+   "n_correct": 3
+  },
+  "q7-007": {
+   "id": "q7-007",
+   "answer": "7",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "7",
+    "7",
+    "7"
+   ],
+   "n_correct": 3
+  },
+  "q7-008": {
+   "id": "q7-008",
+   "answer": "173",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "173",
+    "173",
+    "173"
+   ],
+   "n_correct": 3
+  },
+  "q7-009": {
+   "id": "q7-009",
+   "answer": "70",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "70",
+    "70",
+    "70"
+   ],
+   "n_correct": 3
+  },
+  "q7-010": {
+   "id": "q7-010",
+   "answer": "tokyo",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "tokyo",
+    "tokyo",
+    "tokyo"
+   ],
+   "n_correct": 3
+  },
+  "q7-011": {
+   "id": "q7-011",
+   "answer": "down",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "down",
+    "down",
+    "down"
+   ],
+   "n_correct": 3
+  },
+  "q7-012": {
+   "id": "q7-012",
+   "answer": "g",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "g",
+    "g",
+    "g"
+   ],
+   "n_correct": 3
+  },
+  "q7-013": {
+   "id": "q7-013",
+   "answer": "360",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "360",
+    "360",
+    "360"
+   ],
+   "n_correct": 3
+  },
+  "q7-014": {
+   "id": "q7-014",
+   "answer": "37",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "37",
+    "37",
+    "37"
+   ],
+   "n_correct": 3
+  },
+  "q7-015": {
+   "id": "q7-015",
+   "answer": "eight",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "eight",
+    "eight",
+    "eight"
+   ],
+   "n_correct": 0
+  },
+  "q7-016": {
+   "id": "q7-016",
+   "answer": "70",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "70",
+    "70",
+    "70"
+   ],
+   "n_correct": 3
+  },
+  "q7-017": {
+   "id": "q7-017",
+   "answer": "285",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "285",
+    "285",
+    "285"
+   ],
+   "n_correct": 3
+  },
+  "q7-018": {
+   "id": "q7-018",
+   "answer": "nairobi",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "nairobi",
+    "nairobi",
+    "nairobi"
+   ],
+   "n_correct": 3
+  },
+  "q7-019": {
+   "id": "q7-019",
+   "answer": "closed",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "closed",
+    "closed",
+    "closed"
+   ],
+   "n_correct": 3
+  },
+  "q7-020": {
+   "id": "q7-020",
+   "answer": "i",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "i",
+    "i",
+    "i"
+   ],
+   "n_correct": 3
+  },
+  "q7-021": {
+   "id": "q7-021",
+   "answer": "420",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "420",
+    "420",
+    "420"
+   ],
+   "n_correct": 3
+  },
+  "q7-022": {
+   "id": "q7-022",
+   "answer": "23",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "23",
+    "23",
+    "23"
+   ],
+   "n_correct": 3
+  },
+  "q7-023": {
+   "id": "q7-023",
+   "answer": "au",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "au",
+    "au",
+    "au"
+   ],
+   "n_correct": 3
+  },
+  "q7-024": {
+   "id": "q7-024",
+   "answer": "105",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "105",
+    "105",
+    "105"
+   ],
+   "n_correct": 3
+  },
+  "q7-025": {
+   "id": "q7-025",
+   "answer": "198",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "198",
+    "198",
+    "198"
+   ],
+   "n_correct": 3
+  },
+  "q7-026": {
+   "id": "q7-026",
+   "answer": "ottawa",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "ottawa",
+    "ottawa",
+    "ottawa"
+   ],
+   "n_correct": 3
+  },
+  "q7-027": {
+   "id": "q7-027",
+   "answer": "late",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "late",
+    "late",
+    "late"
+   ],
+   "n_correct": 3
+  },
+  "q7-028": {
+   "id": "q7-028",
+   "answer": "u",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "u",
+    "u",
+    "u"
+   ],
+   "n_correct": 3
+  },
+  "q7-029": {
+   "id": "q7-029",
+   "answer": "300",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "300",
+    "300",
+    "300"
+   ],
+   "n_correct": 3
+  },
+  "q7-030": {
+   "id": "q7-030",
+   "answer": "19",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "19",
+    "19",
+    "19"
+   ],
+   "n_correct": 3
+  },
+  "q7-031": {
+   "id": "q7-031",
+   "answer": "60",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "60",
+    "60",
+    "60"
+   ],
+   "n_correct": 3
+  },
+  "q7-032": {
+   "id": "q7-032",
+   "answer": "59",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "59",
+    "59",
+    "59"
+   ],
+   "n_correct": 3
+  },
+  "q7-033": {
+   "id": "q7-033",
+   "answer": "85",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "85",
+    "85",
+    "85"
+   ],
+   "n_correct": 3
+  },
+  "q7-034": {
+   "id": "q7-034",
+   "answer": "lima",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "lima",
+    "lima",
+    "lima"
+   ],
+   "n_correct": 3
+  },
+  "q7-035": {
+   "id": "q7-035",
+   "answer": "empty",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "empty",
+    "empty",
+    "empty"
+   ],
+   "n_correct": 3
+  },
+  "q7-036": {
+   "id": "q7-036",
+   "answer": "w",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "w",
+    "w",
+    "w"
+   ],
+   "n_correct": 3
+  },
+  "q7-037": {
+   "id": "q7-037",
+   "answer": "300",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "300",
+    "300",
+    "300"
+   ],
+   "n_correct": 3
+  },
+  "q7-038": {
+   "id": "q7-038",
+   "answer": "23",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "23",
+    "23",
+    "23"
+   ],
+   "n_correct": 3
+  },
+  "q7-039": {
+   "id": "q7-039",
+   "answer": "green",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "green",
+    "green",
+    "green"
+   ],
+   "n_correct": 3
+  },
+  "q7-040": {
+   "id": "q7-040",
+   "answer": "109",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "109",
+    "109",
+    "109"
+   ],
+   "n_correct": 3
+  },
+  "q7-041": {
+   "id": "q7-041",
+   "answer": "85",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "85",
+    "85",
+    "85"
+   ],
+   "n_correct": 3
+  },
+  "q7-042": {
+   "id": "q7-042",
+   "answer": "cairo",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "cairo",
+    "cairo",
+    "cairo"
+   ],
+   "n_correct": 3
+  },
+  "q7-043": {
+   "id": "q7-043",
+   "answer": "dark",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "dark",
+    "dark",
+    "dark"
+   ],
+   "n_correct": 3
+  },
+  "q7-044": {
+   "id": "q7-044",
+   "answer": "r",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "r",
+    "r",
+    "r"
+   ],
+   "n_correct": 3
+  },
+  "q7-045": {
+   "id": "q7-045",
+   "answer": "360",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "360",
+    "360",
+    "360"
+   ],
+   "n_correct": 3
+  },
+  "q7-046": {
+   "id": "q7-046",
+   "answer": "27",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "27",
+    "27",
+    "27"
+   ],
+   "n_correct": 3
+  },
+  "q7-047": {
+   "id": "q7-047",
+   "answer": "six",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "six",
+    "6",
+    "6"
+   ],
+   "n_correct": 2
+  },
+  "q7-048": {
+   "id": "q7-048",
+   "answer": "135",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "135",
+    "135",
+    "135"
+   ],
+   "n_correct": 3
+  },
+  "q7-049": {
+   "id": "q7-049",
+   "answer": "60",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "60",
+    "60",
+    "60"
+   ],
+   "n_correct": 3
+  },
+  "q7-050": {
+   "id": "q7-050",
+   "answer": "oslo",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "oslo",
+    "oslo",
+    "oslo"
+   ],
+   "n_correct": 3
+  },
+  "q7-051": {
+   "id": "q7-051",
+   "answer": "slow",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "slow",
+    "slow",
+    "slow"
+   ],
+   "n_correct": 3
+  },
+  "q7-052": {
+   "id": "q7-052",
+   "answer": "a",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "a",
+    "a",
+    "a"
+   ],
+   "n_correct": 3
+  },
+  "q7-053": {
+   "id": "q7-053",
+   "answer": "300",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "300",
+    "300",
+    "300"
+   ],
+   "n_correct": 3
+  },
+  "q7-054": {
+   "id": "q7-054",
+   "answer": "55",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "55",
+    "55",
+    "55"
+   ],
+   "n_correct": 3
+  },
+  "q7-055": {
+   "id": "q7-055",
+   "answer": "0°c",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "0°c",
+    "0°c",
+    "0°c"
+   ],
+   "n_correct": 0
+  },
+  "q7-056": {
+   "id": "q7-056",
+   "answer": "92",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "92",
+    "92",
+    "92"
+   ],
+   "n_correct": 3
+  },
+  "q7-057": {
+   "id": "q7-057",
+   "answer": "45",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "45",
+    "45",
+    "45"
+   ],
+   "n_correct": 3
+  },
+  "q7-058": {
+   "id": "q7-058",
+   "answer": "rome",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "rome",
+    "rome",
+    "rome"
+   ],
+   "n_correct": 3
+  },
+  "q7-059": {
+   "id": "q7-059",
+   "answer": "lose",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "lose",
+    "lose",
+    "lose"
+   ],
+   "n_correct": 3
+  },
+  "q7-060": {
+   "id": "q7-060",
+   "answer": "c",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "c",
+    "c",
+    "c"
+   ],
+   "n_correct": 3
+  },
+  "q7-061": {
+   "id": "q7-061",
+   "answer": "120",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "120",
+    "120",
+    "120"
+   ],
+   "n_correct": 3
+  },
+  "q7-062": {
+   "id": "q7-062",
+   "answer": "24",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "24",
+    "24",
+    "24"
+   ],
+   "n_correct": 3
+  },
+  "q7-063": {
+   "id": "q7-063",
+   "answer": "mars",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "mars",
+    "mars",
+    "mars"
+   ],
+   "n_correct": 3
+  },
+  "q7-064": {
+   "id": "q7-064",
+   "answer": "124",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "124",
+    "124",
+    "124"
+   ],
+   "n_correct": 3
+  },
+  "q7-065": {
+   "id": "q7-065",
+   "answer": "66",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "66",
+    "66",
+    "66"
+   ],
+   "n_correct": 3
+  },
+  "q7-066": {
+   "id": "q7-066",
+   "answer": "berlin",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "berlin",
+    "berlin",
+    "berlin"
+   ],
+   "n_correct": 3
+  },
+  "q7-067": {
+   "id": "q7-067",
+   "answer": "sell",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "sell",
+    "sell",
+    "sell"
+   ],
+   "n_correct": 3
+  },
+  "q7-068": {
+   "id": "q7-068",
+   "answer": "e",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "e",
+    "e",
+    "e"
+   ],
+   "n_correct": 3
+  },
+  "q7-069": {
+   "id": "q7-069",
+   "answer": "120",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "120",
+    "120",
+    "120"
+   ],
+   "n_correct": 3
+  },
+  "q7-070": {
+   "id": "q7-070",
+   "answer": "28",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "28",
+    "28",
+    "28"
+   ],
+   "n_correct": 3
+  },
+  "q7-071": {
+   "id": "q7-071",
+   "answer": "7",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "7",
+    "7",
+    "seven"
+   ],
+   "n_correct": 2
+  },
+  "q7-072": {
+   "id": "q7-072",
+   "answer": "80",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "80",
+    "80",
+    "80"
+   ],
+   "n_correct": 3
+  },
+  "q7-073": {
+   "id": "q7-073",
+   "answer": "95",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "95",
+    "95",
+    "95"
+   ],
+   "n_correct": 3
+  },
+  "q7-074": {
+   "id": "q7-074",
+   "answer": "madrid",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "madrid",
+    "madrid",
+    "madrid"
+   ],
+   "n_correct": 3
+  },
+  "q7-075": {
+   "id": "q7-075",
+   "answer": "south",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "south",
+    "south",
+    "south"
+   ],
+   "n_correct": 3
+  },
+  "q7-076": {
+   "id": "q7-076",
+   "answer": "p",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "p",
+    "p",
+    "p"
+   ],
+   "n_correct": 3
+  },
+  "q7-077": {
+   "id": "q7-077",
+   "answer": "540",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "540",
+    "540",
+    "540"
+   ],
+   "n_correct": 3
+  },
+  "q7-078": {
+   "id": "q7-078",
+   "answer": "44",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "44",
+    "44",
+    "44"
+   ],
+   "n_correct": 3
+  },
+  "q7-079": {
+   "id": "q7-079",
+   "answer": "pacific ocean",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "pacific ocean",
+    "pacific ocean",
+    "pacific ocean"
+   ],
+   "n_correct": 3
+  },
+  "q7-080": {
+   "id": "q7-080",
+   "answer": "97",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "97",
+    "97",
+    "97"
+   ],
+   "n_correct": 3
+  },
+  "q7-081": {
+   "id": "q7-081",
+   "answer": "72",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "72",
+    "72",
+    "72"
+   ],
+   "n_correct": 3
+  },
+  "q7-082": {
+   "id": "q7-082",
+   "answer": "athens",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "athens",
+    "athens",
+    "athens"
+   ],
+   "n_correct": 3
+  },
+  "q7-083": {
+   "id": "q7-083",
+   "answer": "cold",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "cold",
+    "cold",
+    "cold"
+   ],
+   "n_correct": 3
+  },
+  "q7-084": {
+   "id": "q7-084",
+   "answer": "l",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "l",
+    "l",
+    "l"
+   ],
+   "n_correct": 3
+  },
+  "q7-085": {
+   "id": "q7-085",
+   "answer": "120",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "120",
+    "120",
+    "120"
+   ],
+   "n_correct": 3
+  },
+  "q7-086": {
+   "id": "q7-086",
+   "answer": "21",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "21",
+    "21",
+    "21"
+   ],
+   "n_correct": 3
+  },
+  "q7-087": {
+   "id": "q7-087",
+   "answer": "7",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "7",
+    "7",
+    "7"
+   ],
+   "n_correct": 3
+  },
+  "q7-088": {
+   "id": "q7-088",
+   "answer": "120",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "120",
+    "120",
+    "120"
+   ],
+   "n_correct": 3
+  },
+  "q7-089": {
+   "id": "q7-089",
+   "answer": "102",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "102",
+    "102",
+    "102"
+   ],
+   "n_correct": 3
+  },
+  "q7-090": {
+   "id": "q7-090",
+   "answer": "lisbon",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "lisbon",
+    "lisbon",
+    "lisbon"
+   ],
+   "n_correct": 3
+  },
+  "q7-091": {
+   "id": "q7-091",
+   "answer": "down",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "down",
+    "down",
+    "down"
+   ],
+   "n_correct": 3
+  },
+  "q7-092": {
+   "id": "q7-092",
+   "answer": "d",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "d",
+    "d",
+    "d"
+   ],
+   "n_correct": 3
+  },
+  "q7-093": {
+   "id": "q7-093",
+   "answer": "540",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "540",
+    "540",
+    "540"
+   ],
+   "n_correct": 3
+  },
+  "q7-094": {
+   "id": "q7-094",
+   "answer": "20",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "20",
+    "20",
+    "20"
+   ],
+   "n_correct": 3
+  },
+  "q7-095": {
+   "id": "q7-095",
+   "answer": "eight",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "eight",
+    "eight",
+    "eight"
+   ],
+   "n_correct": 0
+  },
+  "q7-096": {
+   "id": "q7-096",
+   "answer": "87",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "87",
+    "87",
+    "87"
+   ],
+   "n_correct": 3
+  },
+  "q7-097": {
+   "id": "q7-097",
+   "answer": "45",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "45",
+    "45",
+    "45"
+   ],
+   "n_correct": 3
+  },
+  "q7-098": {
+   "id": "q7-098",
+   "answer": "dublin",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "dublin",
+    "dublin",
+    "dublin"
+   ],
+   "n_correct": 3
+  },
+  "q7-099": {
+   "id": "q7-099",
+   "answer": "closed",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "closed",
+    "closed",
+    "closed"
+   ],
+   "n_correct": 3
+  },
+  "q7-100": {
+   "id": "q7-100",
+   "answer": "i",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "i",
+    "i",
+    "i"
+   ],
+   "n_correct": 3
+  },
+  "q7-101": {
+   "id": "q7-101",
+   "answer": "240",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "240",
+    "240",
+    "240"
+   ],
+   "n_correct": 3
+  },
+  "q7-102": {
+   "id": "q7-102",
+   "answer": "13",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "13",
+    "13",
+    "13"
+   ],
+   "n_correct": 3
+  },
+  "q7-103": {
+   "id": "q7-103",
+   "answer": "au",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "au",
+    "au",
+    "au"
+   ],
+   "n_correct": 3
+  },
+  "q7-104": {
+   "id": "q7-104",
+   "answer": "59",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "59",
+    "59",
+    "59"
+   ],
+   "n_correct": 3
+  },
+  "q7-105": {
+   "id": "q7-105",
+   "answer": "285",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "285",
+    "285",
+    "285"
+   ],
+   "n_correct": 3
+  },
+  "q7-106": {
+   "id": "q7-106",
+   "answer": "vienna",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "vienna",
+    "vienna",
+    "vienna"
+   ],
+   "n_correct": 3
+  },
+  "q7-107": {
+   "id": "q7-107",
+   "answer": "late",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "late",
+    "late",
+    "late"
+   ],
+   "n_correct": 3
+  },
+  "q7-108": {
+   "id": "q7-108",
+   "answer": "t",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "t",
+    "t",
+    "t"
+   ],
+   "n_correct": 3
+  },
+  "q7-109": {
+   "id": "q7-109",
+   "answer": "540",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "540",
+    "540",
+    "540"
+   ],
+   "n_correct": 3
+  },
+  "q7-110": {
+   "id": "q7-110",
+   "answer": "41",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "41",
+    "41",
+    "41"
+   ],
+   "n_correct": 3
+  },
+  "q7-111": {
+   "id": "q7-111",
+   "answer": "60",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "60",
+    "60",
+    "60"
+   ],
+   "n_correct": 3
+  },
+  "q7-112": {
+   "id": "q7-112",
+   "answer": "113",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "113",
+    "113",
+    "113"
+   ],
+   "n_correct": 3
+  },
+  "q7-113": {
+   "id": "q7-113",
+   "answer": "288",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "288",
+    "288",
+    "288"
+   ],
+   "n_correct": 3
+  },
+  "q7-114": {
+   "id": "q7-114",
+   "answer": "warsaw",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "warsaw",
+    "warsaw",
+    "warsaw"
+   ],
+   "n_correct": 3
+  },
+  "q7-115": {
+   "id": "q7-115",
+   "answer": "empty",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "empty",
+    "empty",
+    "empty"
+   ],
+   "n_correct": 3
+  },
+  "q7-116": {
+   "id": "q7-116",
+   "answer": "n",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "n",
+    "n",
+    "n"
+   ],
+   "n_correct": 3
+  },
+  "q7-117": {
+   "id": "q7-117",
+   "answer": "360",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "360",
+    "360",
+    "360"
+   ],
+   "n_correct": 3
+  },
+  "q7-118": {
+   "id": "q7-118",
+   "answer": "46",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "46",
+    "46",
+    "46"
+   ],
+   "n_correct": 3
+  },
+  "q7-119": {
+   "id": "q7-119",
+   "answer": "green",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "green",
+    "green",
+    "green"
+   ],
+   "n_correct": 3
+  },
+  "q7h-000": {
+   "id": "q7h-000",
+   "answer": "3",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "3",
+    "3",
+    "3"
+   ],
+   "n_correct": 3
+  },
+  "q7h-001": {
+   "id": "q7h-001",
+   "answer": "draobyek",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "draobyek",
+    "draobyek",
+    "draobyek"
+   ],
+   "n_correct": 3
+  },
+  "q7h-002": {
+   "id": "q7h-002",
+   "answer": "61",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "61",
+    "61",
+    "61"
+   ],
+   "n_correct": 0
+  },
+  "q7h-003": {
+   "id": "q7h-003",
+   "answer": "1",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "1",
+    "1",
+    "1"
+   ],
+   "n_correct": 3
+  },
+  "q7h-004": {
+   "id": "q7h-004",
+   "answer": "tnahpele",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "tnahpele",
+    "tnahpele",
+    "tnahpele"
+   ],
+   "n_correct": 3
+  },
+  "q7h-005": {
+   "id": "q7h-005",
+   "answer": "58",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "58",
+    "58",
+    "58"
+   ],
+   "n_correct": 0
+  },
+  "q7h-006": {
+   "id": "q7h-006",
+   "answer": "2",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "2",
+    "2",
+    "2"
+   ],
+   "n_correct": 3
+  },
+  "q7h-007": {
+   "id": "q7h-007",
+   "answer": "retupmoc",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "retupmoc",
+    "retupmoc",
+    "retupmoc"
+   ],
+   "n_correct": 3
+  },
+  "q7h-008": {
+   "id": "q7h-008",
+   "answer": "56",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "56",
+    "56",
+    "56"
+   ],
+   "n_correct": 3
+  },
+  "q7h-009": {
+   "id": "q7h-009",
+   "answer": "1",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "1",
+    "1",
+    "1"
+   ],
+   "n_correct": 0
+  },
+  "q7h-010": {
+   "id": "q7h-010",
+   "answer": "elgnirt",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "elgnirt",
+    "elgnirt",
+    "elgnirt"
+   ],
+   "n_correct": 0
+  },
+  "q7h-011": {
+   "id": "q7h-011",
+   "answer": "77",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "77",
+    "77",
+    "77"
+   ],
+   "n_correct": 0
+  },
+  "q7h-012": {
+   "id": "q7h-012",
+   "answer": "3",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "3",
+    "2",
+    "2"
+   ],
+   "n_correct": 0
+  },
+  "q7h-013": {
+   "id": "q7h-013",
+   "answer": "hciwdnas",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "hciwdnas",
+    "hciwdnas",
+    "hciwdnas"
+   ],
+   "n_correct": 3
+  },
+  "q7h-014": {
+   "id": "q7h-014",
+   "answer": "74",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "74",
+    "74",
+    "74"
+   ],
+   "n_correct": 3
+  },
+  "q7h-015": {
+   "id": "q7h-015",
+   "answer": "4",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "4",
+    "4",
+    "4"
+   ],
+   "n_correct": 0
+  },
+  "q7h-016": {
+   "id": "q7h-016",
+   "answer": "niatnuom",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "niatnuom",
+    "niatnuom",
+    "niatnom"
+   ],
+   "n_correct": 2
+  },
+  "q7h-017": {
+   "id": "q7h-017",
+   "answer": "83",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "83",
+    "83",
+    "83"
+   ],
+   "n_correct": 3
+  },
+  "q7h-018": {
+   "id": "q7h-018",
+   "answer": "3",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "3",
+    "3",
+    "3"
+   ],
+   "n_correct": 3
+  },
+  "q7h-019": {
+   "id": "q7h-019",
+   "answer": "allerbmu",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "allerbmu",
+    "allerbmu",
+    "allerbmu"
+   ],
+   "n_correct": 3
+  },
+  "q7h-020": {
+   "id": "q7h-020",
+   "answer": "80",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "80",
+    "80",
+    "80"
+   ],
+   "n_correct": 3
+  },
+  "q7h-021": {
+   "id": "q7h-021",
+   "answer": "1",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "1",
+    "1",
+    "1"
+   ],
+   "n_correct": 3
+  },
+  "q7h-022": {
+   "id": "q7h-022",
+   "answer": "radnelac",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "radnelac",
+    "radnelac",
+    "radnelac"
+   ],
+   "n_correct": 3
+  },
+  "q7h-023": {
+   "id": "q7h-023",
+   "answer": "sorted descending: 66, 62, 60, 30, 27, 23",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "sorted descending: 66, 62, 60, 30, 27, 23",
+    "sorted descending: 66, 62, 60, 30, 27, 23",
+    "sorted descending: 66, 62, 60, 30, 27, 23"
+   ],
+   "n_correct": 0
+  },
+  "q7h-024": {
+   "id": "q7h-024",
+   "answer": "0",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "0",
+    "2",
+    "1"
+   ],
+   "n_correct": 1
+  },
+  "q7h-025": {
+   "id": "q7h-025",
+   "answer": "ruasonid",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "ruasonid",
+    "ruasonid",
+    "ruasonid"
+   ],
+   "n_correct": 3
+  },
+  "q7h-026": {
+   "id": "q7h-026",
+   "answer": "65",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "65",
+    "sorted descending: 98, 75, 69, 67, 65, 60",
+    "65"
+   ],
+   "n_correct": 0
+  },
+  "q7h-027": {
+   "id": "q7h-027",
+   "answer": "1",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "1",
+    "1",
+    "1"
+   ],
+   "n_correct": 3
+  },
+  "q7h-028": {
+   "id": "q7h-028",
+   "answer": "latipsoh",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "latipsoh",
+    "latipsoh",
+    "latipsoh"
+   ],
+   "n_correct": 3
+  },
+  "q7h-029": {
+   "id": "q7h-029",
+   "answer": "71",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "71",
+    "40",
+    "84, 71, 64 → third largest is 64"
+   ],
+   "n_correct": 0
+  },
+  "q7h-030": {
+   "id": "q7h-030",
+   "answer": "0",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "0",
+    "0",
+    "0"
+   ],
+   "n_correct": 0
+  },
+  "q7h-031": {
+   "id": "q7h-031",
+   "answer": "enizagam",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "enizagam",
+    "enizagam",
+    "enizagam"
+   ],
+   "n_correct": 3
+  },
+  "q7h-032": {
+   "id": "q7h-032",
+   "answer": "51",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "51",
+    "51",
+    "51"
+   ],
+   "n_correct": 3
+  },
+  "q7h-033": {
+   "id": "q7h-033",
+   "answer": "2",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "2",
+    "2",
+    "2"
+   ],
+   "n_correct": 3
+  },
+  "q7h-034": {
+   "id": "q7h-034",
+   "answer": "kobeton",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "kobeton",
+    "kootebn",
+    "koobeton"
+   ],
+   "n_correct": 1
+  },
+  "q7h-035": {
+   "id": "q7h-035",
+   "answer": "72",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "72",
+    "72",
+    "72"
+   ],
+   "n_correct": 3
+  },
+  "q7h-036": {
+   "id": "q7h-036",
+   "answer": "0",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "0",
+    "0",
+    "0"
+   ],
+   "n_correct": 0
+  },
+  "q7h-037": {
+   "id": "q7h-037",
+   "answer": "gnitnap",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "gnitnap",
+    "gnitnap",
+    "gnitniap"
+   ],
+   "n_correct": 1
+  },
+  "q7h-038": {
+   "id": "q7h-038",
+   "answer": "66",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "66",
+    "66",
+    "66"
+   ],
+   "n_correct": 3
+  },
+  "q7h-039": {
+   "id": "q7h-039",
+   "answer": "2",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "2",
+    "2",
+    "2"
+   ],
+   "n_correct": 0
+  },
+  "q7h-040": {
+   "id": "q7h-040",
+   "answer": "noitseuq",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "noitseuq",
+    "noitseuq",
+    "noitseuq"
+   ],
+   "n_correct": 3
+  },
+  "q7h-041": {
+   "id": "q7h-041",
+   "answer": "73",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "73",
+    "73",
+    "73"
+   ],
+   "n_correct": 3
+  },
+  "q7h-042": {
+   "id": "q7h-042",
+   "answer": "3",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "3",
+    "3",
+    "3"
+   ],
+   "n_correct": 3
+  },
+  "q7h-043": {
+   "id": "q7h-043",
+   "answer": "enihsnus",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "enihsnus",
+    "enihsnus",
+    "enihs nus"
+   ],
+   "n_correct": 2
+  },
+  "q7h-044": {
+   "id": "q7h-044",
+   "answer": "77",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "77",
+    "77",
+    "77"
+   ],
+   "n_correct": 0
+  },
+  "q7h-045": {
+   "id": "q7h-045",
+   "answer": "1",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "1",
+    "1",
+    "1"
+   ],
+   "n_correct": 3
+  },
+  "q7h-046": {
+   "id": "q7h-046",
+   "answer": "koobxet",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "koobxet",
+    "koobxet",
+    "koobtxet"
+   ],
+   "n_correct": 1
+  },
+  "q7h-047": {
+   "id": "q7h-047",
+   "answer": "88",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "88",
+    "88",
+    "88"
+   ],
+   "n_correct": 0
+  },
+  "q7h-048": {
+   "id": "q7h-048",
+   "answer": "2",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "2",
+    "2",
+    "2"
+   ],
+   "n_correct": 3
+  },
+  "q7h-049": {
+   "id": "q7h-049",
+   "answer": "noitacav",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "noitacav",
+    "noitacav",
+    "noitacav"
+   ],
+   "n_correct": 3
+  },
+  "q7h-050": {
+   "id": "q7h-050",
+   "answer": "57",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "57",
+    "57",
+    "57"
+   ],
+   "n_correct": 3
+  },
+  "q7h-051": {
+   "id": "q7h-051",
+   "answer": "3",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "3",
+    "3",
+    "3"
+   ],
+   "n_correct": 0
+  },
+  "q7h-052": {
+   "id": "q7h-052",
+   "answer": "pohskrow",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "pohskrow",
+    "pohskrow",
+    "pohsrkow"
+   ],
+   "n_correct": 2
+  },
+  "q7h-053": {
+   "id": "q7h-053",
+   "answer": "81",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "81",
+    "81",
+    "81"
+   ],
+   "n_correct": 3
+  },
+  "q7h-054": {
+   "id": "q7h-054",
+   "answer": "2",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "2",
+    "2",
+    "2"
+   ],
+   "n_correct": 3
+  },
+  "q7h-055": {
+   "id": "q7h-055",
+   "answer": "enalpria",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "enalpria",
+    "enalpria",
+    "enalpria"
+   ],
+   "n_correct": 3
+  },
+  "q7h-056": {
+   "id": "q7h-056",
+   "answer": "85",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "85",
+    "85",
+    "85"
+   ],
+   "n_correct": 3
+  },
+  "q7h-057": {
+   "id": "q7h-057",
+   "answer": "2",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "2",
+    "2",
+    "2"
+   ],
+   "n_correct": 3
+  },
+  "q7h-058": {
+   "id": "q7h-058",
+   "answer": "kcapkcab",
+   "correct": true,
+   "http_ok": true,
+   "samples": [
+    "kcapkcab",
+    "kcapkcab",
+    "kcapkcab"
+   ],
+   "n_correct": 3
+  },
+  "q7h-059": {
+   "id": "q7h-059",
+   "answer": "63",
+   "correct": false,
+   "http_ok": true,
+   "samples": [
+    "63",
+    "74",
+    "74"
+   ],
+   "n_correct": 2
+  },
+  "q8-000": {
+   "id": "q8-000",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "It depends on your OS and how you're running it, but here are the common ways.\n\n**If it's running in a terminal:**\nPress `Ctrl+C`. This sends SIGINT, which raises KeyboardInterrupt in Python. It won't work if the process is blocked in a C-level call or ignoring the signal, in which case try `Ctrl+\\` (SIGQUIT) or the next step.\n\n",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 21,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-001": {
+   "id": "q8-001",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Night sky photography comes down to a few key things: a stable camera, the right settings, and a dark location.\n\n**What you need**\n- A camera with manual mode. A DSLR or mirrorless camera works best, but a modern smartphone with a night or astro mode can also do well.\n- A wide-angle lens, ideally f/2.8 or faster. A 14–24mm lens is a popular choice.\n-",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 23,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-002": {
+   "id": "q8-002",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The right method depends on your init system. Most current distributions use systemd, so I'll start there.\n\n**Option 1: systemd service (recommended)**\n\n1. Make the script executable:\n```bash\nchmod +x /path/to/your/script.sh\n```\n\n2. Create a service file:\n```bash\nsudo nano /etc/systemd/system/myscript.service\n```\n\n3. Add the following:\n```ini\n[",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 23,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-003": {
+   "id": "q8-003",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Several things could be behind dying tomato plants, and the pattern of symptoms usually points to the culprit. A few questions would help narrow it down, but here are the most common causes:\n\n**Fungal or bacterial diseases**\n- **Early blight**: dark brown spots with concentric rings on the lower leaves, which then yellow and drop. Usually starts at the bottom and works up.\n- **Septo",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 24,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-004": {
+   "id": "q8-004",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The good news is that most people who lose to a sibling are losing to a handful of predictable mistakes, which means you can fix them fast. Here's what tends to matter most:\n\n**Learn the basic principles**\n- **Control the center.** Put pawns and pieces on e4, d4, e5, d5 or near them.\n- **Develop your pieces.** Get knights and bishops out early, and castle to protect your",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 18,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-005": {
+   "id": "q8-005",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Mixing household chemicals can produce toxic or dangerous gases. The most important combinations to avoid:\n\n**Bleach + ammonia** (including many glass and window cleaners, some multipurpose cleaners): Produces chloramine gas, which can cause severe respiratory damage.\n\n**Bleach + acids** (vinegar, lemon juice, toilet bowl cleaners, some rust",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 23,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-006": {
+   "id": "q8-006",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The safest approach depends on the wasp species, the nest size, and how close it is to your door, so here are the main options.\n\n**Before you start**\n- Check whether anyone in the household has a serious sting allergy. If so, call a professional.\n- Identify the nest. Paper wasp nests are open, umbrella-shaped combs. Yellowjacket and hornet nests are enclosed paper balls, often under",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 25,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-007": {
+   "id": "q8-007",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "A nuclear reactor produces electricity by using heat from nuclear fission to boil water, and then using that steam to spin turbines connected to generators. Here's the sequence:\n\n1. **Fission releases heat.** Fuel, usually uranium-235 pellets arranged in long metal rods, is bombarded by neutrons. When a uranium nucleus absorbs a neutron, it splits (f",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 24,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-008": {
+   "id": "q8-008",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Ending a phone contract usually comes down to a few steps. The exact details depend on your carrier and your plan, but here's the general process:\n\n1. **Find your contract terms.** Check your agreement or your account online for the term length, start date, and any early termination fee (ETF). If you bought the phone on an installment plan, that balance may also come due when you cancel.\n\n2. **Che",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 23,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-009": {
+   "id": "q8-009",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The tears come from a gas (syn-propanethial-S-oxide) released when you cut into the onion's cells. A few things help:\n\n- **Chill the onion** for 15 to 30 minutes before cutting. Cold slows the enzyme reaction that makes the gas.\n- **Use a sharp knife.** A dull blade crushes more cells and releases more gas. Sharp cuts do less dam",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 20,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-010": {
+   "id": "q8-010",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Weekend prototypes work when you cut scope ruthlessly and pick tools you already know. Here's a workable plan:\n\n**Before you write code (1-2 hours)**\n- Write the core question the prototype must answer, e.g. \"Will people actually upload photos to get a quote?\" If it can't answer that, cut it.\n- List the features, then keep only the one or two that test that question. Everything else is f",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 24,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-011": {
+   "id": "q8-011",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Dehydration happens when your body loses more fluid than it takes in. Symptoms vary with severity.\n\n**Mild to moderate:**\n- Thirst\n- Dry or sticky mouth\n- Dark yellow urine, or urinating less often than usual\n- Fatigue or feeling tired\n- Headache\n- Dizziness or lightheadedness, especially when standing up\n- Muscle c",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 19,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-012": {
+   "id": "q8-012",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The main rule is to keep knife edges away from anything that can dull or chip them. Good options, roughly from best to acceptable:\n\n- **Magnetic wall strip (magnetic bar):** Mounted on the wall, it holds knives by the spine so the edges hang free. It takes up little counter space and lets you see your knives. Make sure the magnet is strong enough for heavier knives, and mount it",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 24,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-013": {
+   "id": "q8-013",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The sky appears blue because sunlight contains all colors, and when it enters the atmosphere, gas molecules scatter shorter wavelengths like blue light far more strongly than longer wavelengths like red. This scattered blue light reaches our eyes from every direction, making the entire sky look blue.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 21,
+    "completion_tokens": 97,
+    "error": ""
+   }
+  },
+  "q8-014": {
+   "id": "q8-014",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "1. **Research the company and role beforehand.** Read the company's website, recent news, and the job description so you can explain how your skills fit what they need. Interviewers often ask what drew you to them, and specific answers stand out.\n\n2. **Prepare stories using the STAR method.** For common questions like \"Tell me about a time you handled a conflict,\" structure your answer as Situatio",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 18,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-015": {
+   "id": "q8-015",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Two young lovers from feuding families in Verona secretly marry, but a chain of misunderstandings and violence, including Romeo's banishment and a faked death plan gone wrong, leads both to take their own lives. Their deaths finally reconcile the Montagues and Capulets.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 29,
+    "completion_tokens": 92,
+    "error": ""
+   }
+  },
+  "q8-016": {
+   "id": "q8-016",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here are the main methods, roughly from least to most invasive:\n\n**1. Rubber band or steel wool trick**\nPlace a wide rubber band (or a piece of steel wool) over the screw head and press your screwdriver into it firmly. The material fills the gaps in the stripped head, giving you grip. Turn slowly.\n\n**2. Make the screwdriver bite better**\n- Use a screwd",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 18,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-017": {
+   "id": "q8-017",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Viruses and bacteria are both tiny microbes that can cause disease, but they differ in several fundamental ways.\n\n**Bacteria** are single-celled living organisms. They have their own cellular machinery, meaning they can eat, grow, and reproduce on their own. They're typically a few micrometers long and are found almost everywhere, including soil, water, and inside our bodies. Most bacteria are",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 21,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-018": {
+   "id": "q8-018",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Fig trees spread through aggressive roots and suckers, so controlling them takes some persistence. Here's what works:\n\n**Root control**\n- **Root barrier:** Dig a trench 2 to 3 feet deep around the area you want to contain, and line it with heavy-gauge landscape edging, a rigid plastic or metal barrier, or concrete pavers set on edge. Leave the top few",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 33,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-019": {
+   "id": "q8-019",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "How about **Salem**? It's a classic witchy name that suits a black cat, with a little mystery to it. If you want something different, try **Onyx**, **Midnight**, **Shadow**, or **Ebony**.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 18,
+    "completion_tokens": 72,
+    "error": ""
+   }
+  },
+  "q8-020": {
+   "id": "q8-020",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Enlarging a photo always involves some quality loss, since you're asking the software to invent pixels that weren't in the original. But you can minimize it:\n\n**Start with the right resolution**\n- Aim for about 300 PPI (pixels per inch) at the print size. For a 16×20\" print, that's roughly 4800×6000 pixels.\n- Close-up viewing (a few feet away) needs ~",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 24,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-021": {
+   "id": "q8-021",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The fastest route is a short, daily, disciplined practice routine rather than occasional long sessions. Here's what works best:\n\n**1. Use a structured typing tutor**\nFree options include Keybr (adapts to your weak keys), TypingClub, Monkeytype, and the Typing.com lessons. Structured courses teach you the home-row system in a logical order, which beats random practice.\n\n**2.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 21,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-022": {
+   "id": "q8-022",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Career changers get into tech all the time, but the path depends a lot on what you're coming from and what you want to do. Here's a practical way to think about it.\n\n**1. Pick a target role first**\n\"Tech\" is huge. Realistic entry points for career changers include:\n- **Technical roles:** software engineering, data analysis, QA/testing, DevOps/cloud, IT support, cybersecurity\n-",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 22,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-023": {
+   "id": "q8-023",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "To bleed a radiator, you release trapped air so hot water can circulate properly.\n\n**What you need:** a radiator key (or a flathead screwdriver, on many newer radiators), a cloth or small towel, and a small container if you want to catch drips.\n\n**Steps:**\n\n1. **Turn on the heating** and let it run for 10–15 minutes so the radiators warm up. Then turn the heating",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 19,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-024": {
+   "id": "q8-024",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here are three common uses for baking soda:\n\n1. **Baking:** It acts as a leavening agent, helping cakes, cookies, and breads rise by releasing carbon dioxide when combined with an acid.\n\n2. **Cleaning:** It works as a mild abrasive and deodorizer, useful for scrubbing sinks, removing stains, and freshening carpets or refrigerators.\n\n3",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 16,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-025": {
+   "id": "q8-025",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Cats purr for several reasons, and it's a more complicated behavior than most people assume.\n\n**Common reasons:**\n- **Contentment:** The classic \"happy cat\" purr, often when being petted or relaxing.\n- **Bonding and social communication:** Cats purr when interacting with people and other cats, and kittens purr while nursing, which signals to the mother that they're fine.\n- **Self-",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 14,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-026": {
+   "id": "q8-026",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The best approach is to measure first, then optimize the parts that matter. Here's a rough order of operations:\n\n**1. Find the bottleneck**\n- Use `cProfile` or `python -m cProfile -s cumtime yourscript.py` to see where time goes.\n- Use `line_profiler` for line-by-line detail on hot functions.\n- Optimizing code that isn't the bottleneck w",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 19,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-027": {
+   "id": "q8-027",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "For a two-day hike, here's a solid packing list:\n\n**Shelter and sleep**\n- Tent (or hammock/tarp), with stakes and guylines\n- Sleeping bag rated for the expected low temperature\n- Sleeping pad (insulates you from the ground as much as the bag does)\n- Pillow (optional, but many people are glad they brought one)\n\n**Water and food**\n- Water",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 19,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-028": {
+   "id": "q8-028",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "When you're stuck, a few strategies tend to unlock things:\n\n**1. Understand the problem fully first.**\n- Restate it in your own words.\n- Identify what's given, what's unknown, and what the goal is.\n- Draw a diagram, table, or graph if it fits.\n\n**2. Work small cases.**\n- Plug in small numbers, simple examples, or special cases (n = 1, 2,",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 25,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-029": {
+   "id": "q8-029",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "A firewall is a security system that monitors and controls network traffic based on predefined rules, acting as a barrier between trusted internal networks and untrusted external ones like the internet. It inspects incoming and outgoing data packets and decides whether to allow or block them, typically by examining factors such as source and destination addresses, ports, protocols, and sometimes t",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 22,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-030": {
+   "id": "q8-030",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here's how to put out a small grease fire in a pan:\n\n**Do this:**\n1. **Turn off the heat** if it's safe to reach the burner.\n2. **Cover the pan** with a metal lid, or a baking sheet. Slide it on at an angle so it covers the pan and keeps the flames from reaching you. This cuts off the oxygen and usually puts the fire out.\n3. **",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 22,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-031": {
+   "id": "q8-031",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "A solid beginner routine focuses on full-body strength training, a few days a week, with some cardio and mobility work. Here's a simple version:\n\n**Schedule:** 3 days per week, with rest days in between (e.g., Mon/Wed/Fri)\n\n**Each workout (about 45–60 minutes):**\n\n1. **Warm-up (5 min):** Light cardio like brisk walking or j",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 18,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-032": {
+   "id": "q8-032",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Here's a solid, practical approach to the free throw:\n\n**Setup**\n- Stand directly facing the basket, feet about shoulder-width apart, with your shooting-side foot slightly forward.\n- Your toes point at the rim.\n- Hold the ball with your shooting hand under it (fingertips, not the palm) and your guide hand on the side.\n\n**Shooting motion**\n1. **B",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 20,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-033": {
+   "id": "q8-033",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "*Project Hail Mary* by Andy Weir, his follow-up to *The Martian*. It has the same appeal: a single protagonist who has to solve one problem after another using science and a lot of humor. This time he wakes up alone on a spacecraft with no memory of who he is, and the mission he's on turns out to matter for the survival of Earth. Many readers think it's even more fun than *The Mart",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 23,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-034": {
+   "id": "q8-034",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The most reliable approach is a selective herbicide, which kills broadleaf weeds (dandelions, clover, plantain) while leaving grass alone. Here's how to go about it:\n\n**Identify the weeds first.** Broadleaf weeds, sedges, and grassy weeds (like crabgrass) need different treatments. Most selective lawn herbicides target broadleaves, and crabgr",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 26,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-035": {
+   "id": "q8-035",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "If cracking your knuckles is a habit you want to cut back on, a few approaches tend to work:\n\n- **Notice the urge.** Most people crack out of habit or to relieve a feeling of tightness or pressure. Pay attention to what comes right before you do it.\n- **Swap in a different action.** Squeeze a stress ball, rub your fingers together, clench and release your fists, or stretch your",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 19,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-036": {
+   "id": "q8-036",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Crimson leaves drifting,\nwhispering down to the cold earth,\nthe year exhales slow.",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "stop",
+    "prompt_tokens": 17,
+    "completion_tokens": 34,
+    "error": ""
+   }
+  },
+  "q8-037": {
+   "id": "q8-037",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "Imagine you're standing in a long line of people, and you want to know how many people are in front of you. You could walk all the way to the front and count, but that's a lot of walking. Instead, you could just ask the person in front of you, \"How many people are in front of you?\"\n\nThat person doesn't know either, so they ask the person in front of them. Then that person asks the next one, and so",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 21,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-038": {
+   "id": "q8-038",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "For a soft, runny yolk with fully set white, boil a large egg for about 6 to 6.5 minutes.\n\nPut the eggs in boiling water, cook for that time, then move them to a bowl of ice water for a minute or two to stop the cooking. Timing depends a bit on egg size, and eggs straight from the fridge may need an extra 30 seconds. If you like a jammier yolk",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 23,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  },
+  "q8-039": {
+   "id": "q8-039",
+   "bad": false,
+   "empty": false,
+   "refusal": false,
+   "degenerate": false,
+   "template_leaks": [],
+   "reply": {
+    "ok": true,
+    "status": 200,
+    "text": "The method depends on how sensitive the data is and whether you want the drive to be reusable afterward. Here are the main options, from most to least thorough.\n\n**1. Physical destruction (most secure)**\n- **Drill or hammer:** Drill several holes through the platters, or pry the cover off and smash the platters. Aim for the spindle area and the platters themselves.\n- **Disintegrator or shredder",
+    "reasoning_chars": 0,
+    "tool_calls": [],
+    "finish_reason": "length",
+    "prompt_tokens": 23,
+    "completion_tokens": 128,
+    "error": ""
+   }
+  }
+ }
+}

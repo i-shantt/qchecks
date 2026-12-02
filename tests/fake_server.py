@@ -100,8 +100,8 @@ class Oracle:
         if first_user in _Q7:
             g = _Q7[first_user]["gold"]
             return 200, out(g[0] if isinstance(g, list) else g)
-        if "access codes for three vaults" in first_user:           # Q5
-            codes = re.findall(r"The access code for the (\w+) vault is (\d+)\.", first_user)
+        if "catalogue numbers for three folders" in first_user:     # Q5
+            codes = re.findall(r"The catalogue number of the (\w+) folder is (\d+)\.", first_user)
             return 200, out(", ".join(f"{v}: {c}" for v, c in codes))
         if first_user.endswith("Reply OK."):
             return 200, out("OK")

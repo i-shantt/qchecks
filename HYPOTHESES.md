@@ -254,3 +254,13 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
    configuration is whatever fits in the notebook's time budget (default 8), so the intervals will
    be wide. No numbers are predicted here because none of this has been run or piloted; results
    will be reported in their own README section, labelled as the Colab arm, including misses.
+
+6. **2026-12-02, dev phase: Q5 needle wording.** The first dev pass was stopped after 36 runs
+   ($0.22). In every configuration, run seed 1003 failed Q5 with an empty answer: sent directly,
+   that haystack came back from Haiku 5.5 with `stop_reason: "refusal"` and no content. The needles
+   read "The access code for the X vault is N" and the question asked for "access codes for three
+   vaults", which a safety classifier can reasonably read as credential extraction. They now read
+   "The catalogue number of the X folder is N" with a matching question; the same seed then
+   answered all three. Q5 also records the finish reason of its probe. The 36 runs are discarded
+   (not committed), and the dev matrix restarts from scratch with the same seeds. No threshold
+   changed.

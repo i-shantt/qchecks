@@ -173,6 +173,8 @@ def cmd_run(a) -> None:
 
 
 def main() -> None:
+    import signal
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(143))   # so `finally` stops the proxies
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("reference")
