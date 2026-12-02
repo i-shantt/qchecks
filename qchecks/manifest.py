@@ -102,7 +102,9 @@ def listings(manifest: dict, model_ids: list[str] | None = None, *, base_url_ove
                             model=m.get("upstream_id") or m["id"], api_key=key,
                             extra_body=dict(ov.get("extra_body", {})),
                             think_off_extra=dict(ov.get("think_off_extra", {})),
-                            think_on_extra=dict(ov.get("think_on_extra", {})))
+                            think_on_extra=dict(ov.get("think_on_extra", {})),
+                            drop_sampling=bool(m.get("fixed_sampling")),
+                            anthropic_json=ov.get("anthropic_json", "output_config"))
         out.append(Listing(
             provider_id=manifest["provider"]["id"], model_id=m["id"], endpoint=endpoint,
             context_length=m.get("context_length"), max_output_tokens=m.get("max_output_tokens"),

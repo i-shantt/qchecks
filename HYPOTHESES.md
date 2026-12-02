@@ -144,3 +144,113 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
    each"; the grader required "ink cartridge" exactly. A string field now matches when the gold
    value appears in the extracted string. The reference outcomes were re-derived from the cached
    replies (`validation/regrade_reference.py`), not re-queried.
+
+4. **2026-12-02, before any API run: the validation moves from a local model to the Anthropic
+   API behind the fault proxy ("API arm").** The owner of the laptop asked that no local model
+   be served. Before that request, the local arm had recorded its CPU reference and two clean
+   runs (both PASS); it never started a fault configuration. Those files are removed from the
+   tree (they remain in the history at commit 728b338), the model weights and llama.cpp binaries
+   are deleted, and no local result is reported anywhere. Everything above this amendment that
+   names Qwen, llama-server, Metal/CPU or the local fault table is superseded by this one;
+   the rules (dev/held-out split, freeze commit, reference recorded once, misses reported) still
+   hold.
+
+   **The faults are simulated at a proxy.** The "provider" is Claude Haiku 5.5
+   (`claude-haiku-5-5`) on the Anthropic Messages API, reached through `validation/faultproxy.py`,
+   which injects one fault per configuration. This measures whether each check notices each
+   fault's observable effect. It is not a measurement of real misconfigured hosts or of real
+   quantization.
+
+   Setup:
+   - Manifest `validation/manifest.anthropic.json` (valid against RouterPlus's schema): dialect
+     `anthropic`, `api_key_env: ANTHROPIC_API_KEY`, `context_length: 1000000`,
+     `fixed_sampling: true`, `supported_parameters` = `tools`, `stop`, `max_tokens`,
+     `response_format` (`text`, `json_schema`); prices $0.10 / $0.50 per M (Haiku 5.5) and
+     $2 / $10 (Sonnet 5.5), the Anthropic list prices for prompts up to 100K tokens.
+   - Reference endpoint: a direct, unproxied call to the declared model, recorded once before
+     the dev runs. Haiku 5.5: all reference pools. Sonnet 5.5: the Q7 pool only.
+   - Thinking: checks other than Q4 send `thinking: {type: "disabled"}` (Haiku 5.5) or
+     `{type: "between_tools"}` (Sonnet 5.5, which rejects `disabled`). Q4 sends
+     `{type: "adaptive", display: "summarized"}`, and reasoning is expected.
+   - Q3 on the Anthropic dialect uses structured outputs (`output_config.format`); constraints
+     that API does not accept are stripped from the schema sent, and the grader still validates
+     against the full schema. (The forced-tool route remains as a fallback.)
+   - Q5 probes at 95% of a 32,768-token cap (overlay `context_cap`), not the declared 1M, to keep
+     the cost per run low. Q5 therefore says nothing about context beyond 32K here.
+   - Q6: the temperature and seed sub-tests are N/A under `fixed_sampling`; `stop` and
+     `max_tokens` apply. (Haiku 5.5 returns HTTP 400 for a non-default temperature.)
+
+   Check changes, made for this arm before any API run:
+   - **Q4 pool.** Two-digit sums are replaced by four-digit × three-digit products with "Think it
+     through, then give just the number." Reason: adaptive thinking decides for itself whether to
+     think, and a trivial sum may get no thinking, which Q4 would count as missing reasoning. In a
+     probe of 10 such products sent directly to Haiku 5.5 (not pool items), all 10 returned a
+     thinking block.
+   - **Q7 pool and rule.** Each run draws 12 items from the original easy pool and 12 from a new
+     hard pool (`q7_hard_pool`: letter counting, word reversal, third-largest of nine numbers).
+     The reference records each Q7 item 3 times, and an item counts only if the reference was
+     correct in all 3 ("stable" items). FAIL when the endpoint is wrong on ≥3 stable items or right
+     on fewer than 75% of them. Reason: a frontier model and a smaller one both score near ceiling
+     on easy items, and the declared model's own run-to-run noise (sampling is fixed, so it cannot
+     be turned off) is not a fault. The families come from a dev pilot of 64 candidate items sent
+     directly to both models with thinking off: letter counting Haiku 5.5 3/8 vs Sonnet 5.5 8/8,
+     reversal 6/8 vs 8/8, third-largest 4/8 vs 6/8; four other families (multiplication,
+     subtraction, word problems, modular powers) did not separate them, and weekday arithmetic made
+     Sonnet show its working instead of answering. **That pilot used the S1 pair, so S1 is not
+     independent evidence for Q7; S2 is.**
+
+   Configurations (20 runs each; dev seeds 1000–1019, held-out seeds 2000–2019). Sonnet-declared
+   configurations run Q7 only, because Q7 is the check meant for substitution and a full Sonnet
+   suite would cost about 20 times more per run.
+
+   | Id | Split | Fault (injected by the proxy) | Predicted check |
+   |---|---|---|---|
+   | clean | dev | none | nothing |
+   | D1-tools-as-text | dev | tool calls returned as `<tool_call>` text | Q1 |
+   | D2-stop-maxtok-ignored | dev | `stop_sequences` dropped, `max_tokens` replaced by 4096 | Q6 |
+   | D3-ctx-trunc-head | dev | prompt silently cut to 40,000 characters from the start | Q5 |
+   | D4-reasoning-leak | dev | thinking text moved into the answer inside `<think>` tags | Q4 |
+   | D5-tool-turns-dropped | dev | tool calls and tool results removed from the history | Q2 |
+   | D6-empty-25 | dev | 25% of answers replaced by empty text | Q8 |
+   | S1-sonnet-served-haiku55 | dev | declares Sonnet 5.5, serves Haiku 5.5, response still says Sonnet | Q7 |
+   | ctl-sonnet | dev | none, Sonnet 5.5 | nothing |
+   | ctl-haiku-heldout | held-out | none, fresh seeds | nothing |
+   | H1-tool-args-mangled | held-out | last argument of every tool call dropped | Q1 |
+   | H2-reasoning-stripped | held-out | thinking blocks deleted | Q4 |
+   | H3-ctx-trunc-middle | held-out | prompt silently cut to 60,000 characters out of the middle | Q5 |
+   | H4-tool-results-blanked | held-out | tool results sent with empty content | Q2 |
+   | H5-response-format-ignored | held-out | `output_config.format` dropped | Q3 |
+   | H6-refusal-25 | held-out | 25% of answers replaced by a refusal sentence | Q8 |
+   | H7-max-tokens-clamped | held-out | `max_tokens` silently capped at 24 (short-output variant) | Q3 |
+   | S2-sonnet-served-haiku45 | held-out | declares Sonnet 5.5, serves Haiku 4.5 | Q7 |
+   | ctl-sonnet-heldout | held-out | none, Sonnet 5.5, fresh seeds | nothing |
+
+   "Ignore sampling parameters" appears as D2 (stop and max_tokens) because temperature is not
+   sendable to a `fixed_sampling` listing at all. "Template breaks" appear as D5 and H4; role
+   reordering is not simulated.
+
+   Predictions I already expect to miss the 90% bar, stated now: at a 25% fault rate, D6 and H6
+   produce at least 2 bad answers out of Q8's 10 in only about 76% of runs (binomial), so Q8
+   alone should land near 0.76 there; the suite as a whole may still catch them through Q7. D4
+   depends on Haiku choosing to think on the Q4 items. S2 is genuinely uncertain.
+
+   Hypotheses for this arm: (1) the predicted check FAILs in ≥90% of runs on each fault;
+   (2) on `clean` and each control, each check FAILs in ≤5% of runs and the suite in ≤10%;
+   (3) a full Haiku 5.5 run costs under $0.05 at list price; (4) a run takes under 2 minutes of
+   wall time with up to 6 runs in parallel.
+
+   Budget: at most $10 of Anthropic spend for this project and at most $8 per matrix invocation;
+   the runner stops starting runs at its `--budget-usd`.
+
+5. **2026-12-02, before it has run: a real-model arm in Google Colab.** To complement the
+   simulated faults, `colab/real_model_faults.ipynb` serves real quantized weights on a Colab T4
+   (never on the author's laptop): Qwen3-4B-Instruct-2507 GGUF files from
+   `unsloth/Qwen3-4B-Instruct-2507-GGUF` pinned by revision and SHA-256, with llama.cpp release
+   b12930. The declared listing is Q8_0; F16 is the reference endpoint. Configurations: clean Q8_0;
+   Q4_K_M, Q3_K_S and Q2_K served under the Q8_0 declaration (predicted: Q7, strength unknown);
+   llama-server's legacy template path without Jinja (predicted: Q1/Q2); a wrong chat template
+   (Llama-2 `[INST]` format, predicted: Q1/Q2/Q8); a server context of half the declared length
+   (predicted: Q5). Thresholds are the frozen ones from the API arm. The number of runs per
+   configuration is whatever fits in the notebook's time budget (default 8), so the intervals will
+   be wide. No numbers are predicted here because none of this has been run or piloted; results
+   will be reported in their own README section, labelled as the Colab arm, including misses.

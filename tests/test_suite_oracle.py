@@ -17,8 +17,8 @@ from qchecks import manifest as M  # noqa: E402
 from qchecks import suite  # noqa: E402
 from qchecks.client import ChatClient  # noqa: E402
 
-MANIFEST = json.loads((ROOT / "validation" / "manifest.local.json").read_text())
-OVERLAY = json.loads((ROOT / "validation" / "overlay.local.json").read_text())
+MANIFEST = json.loads((ROOT / "tests" / "fixtures" / "oracle_manifest.json").read_text())
+OVERLAY = json.loads((ROOT / "tests" / "fixtures" / "oracle_overlay.json").read_text())
 
 
 def listing(manifest=MANIFEST):

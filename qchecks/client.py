@@ -25,6 +25,8 @@ class Endpoint:
     think_on_extra: dict = field(default_factory=dict)   # merged when a check asks for thinking
     anthropic_version: str = "2023-06-01"
     anthropic_thinking_budget: int = 1024
+    drop_sampling: bool = False      # fixed_sampling listing: never send temperature/top_p/seed
+    anthropic_json: str = "output_config"   # how json_schema is requested on Anthropic: output_config | tool
 
 
 @dataclass
@@ -70,7 +72,19 @@ def _parse_args(raw: Any) -> ToolCall:
 
 
 _OPENAI_FINISH = {"stop": "stop", "length": "length", "tool_calls": "tool_calls", "function_call": "tool_calls"}
-_ANTHROPIC_FINISH = {"end_turn": "stop", "stop_sequence": "stop", "max_tokens": "length", "tool_use": "tool_calls"}
+_ANTHROPIC_FINISH = {"end_turn": "stop", "stop_sequence": "stop", "max_tokens": "length", "tool_use": "tool_calls",
+                     "refusal": "refusal"}
+_UNSUPPORTED = ("minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minLength",
+                "maxLength", "minItems", "maxItems", "uniqueItems")
+
+
+def strip_unsupported(schema):
+    """Remove JSON-schema constraints that Anthropic structured outputs do not accept."""
+    if isinstance(schema, dict):
+        return {k: strip_unsupported(v) for k, v in schema.items() if k not in _UNSUPPORTED}
+    if isinstance(schema, list):
+        return [strip_unsupported(x) for x in schema]
+    return schema
 
 
 class ChatClient:
@@ -98,6 +112,8 @@ class ChatClient:
              response_format: dict | None = None, think: bool | None = False,
              extra: dict | None = None) -> Reply:
         """Send one request. `think=False` asks for no reasoning, `True` asks for it, `None` leaves the default."""
+        if self.ep.drop_sampling:   # as RouterPlus does for fixed_sampling listings
+            temperature = top_p = seed = None
         if self.ep.dialect == "anthropic":
             url, body = self._anthropic_body(messages, tools, tool_choice, temperature, top_p, stop,
                                              max_tokens, response_format, think)
@@ -180,16 +196,19 @@ class ChatClient:
             body["system"] = "\n\n".join(system_parts)
         atools = [{"name": t["name"], "description": t.get("description", ""), "input_schema": t["parameters"]}
                   for t in (tools or [])]
-        if response_format and response_format.get("type") == "json_schema":
-            # Anthropic Messages has no response_format; the portable way to get schema-shaped
-            # output is one forced tool whose input_schema is the schema.
+        self._json_tool = None
+        if response_format and response_format.get("type") == "json_schema" and self.ep.anthropic_json == "output_config":
+            # Anthropic structured outputs; constraints the API does not take are stripped here and
+            # still checked locally by the grader against the full schema.
+            body["output_config"] = {"format": {"type": "json_schema",
+                                                "schema": strip_unsupported(response_format["json_schema"]["schema"])}}
+        elif response_format and response_format.get("type") == "json_schema":
+            # Fallback for servers without output_config: one forced tool whose input_schema is the schema.
             js = response_format["json_schema"]
             atools.append({"name": js.get("name", "emit"), "description": "Return the result.",
                            "input_schema": js["schema"]})
             tool_choice = {"type": "function", "function": {"name": js.get("name", "emit")}}
             self._json_tool = js.get("name", "emit")
-        else:
-            self._json_tool = None
         if atools:
             body["tools"] = atools
         if tool_choice is not None:
@@ -199,9 +218,9 @@ class ChatClient:
                 body["tool_choice"] = {"type": tool_choice}
             elif isinstance(tool_choice, dict):
                 body["tool_choice"] = {"type": "tool", "name": tool_choice["function"]["name"]}
-        if temperature is not None:
+        if temperature is not None and think is not True:   # thinking does not take sampling changes
             body["temperature"] = temperature
-        if top_p is not None:
+        if top_p is not None and think is not True:
             body["top_p"] = top_p
         if stop:
             body["stop_sequences"] = stop

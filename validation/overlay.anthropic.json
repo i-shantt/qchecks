@@ -1,0 +1,32 @@
+{
+  "anthropic/claude-haiku-5-5": {
+    "think_off_extra": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "think_on_extra": {
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    "reasoning": true,
+    "context_cap": 32768
+  },
+  "anthropic/claude-sonnet-5-5": {
+    "think_off_extra": {
+      "thinking": {
+        "type": "between_tools"
+      }
+    },
+    "think_on_extra": {
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    },
+    "reasoning": true,
+    "context_cap": 32768
+  }
+}

@@ -57,10 +57,33 @@ def test_anthropic_json_schema_uses_forced_tool():
         return httpx.Response(200, json={"content": [{"type": "tool_use", "id": "x", "name": "person", "input": {"a": 1}}],
                                          "stop_reason": "tool_use", "usage": {"input_tokens": 5, "output_tokens": 3}})
 
-    c = ChatClient(Endpoint("http://h/v1", dialect="anthropic"), transport=httpx.MockTransport(handler))
+    c = ChatClient(Endpoint("http://h/v1", dialect="anthropic", anthropic_json="tool"), transport=httpx.MockTransport(handler))
     rep = c.chat([{"role": "user", "content": "x"}],
                  response_format={"type": "json_schema", "json_schema": {"name": "person", "schema": {"type": "object"}}})
     assert json.loads(rep.text) == {"a": 1} and rep.finish_reason == "stop" and not rep.tool_calls
+
+
+def test_anthropic_output_config_and_fixed_sampling():
+    seen = {}
+
+    def handler(req):
+        seen["body"] = json.loads(req.content)
+        return httpx.Response(200, json={"content": [{"type": "thinking", "thinking": ""}, {"type": "text", "text": "{}"}],
+                                         "stop_reason": "end_turn", "usage": {"input_tokens": 5, "output_tokens": 3}})
+
+    ep = Endpoint("http://h/v1", dialect="anthropic", drop_sampling=True,
+                  think_on_extra={"thinking": {"type": "adaptive"}}, think_off_extra={"thinking": {"type": "disabled"}})
+    c = ChatClient(ep, transport=httpx.MockTransport(handler))
+    schema = {"type": "object", "properties": {"n": {"type": "integer", "minimum": 0}}, "required": ["n"],
+              "additionalProperties": False}
+    rep = c.chat([{"role": "user", "content": "x"}], temperature=0, seed=3, think=False,
+                 response_format={"type": "json_schema", "json_schema": {"name": "p", "schema": schema}})
+    b = seen["body"]
+    assert "temperature" not in b and "seed" not in b and b["thinking"] == {"type": "disabled"}
+    assert b["output_config"]["format"]["schema"]["properties"]["n"] == {"type": "integer"} and "tools" not in b
+    assert rep.reasoning == "[redacted]"   # omitted thinking still counts as reasoning returned
+    c.chat([{"role": "user", "content": "x"}], think=True)
+    assert seen["body"]["thinking"] == {"type": "adaptive"} and "temperature" not in seen["body"]
 
 
 def test_openai_parsing_and_http_error():
@@ -90,7 +113,7 @@ def test_think_extras_merge():
 
 # ------------------------------------------------------------------ manifest
 def test_listing_fields_and_declares():
-    man = json.loads((ROOT / "validation" / "manifest.local.json").read_text())
+    man = json.loads((ROOT / "tests" / "fixtures" / "oracle_manifest.json").read_text())
     L = M.listings(man)[0]
     assert L.model_id == "qwen/qwen3-1.7b" and L.endpoint.model == "qwen3-1.7b"
     assert L.context_length == 16384 and L.quantization == "q8_0"
@@ -102,7 +125,7 @@ def test_listing_fields_and_declares():
 
 def test_validate_with_fixture_schema():
     schema = FIX / "mini_schema.json"
-    good = json.loads((ROOT / "validation" / "manifest.local.json").read_text())
+    good = json.loads((ROOT / "tests" / "fixtures" / "oracle_manifest.json").read_text())
     assert M.validate(good, schema) == []
     bad = json.loads(json.dumps(good))
     bad["endpoint"]["dialect"] = "grpc"
@@ -113,7 +136,7 @@ def test_validate_with_published_schema_if_available():
     """The real schema is not vendored; CI downloads it when it can."""
     if not M.DEFAULT_SCHEMA_PATH.exists():
         pytest.skip("published schema not downloaded")
-    man = json.loads((ROOT / "validation" / "manifest.local.json").read_text())
+    man = json.loads((ROOT / "tests" / "fixtures" / "oracle_manifest.json").read_text())
     assert M.validate(man) == []
     bad = json.loads(json.dumps(man))
     bad["models"][0]["context_length"] = -5
@@ -169,3 +192,55 @@ def test_fault_transforms():
     msg = data["choices"][0]["message"]
     assert "tool_calls" not in msg and "<tool_call>" in msg["content"] and "reasoning_content" not in msg
     assert data["choices"][0]["finish_reason"] == "stop"
+
+
+def _anthropic_reply(*blocks, stop="end_turn"):
+    return {"model": "served", "content": list(blocks), "stop_reason": stop,
+            "usage": {"input_tokens": 5, "output_tokens": 3}}
+
+
+def test_fault_transforms_anthropic_request():
+    conv = [{"role": "user", "content": [{"type": "text", "text": "weather?"}]},
+            {"role": "assistant", "content": [{"type": "tool_use", "id": "t", "name": "w", "input": {}}]},
+            {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t", "content": "12C"},
+                                         {"type": "text", "text": "and?"}]}]
+    b = Faults(drop_tool_turns=True).request({"model": "m", "max_tokens": 9, "messages": json.loads(json.dumps(conv))},
+                                             "anthropic")
+    assert b["messages"] == [{"role": "user", "content": [{"type": "text", "text": "weather?"}, {"type": "text", "text": "and?"}]}]
+    b = Faults(blank_tool_results=True).request({"messages": json.loads(json.dumps(conv))}, "anthropic")
+    assert b["messages"][2]["content"][0]["content"] == ""
+    b = Faults(ignore_params=["stop", "max_tokens", "response_format"]).request(
+        {"max_tokens": 9, "stop_sequences": ["x"], "output_config": {"format": {"type": "json_schema"}}, "messages": []},
+        "anthropic")
+    assert b == {"max_tokens": 4096, "messages": []}
+    b = Faults(serve_model="small", serve_thinking={"type": "disabled"}, clamp_max_tokens=4).request(
+        {"model": "big", "max_tokens": 9, "thinking": {"type": "between_tools"}, "messages": []}, "anthropic")
+    assert b["model"] == "small" and b["thinking"] == {"type": "disabled"} and b["max_tokens"] == 4
+    b = Faults(truncate_chars=6, truncate_mode="middle").request(
+        {"messages": [{"role": "user", "content": [{"type": "text", "text": "abcdefghij"}]}]}, "anthropic")
+    assert b["messages"][0]["content"][0]["text"] == "abchij"
+
+
+def test_fault_transforms_anthropic_response():
+    tool = {"type": "tool_use", "id": "t", "name": "w", "input": {"city": "Oslo", "unit": "c"}}
+    think = {"type": "thinking", "thinking": "hmm"}
+    d = Faults(tool_calls_as_text=True).response(_anthropic_reply(dict(tool), stop="tool_use"), "anthropic")
+    assert d["content"][-1]["type"] == "text" and "<tool_call>" in d["content"][-1]["text"] and d["stop_reason"] == "end_turn"
+    d = Faults(mangle_tool_args=True).response(_anthropic_reply(json.loads(json.dumps(tool))), "anthropic")
+    assert d["content"][0]["input"] == {"city": "Oslo"}
+    d = Faults(leak_reasoning=True).response(_anthropic_reply(dict(think), {"type": "text", "text": "42"}), "anthropic")
+    assert d["content"] == [{"type": "text", "text": "<think>hmm</think>\n42"}]
+    d = Faults(strip_reasoning=True).response(_anthropic_reply(dict(think), {"type": "text", "text": "42"}), "anthropic")
+    assert [b["type"] for b in d["content"]] == ["text"]
+    d = Faults(refusal_rate=1.0).response(_anthropic_reply({"type": "text", "text": "42"}), "anthropic")
+    assert "can't help" in d["content"][0]["text"]
+    d = Faults(empty_rate=1.0).response(_anthropic_reply({"type": "text", "text": "42"}), "anthropic")
+    assert d["content"] == [{"type": "text", "text": ""}]
+    d = Faults(serve_model="small").response(_anthropic_reply({"type": "text", "text": "42"}), "anthropic", "big")
+    assert d["model"] == "big"
+
+
+def test_q7_hard_pool():
+    hp = short.q7_hard_pool()
+    assert len({i["id"] for i in hp}) == 60 and hp[1]["gold"] == hp[1]["prompt"].split("'")[1][::-1]
+    assert hp[0]["gold"] == str(hp[0]["prompt"].split("'")[3].count(hp[0]["prompt"].split("'")[1]))

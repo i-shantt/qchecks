@@ -469,25 +469,30 @@ def grade_q7(client: ChatClient, item: dict, listing: Listing) -> dict:
 
 
 def run_q7(ctx: Ctx) -> CheckResult:
+    """Amendment 4: half easy items, half hard items; regressions are counted only on items the reference
+    answered correctly in every recorded sample ("stable" items), because the declared model's own
+    run-to-run noise is not a fault."""
     t = ctx.thresholds
-    req = (f"Agreement with the reference endpoint's greedy answers ≥ {t['q7_min_agreement']:.0%} and net accuracy "
-           f"regressions ≤ {t['q7_max_net_regressions']} of {ITEMS['Q7']}.")
+    n_easy = ITEMS["Q7"] // 2
+    req = (f"On items the reference endpoint answers correctly in every reference sample: at most "
+           f"{t['q7_max_net_regressions']} wrong, and at least {t['q7_min_agreement']:.0%} right.")
     app = "required" if ctx.ref else "probe"
     r = CheckResult("Q7", NAMES["Q7"], NA, req, explanation=EXPLAIN["Q7"], applicability=app)
-    picks = ctx.rng("Q7").sample(short.q7_pool(), ITEMS["Q7"])
+    rng = ctx.rng("Q7")
+    picks = rng.sample(short.q7_pool(), n_easy) + rng.sample(short.q7_hard_pool(), ITEMS["Q7"] - n_easy)
     graded, m, capped = _run_items(ctx, "Q7", picks, grade_q7)
     correct = sum(g["correct"] for g in graded)
-    with_ref = [g for g in graded if g["ref"]]
-    agree = sum(1 for g in with_ref if g["answer"] == g["ref"]["answer"])
-    reg, imp, n_ref = _paired(graded, "correct")
-    agreement = agree / len(with_ref) if with_ref else None
-    fail = bool(with_ref) and (agreement < t["q7_min_agreement"] or (reg - imp) > t["q7_max_net_regressions"])
+    stable = [g for g in graded if g["ref"] and g["ref"].get("correct")]
+    reg = sum(1 for g in stable if not g["correct"])
+    imp = sum(1 for g in graded if g["ref"] and not g["ref"].get("correct") and g["correct"])
+    agreement = (len(stable) - reg) / len(stable) if stable else None
+    fail = bool(stable) and (agreement < t["q7_min_agreement"] or reg > t["q7_max_net_regressions"])
     r.status = ERROR if capped else _decide(fail, app)
-    ref_correct = sum(1 for g in with_ref if g["ref"]["correct"])
-    r.metrics = {"n": len(graded), "correct": correct, "reference_correct": ref_correct if with_ref else None,
-                 "agreement": agreement, "regressions": reg, "improvements": imp}
+    r.metrics = {"n": len(graded), "correct": correct, "stable_items": len(stable) if ctx.ref else None,
+                 "agreement": agreement, "regressions": reg, "improvements": imp,
+                 "hard_correct": sum(g["correct"] for g in graded if g["id"].startswith("q7h-"))}
     r.summary = (f"accuracy {correct}/{len(graded)}"
-                 + (f" vs reference {ref_correct}/{len(with_ref)}; agreement {agreement:.0%}" if with_ref else
+                 + (f"; wrong on {reg} of {len(stable)} items the reference always gets right" if ctx.ref else
                     "; no reference cache, so agreement is not judged"))
     r.items = graded
     return m.fill(r)
@@ -531,7 +536,7 @@ RUNNERS: dict[str, Callable[[Ctx], CheckResult]] = {
 # Pools and graders recorded into the reference cache.
 REFERENCE_POOLS: dict[str, tuple[Callable[[], list[dict]], Callable[..., dict]]] = {
     "Q1": (tools.q1_pool, grade_q1), "Q2": (tools.q2_pool, grade_q2), "Q3": (structured.q3_pool, grade_q3),
-    "Q4": (short.q4_pool, grade_q4), "Q7": (short.q7_pool, grade_q7), "Q8": (short.q8_pool, grade_q8)}
+    "Q4": (short.q4_pool, grade_q4), "Q7": (short.q7_all, grade_q7), "Q8": (short.q8_pool, grade_q8)}
 
 
 def strip_for_cache(g: dict) -> dict[str, Any]:

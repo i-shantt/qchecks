@@ -78,18 +78,25 @@ def run(listing: Listing, *, run_seed: int = 0, ref: dict | None = None, only: l
 
 
 def record_reference(listing: Listing, out: str | Path, *, only: list[str] | None = None,
-                     client: ChatClient | None = None, progress=None) -> dict:
-    """Grade every pool item once on the reference endpoint and save the outcomes."""
+                     client: ChatClient | None = None, progress=None, samples: int = 3) -> dict:
+    """Grade every pool item on the reference endpoint and save the outcomes (Q7 items `samples` times)."""
     own = client is None
     client = client or ChatClient(listing.endpoint)
     cache = {"meta": {"provider_id": listing.provider_id, "model_id": listing.model_id,
-                      "recorded": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")},
+                      "recorded": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+                      "q7_samples": samples},
              "items": {}}
     try:
         for cid in only or list(C.REFERENCE_POOLS):
             pool_fn, grade = C.REFERENCE_POOLS[cid]
+            n = samples if cid == "Q7" else 1
             for item in pool_fn():
-                cache["items"][item["id"]] = C.strip_for_cache(grade(client, item, listing))
+                gs = [C.strip_for_cache(grade(client, item, listing)) for _ in range(n)]
+                g = gs[0]
+                if n > 1:   # Q7: "correct" means correct in every sample (amendment 4)
+                    g = {**g, "correct": all(x["correct"] for x in gs), "samples": [x["answer"] for x in gs],
+                         "n_correct": sum(x["correct"] for x in gs)}
+                cache["items"][item["id"]] = g
                 if progress:
                     progress(cid, item["id"])
         cache["meta"].update(prompt_tokens=client.prompt_tokens, completion_tokens=client.completion_tokens,

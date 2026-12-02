@@ -16,7 +16,7 @@ _Q1 = {i["prompt"]: i for i in tools.q1_pool()}
 _Q2 = {i["messages"][0]["content"]: i for i in tools.q2_pool()}
 _Q3 = {i["text"]: i for i in structured.q3_pool()}
 _Q4 = {i["prompt"]: i for i in short.q4_pool()}
-_Q7 = {i["prompt"]: i for i in short.q7_pool()}
+_Q7 = {i["prompt"]: i for i in short.q7_all()}
 _WORDS = "sea wave salt wind gull tide foam shore blue deep moon night ship sail drift light storm calm".split()
 
 

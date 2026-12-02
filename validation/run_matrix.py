@@ -1,129 +1,61 @@
-"""Run the seeded-fault matrix: for each configuration start llama-server (and the fault proxy if
-needed), run the suite N times with fixed seeds, and append one JSON line per run.
+"""Run the seeded-fault matrix against the Anthropic API through the fault proxy (amendment 4).
 
-Environment:
-  LLAMA_BIN       directory containing llama-server and llama-quantize (llama.cpp build b12930)
-  QCHECKS_MODELS  directory containing Qwen3-1.7B-Q8_0.gguf; derived quants are written here
+  python validation/run_matrix.py reference [--model anthropic/claude-haiku-5-5]
+  python validation/run_matrix.py run --split dev [--configs a,b] [--repeats 20] [--workers 6] --budget-usd 3
+  python validation/run_matrix.py run --split heldout --allow-heldout ...
 
-Usage:
-  python validation/run_matrix.py reference              # record the CPU reference cache once
-  python validation/run_matrix.py run clean D1-quant-q2k --runs 20
+Needs ANTHROPIC_API_KEY in the environment. Each configuration gets its own proxy process on
+127.0.0.1; runs are appended to results/raw/<config>.jsonl and a rerun skips seeds already done.
+Spend is tracked from the token counts at the served model's list price, and no new run starts
+once --budget-usd is reached.
 """
 from __future__ import annotations
 
 import argparse
-import copy
 import json
 import os
-import shutil
-import signal
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-import httpx
-
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
-from configs import BY_NAME, DECLARED_CTX, Config  # noqa: E402
+from configs import BY_NAME, CONFIGS, PRICES, REF_ONLY, REFS, SONNET, HAIKU  # noqa: E402
 
 from qchecks import manifest as M  # noqa: E402
 from qchecks import suite  # noqa: E402
 
-BASE_GGUF = "Qwen3-1.7B-Q8_0.gguf"
-RESULTS = HERE / "results"
-RAW = RESULTS / "raw"
-REF_PATH = RESULTS / "reference.cpu-q8_0.json"
+MANIFEST = HERE / "manifest.anthropic.json"
+OVERLAY = HERE / "overlay.anthropic.json"
+RAW = HERE / "results" / "raw"
 LOGS = HERE / "logs"
-MIN_FREE_GIB = 12.0
+UPSTREAM = "https://api.anthropic.com"
+DIRECT = "https://api.anthropic.com/v1"
 
 
-def bin_dir() -> Path:
-    return Path(os.environ["LLAMA_BIN"])
+def listing(model_id: str, base_url: str) -> M.Listing:
+    man = M.load(MANIFEST)
+    errs = M.validate(man)
+    if errs:
+        raise SystemExit("manifest invalid: " + "; ".join(errs))
+    return M.listings(man, [model_id], base_url_override=base_url, overlay=json.loads(OVERLAY.read_text()))[0]
 
 
-def models_dir() -> Path:
-    return Path(os.environ["QCHECKS_MODELS"])
+def served_model(cfg) -> str:
+    if "--serve-model" in cfg.proxy:
+        return cfg.proxy[cfg.proxy.index("--serve-model") + 1]
+    return listing(cfg.model, DIRECT).endpoint.model
 
 
-def free_gib() -> float:
-    return shutil.disk_usage(models_dir()).free / 2**30
-
-
-def model_file(quant: str) -> Path:
-    if quant == "Q8_0":
-        return models_dir() / BASE_GGUF
-    out = models_dir() / f"Qwen3-1.7B-{quant}.from-Q8_0.gguf"
-    if out.exists():
-        return out
-    # keep one derived quant on disk at a time
-    for old in models_dir().glob("Qwen3-1.7B-*.from-Q8_0.gguf"):
-        old.unlink()
-    if free_gib() - 1.5 < MIN_FREE_GIB:
-        raise SystemExit(f"refusing to quantize: free space {free_gib():.2f} GiB would drop below {MIN_FREE_GIB} GiB")
-    subprocess.run([str(bin_dir() / "llama-quantize"), "--allow-requantize", str(models_dir() / BASE_GGUF),
-                    str(out), quant], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return out
-
-
-def wait_health(port: int, proc: subprocess.Popen, timeout: float = 240) -> None:
-    t0 = time.time()
-    while time.time() - t0 < timeout:
-        if proc.poll() is not None:
-            raise RuntimeError(f"server on :{port} exited with {proc.returncode}")
-        try:
-            if httpx.get(f"http://127.0.0.1:{port}/health", timeout=2).status_code == 200:
-                return
-        except httpx.TransportError:
-            pass
-        time.sleep(0.5)
-    raise RuntimeError(f"server on :{port} not healthy after {timeout}s")
-
-
-def start_server(cfg: Config, port: int, log: Path, cpu: bool = False) -> subprocess.Popen:
-    args = [str(bin_dir() / "llama-server"), "-m", str(model_file(cfg.quant)), "--host", "127.0.0.1",
-            "--port", str(port), "-c", str(cfg.replace_ctx or DECLARED_CTX), "--jinja", "--alias", "qwen3-1.7b"]
-    if "-np" not in cfg.server_args:
-        args += ["-np", "1"]
-    if cpu:
-        args += ["-ngl", "0", "--device", "none"]
-    args += [str(HERE / a) if a.endswith(".jinja") else a for a in cfg.server_args]
-    log.parent.mkdir(parents=True, exist_ok=True)
-    f = open(log, "w")
-    f.write(" ".join(Path(a).name if a.startswith("/") else a for a in args) + "\n")
-    f.flush()
-    p = subprocess.Popen(args, stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
-    wait_health(port, p)
-    return p
-
-
-def start_proxy(cfg: Config, port: int, upstream: int, log: Path) -> subprocess.Popen:
-    args = [sys.executable, str(HERE / "faultproxy.py"), "--upstream", f"http://127.0.0.1:{upstream}",
-            "--port", str(port), *cfg.proxy]
-    p = subprocess.Popen(args, stdout=open(log, "w"), stderr=subprocess.STDOUT, start_new_session=True)
-    wait_health(port, p)
-    return p
-
-
-def stop(p: subprocess.Popen | None) -> None:
-    if p and p.poll() is None:
-        os.killpg(p.pid, signal.SIGTERM)
-        try:
-            p.wait(30)
-        except subprocess.TimeoutExpired:
-            os.killpg(p.pid, signal.SIGKILL)
-
-
-def listing_for(port: int, dialect: str = "openai") -> M.Listing:
-    man = M.load(HERE / "manifest.local.json")
-    if dialect != "openai":
-        man = copy.deepcopy(man)
-        man["endpoint"]["dialect"] = dialect
-    overlay = json.loads((HERE / "overlay.local.json").read_text())
-    return M.listings(man, base_url_override=f"http://127.0.0.1:{port}/v1", overlay=overlay)[0]
+def cost(model: str, pt: int, ct: int) -> float:
+    p, c = PRICES[model]
+    return (p * pt + c * ct) / 1e6
 
 
 def slim(d: dict) -> dict:
@@ -135,7 +67,8 @@ def slim(d: dict) -> dict:
             rep = it.pop("reply", None)
             it.pop("ref", None)
             bad = (it.get("structural_ok") is False or it.get("exact") is False or it.get("used_result") is False
-                   or it.get("fields_ok") is False or it.get("bad") or it.get("leak") or it.get("correct") is False)
+                   or it.get("fields_ok") is False or it.get("bad") or it.get("leak") or it.get("correct") is False
+                   or it.get("reasoning_present") is False)
             if rep and bad:
                 it["text"] = rep.get("text", "")[:200]
                 if rep.get("tool_calls"):
@@ -146,79 +79,118 @@ def slim(d: dict) -> dict:
     return d
 
 
-def cmd_reference(a) -> None:
-    cfg = BY_NAME["clean"]
+def start_proxy(cfg, port: int) -> subprocess.Popen:
     LOGS.mkdir(exist_ok=True)
-    RESULTS.mkdir(exist_ok=True)
-    if REF_PATH.exists() and not a.force:
-        raise SystemExit(f"{REF_PATH} exists; the reference is recorded once (use --force to overwrite)")
-    p = start_server(cfg, 8095, LOGS / "reference-cpu.server.log", cpu=True)
-    try:
-        L = listing_for(8095)
-        t0 = time.time()
-        cache = suite.record_reference(L, REF_PATH, progress=lambda cid, iid: print(cid, iid, flush=True))
-        cache["meta"]["backend"] = "llama.cpp b12930, CPU (-ngl 0 --device none), Qwen3-1.7B-Q8_0"
-        cache["meta"]["seconds"] = round(time.time() - t0, 1)
-        REF_PATH.write_text(json.dumps(cache, indent=1, ensure_ascii=False))
-        print(f"recorded {len(cache['items'])} items in {cache['meta']['seconds']} s")
-    finally:
-        stop(p)
+    log = open(LOGS / f"proxy-{cfg.name}.log", "w")
+    p = subprocess.Popen([sys.executable, str(HERE / "faultproxy.py"), "--upstream", UPSTREAM, "--port", str(port),
+                          *cfg.proxy], stdout=log, stderr=subprocess.STDOUT)
+    import httpx
+    for _ in range(50):
+        try:
+            httpx.get(f"http://127.0.0.1:{port}/healthz", timeout=2)
+            return p
+        except httpx.TransportError:
+            time.sleep(0.2)
+    p.kill()
+    raise SystemExit(f"proxy for {cfg.name} did not start")
+
+
+def cmd_reference(a) -> None:
+    for model in a.model or [HAIKU, SONNET]:
+        out = HERE / REFS[model]
+        if out.exists() and not a.force:
+            print(f"{out.name} exists; the reference is recorded once (use --force to overwrite)")
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        L = listing(model, DIRECT)
+        t0 = time.monotonic()
+        cache = suite.record_reference(L, out, only=REF_ONLY[model], samples=3)
+        m = cache["meta"]
+        usd = cost(L.endpoint.model, m["prompt_tokens"], m["completion_tokens"])
+        print(f"{model}: {len(cache['items'])} items, {m['requests']} requests, {m['prompt_tokens']}+"
+              f"{m['completion_tokens']} tokens, ${usd:.4f}, {time.monotonic() - t0:.0f}s")
+
+
+def done_seeds(cfg) -> set[int]:
+    p = RAW / f"{cfg.name}.jsonl"
+    if not p.exists():
+        return set()
+    return {json.loads(l)["run_seed"] for l in p.read_text().splitlines() if l.strip()}
 
 
 def cmd_run(a) -> None:
-    ref = suite.load_reference(REF_PATH)
-    if ref is None:
-        raise SystemExit("record the reference first")
+    cfgs = [BY_NAME[n] for n in a.configs.split(",")] if a.configs else [c for c in CONFIGS if c.split == a.split]
+    if any(c.split == "heldout" for c in cfgs) and not a.allow_heldout:
+        raise SystemExit("held-out configurations need --allow-heldout (only after the 'Freeze thresholds' commit)")
     RAW.mkdir(parents=True, exist_ok=True)
-    LOGS.mkdir(exist_ok=True)
-    for name in a.configs:
-        cfg = BY_NAME[name]
-        if cfg.split == "heldout" and not a.allow_heldout:
-            raise SystemExit(f"{name} is held-out; pass --allow-heldout only after the freeze commit")
-        n = a.runs or (40 if cfg.name == "clean" else 20)
-        out = RAW / f"{name}.jsonl"
-        done = set()
-        if out.exists():
-            done = {json.loads(l)["run_seed"] for l in out.read_text().splitlines() if l.strip()}
-        todo = [a.seed_base + i for i in range(n) if a.seed_base + i not in done]
-        if not todo:
-            print(f"{name}: nothing to do")
-            continue
-        srv = prx = None
-        try:
-            if cfg.proxy:
-                srv = start_server(cfg, 8091, LOGS / f"{name}.server.log")
-                prx = start_proxy(cfg, 8090, 8091, LOGS / f"{name}.proxy.log")
-            else:
-                srv = start_server(cfg, 8090, LOGS / f"{name}.server.log")
-            L = listing_for(8090, cfg.dialect)
-            for s in todo:
-                sr = suite.run(L, run_seed=s, ref=ref, only=a.only.split(",") if a.only else None)
-                d = slim(sr.to_dict(L))
-                d.update(config=name, split=cfg.split, kind=cfg.kind)
-                with out.open("a") as f:
+    refs = {m: suite.load_reference(HERE / p) for m, p in REFS.items() if (HERE / p).exists()}
+    jobs, procs, lock = [], [], threading.Lock()
+    spent = [0.0]
+    try:
+        for i, cfg in enumerate(cfgs):
+            todo = [s for s in cfg.seeds[: a.repeats] if s not in done_seeds(cfg)]
+            if not todo:
+                continue
+            if cfg.model not in refs:
+                raise SystemExit(f"no reference cache for {cfg.model}; run `reference` first")
+            port = a.base_port + i
+            procs.append(start_proxy(cfg, port))
+            L = listing(cfg.model, f"http://127.0.0.1:{port}/v1")
+            jobs += [(cfg, L, s) for s in todo]
+        print(f"{len(jobs)} runs over {len(procs)} proxies", flush=True)
+
+        def one(cfg, L, seed):
+            if spent[0] >= a.budget_usd:
+                return cfg, seed, None
+            sr = suite.run(L, run_seed=seed, ref=refs[cfg.model], only=cfg.only)
+            d = slim(sr.to_dict(L))
+            d["config"] = cfg.name
+            d["served_model"] = served_model(cfg)
+            d["cost_usd_actual"] = cost(d["served_model"], d["prompt_tokens"], d["completion_tokens"])
+            with lock:
+                spent[0] += d["cost_usd_actual"]
+                with open(RAW / f"{cfg.name}.jsonl", "a") as f:
                     f.write(json.dumps(d, ensure_ascii=False) + "\n")
-                fails = [c["id"] for c in d["checks"] if c["status"] == "FAIL"]
-                print(f"{name} seed={s} verdict={d['verdict']} fail={fails} {d['seconds']:.0f}s", flush=True)
-        finally:
-            stop(prx)
-            stop(srv)
+            return cfg, seed, d
+
+        # interleave configurations so a budget stop leaves every configuration partly done
+        jobs.sort(key=lambda j: (j[2] % 1000, j[0].name))
+        with ThreadPoolExecutor(a.workers) as ex:
+            futs = [ex.submit(one, *j) for j in jobs]
+            for f in as_completed(futs):
+                cfg, seed, d = f.result()
+                if d is None:
+                    continue
+                fails = [c["id"] for c in d["checks"] if c["status"] in ("FAIL", "ERROR")]
+                print(f"{cfg.name} seed={seed} {d['verdict']} {fails} {d['seconds']:.0f}s "
+                      f"${d['cost_usd_actual']:.4f} total ${spent[0]:.3f}", flush=True)
+    finally:
+        for p in procs:
+            p.terminate()
+        for p in procs:
+            p.wait(timeout=10)
+    print(f"spent ${spent[0]:.4f} (list prices, from token counts)")
 
 
 def main() -> None:
-    p = argparse.ArgumentParser()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("reference")
+    r.add_argument("--model", action="append", choices=[HAIKU, SONNET])
     r.add_argument("--force", action="store_true")
     r.set_defaults(fn=cmd_reference)
     m = sub.add_parser("run")
-    m.add_argument("configs", nargs="+")
-    m.add_argument("--runs", type=int, default=0)
-    m.add_argument("--seed-base", type=int, default=1000)
-    m.add_argument("--only")
+    m.add_argument("--split", choices=["dev", "heldout"], default="dev")
+    m.add_argument("--configs")
+    m.add_argument("--repeats", type=int, default=20)
+    m.add_argument("--workers", type=int, default=6)
+    m.add_argument("--base-port", type=int, default=8700)
+    m.add_argument("--budget-usd", type=float, required=True)
     m.add_argument("--allow-heldout", action="store_true")
     m.set_defaults(fn=cmd_run)
     a = p.parse_args()
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise SystemExit("ANTHROPIC_API_KEY is not set")
     a.fn(a)
 
 

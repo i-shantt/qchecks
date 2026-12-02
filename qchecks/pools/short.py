@@ -55,12 +55,52 @@ def q7_pool(n: int = 120) -> list[dict]:
     return items
 
 
+_HARD_WORDS = ["strawberry", "bookkeeper", "mississippi", "assessment", "committee", "possession", "parallel",
+               "bananas", "referee", "balloon", "coffee", "letter", "success", "address", "pepper", "giraffe",
+               "occurrence", "accommodate", "embarrass", "millennium"]
+_REV_WORDS = ["keyboard", "elephant", "computer", "triangle", "sandwich", "mountain", "umbrella", "calendar",
+              "dinosaur", "hospital", "magazine", "notebook", "painting", "question", "sunshine", "textbook",
+              "vacation", "workshop", "airplane", "backpack"]
+
+
+def q7_hard_pool(n: int = 60) -> list[dict]:
+    """Harder short-answer items (amendment 4): letter counting, word reversal, third-largest of nine numbers.
+
+    Added for the API arm because the easy pool cannot separate a frontier model from a smaller one
+    (a dev pilot found both near ceiling on it). Q7 only scores items the reference answered correctly
+    in every reference sample, so items the declared model itself is unreliable on drop out.
+    """
+    rng = random.Random(78)
+    items = []
+    for i in range(n):
+        k, j = i % 3, i // 3
+        if k == 0:
+            w = _HARD_WORDS[j % len(_HARD_WORDS)]
+            ch = rng.choice(sorted(set(w)))
+            q, g = f"How many times does the letter '{ch}' appear in '{w}'?", str(w.count(ch))
+        elif k == 1:
+            w = _REV_WORDS[j % len(_REV_WORDS)]
+            q, g = f"Write the word '{w}' backwards.", w[::-1]
+        else:
+            xs = rng.sample(range(10, 99), 9)
+            q, g = f"What is the third largest number in this list: {', '.join(map(str, xs))}?", str(sorted(xs)[-3])
+        items.append({"id": f"q7h-{i:03d}", "prompt": q + SHORT_SUFFIX, "gold": g})
+    return items
+
+
+def q7_all() -> list[dict]:
+    return q7_pool() + q7_hard_pool()
+
+
 def q4_pool(n: int = 16) -> list[dict]:
+    """Amendment 4: multi-step products, so that a model with adaptive thinking actually reasons.
+    (The original two-digit sums are answered without thinking by adaptive models.)"""
     rng = random.Random(44)
     items = []
     for i in range(n):
-        a, b = rng.randint(10, 60), rng.randint(10, 60)
-        items.append({"id": f"q4-{i:03d}", "prompt": f"What is {a} + {b}? Give just the number.", "gold": str(a + b)})
+        a, b = rng.randint(1000, 9999), rng.randint(100, 999)
+        items.append({"id": f"q4-{i:03d}", "prompt": f"What is {a} × {b}? Think it through, then give just the number.",
+                      "gold": str(a * b)})
     return items
 
 

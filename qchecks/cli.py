@@ -61,7 +61,8 @@ def cmd_reference(a) -> int:
             if n[0] % 20 == 0:
                 print(f"  {n[0]} items ({cid})", file=sys.stderr)
 
-        cache = suite.record_reference(L, out, only=a.only.split(",") if a.only else None, progress=prog)
+        cache = suite.record_reference(L, out, only=a.only.split(",") if a.only else None, progress=prog,
+                                       samples=a.samples)
         print(f"recorded {len(cache['items'])} items for {L.model_id} -> {out}")
     return 0
 
@@ -114,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--md")
         else:
             s.add_argument("--out", required=True)
+            s.add_argument("--samples", type=int, default=3, help="reference samples per Q7 item (default 3)")
     a = p.parse_args(argv)
     return a.fn(a)
 
