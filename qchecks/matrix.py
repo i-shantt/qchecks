@@ -85,35 +85,43 @@ def load_runs(path: str | Path) -> list[dict]:
 
 def run_matrix(configs: list[dict], *, server_for: Callable, listing_for: Callable[[dict], Listing],
                ref: dict | None, seeds: list[int], out_jsonl: str | Path, workers: int = 2,
-               deadline: float | None = None, log: Callable[[str], None] = print) -> list[dict]:
-    """Run every configuration over `seeds`. Stops starting new runs once time.time() passes `deadline`."""
+               deadline: float | None = None, rounds: int = 1, log: Callable[[str], None] = print) -> list[dict]:
+    """Run every configuration over `seeds`. Stops starting new runs once time.time() passes `deadline`.
+
+    With rounds > 1 the seeds are split into that many chunks and every configuration gets one chunk per
+    round, so a time limit cuts runs from every configuration instead of dropping the last ones whole
+    (at the price of one more server start per configuration per round).
+    """
     out_jsonl = Path(out_jsonl)
     lock = threading.Lock()
     done = {(r["config"], r["run_seed"]) for r in load_runs(out_jsonl)}
-    for cfg in configs:
-        todo = [s for s in seeds if (cfg["name"], s) not in done]
-        if not todo:
-            continue
-        if deadline and time.time() > deadline:
-            log(f"time budget reached; skipping {cfg['name']}")
-            continue
-        with server_for(cfg):
-            L = listing_for(cfg)
+    rounds = max(1, min(rounds, len(seeds)))
+    chunks = [seeds[i::rounds] for i in range(rounds)]
+    for chunk in chunks:
+        for cfg in configs:
+            todo = [s for s in chunk if (cfg["name"], s) not in done]
+            if not todo:
+                continue
+            if deadline and time.time() > deadline:
+                log(f"time budget reached; skipping {cfg['name']} seeds {todo}")
+                continue
+            with server_for(cfg):
+                L = listing_for(cfg)
 
-            def one(seed):
-                if deadline and time.time() > deadline:
-                    return None
-                sr = suite.run(L, run_seed=seed, ref=ref, only=cfg.get("only"))
-                d = slim(sr.to_dict(L))
-                d["config"] = cfg["name"]
-                with lock, open(out_jsonl, "a", encoding="utf-8") as f:
-                    f.write(json.dumps(d, ensure_ascii=False) + "\n")
-                fails = [c["id"] for c in d["checks"] if c["status"] in ("FAIL", "ERROR")]
-                log(f"{cfg['name']} seed={seed} {d['verdict']} {fails} {d['seconds']:.0f}s")
-                return d
+                def one(seed, cfg=cfg, L=L):
+                    if deadline and time.time() > deadline:
+                        return None
+                    sr = suite.run(L, run_seed=seed, ref=ref, only=cfg.get("only"))
+                    d = slim(sr.to_dict(L))
+                    d["config"] = cfg["name"]
+                    with lock, open(out_jsonl, "a", encoding="utf-8") as f:
+                        f.write(json.dumps(d, ensure_ascii=False) + "\n")
+                    fails = [c["id"] for c in d["checks"] if c["status"] in ("FAIL", "ERROR")]
+                    log(f"{cfg['name']} seed={seed} {d['verdict']} {fails} {d['seconds']:.0f}s")
+                    return d
 
-            with ThreadPoolExecutor(workers) as ex:
-                list(ex.map(one, todo))
+                with ThreadPoolExecutor(workers) as ex:
+                    list(ex.map(one, todo))
     return load_runs(out_jsonl)
 
 

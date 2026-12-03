@@ -73,7 +73,7 @@ def test_matrix_end_to_end(tmp_path):
         ref = matrix.record_reference_parallel(ref_listing, tmp_path / "ref.json", workers=4)
     assert len(ref["items"]) > 300
     out = tmp_path / "runs.jsonl"
-    runs = matrix.run_matrix(configs, server_for=server_for, listing_for=listing_for, ref=ref, seeds=[1, 2],
+    runs = matrix.run_matrix(configs, server_for=server_for, listing_for=listing_for, ref=ref, seeds=[1, 2], rounds=2,
                              out_jsonl=out, workers=2, log=lambda s: None)
     assert len(runs) == 6
     # resume: nothing left to do

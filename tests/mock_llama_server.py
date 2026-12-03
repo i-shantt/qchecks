@@ -4,7 +4,7 @@ It accepts the llama-server flags the notebook passes and serves the test oracle
   -c / -np                 context per slot = c / np tokens (requests beyond it get HTTP 400)
   --no-jinja               tool calls come back as text (no tool-call parser)
   --chat-template-file F   tool results are lost (a template that does not render them)
-Other flags are ignored. GET /health returns 200.
+Other flags are ignored. GET /health returns 200; GET /props reports the per-slot n_ctx.
 """
 from __future__ import annotations
 
@@ -50,6 +50,8 @@ def main() -> None:
             self.wfile.write(raw)
 
         def do_GET(self):
+            if self.path.startswith("/props"):
+                return self._send(200, {"default_generation_settings": {"n_ctx": a.c // a.np}, "total_slots": a.np})
             self._send(200, {"status": "ok"})
 
         def do_POST(self):
