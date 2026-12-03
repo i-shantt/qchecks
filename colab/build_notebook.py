@@ -241,7 +241,7 @@ MANIFEST = {
     "manifest_version": "1",
     "provider": {"id": "colab-llamacpp", "name": "llama.cpp on a Colab T4 (qchecks real-model arm)",
                  "privacy_policy_url": "https://example.com/privacy", "prompt_logging": "none"},
-    "endpoint": {"base_url": "http://127.0.0.1:8080/v1", "dialect": "openai"},
+    "endpoint": {"base_url": "http://127.0.0.1:8181/v1", "dialect": "openai"},
     "settlement": {"mode": "arrears", "interval": "weekly"},
     "models": [{
         "id": "qwen/qwen3-4b-instruct-2507", "display_name": "Qwen3 4B Instruct 2507",
@@ -311,7 +311,7 @@ code('''
 # llama-server lifecycle
 import contextlib, httpx
 
-PORT = 8080
+PORT = 8181   # not 8080: Colab's own Jupyter server listens there
 
 def server_cmd(model_path, args, ctx_per_slot, slots):
     if DRY_RUN:
