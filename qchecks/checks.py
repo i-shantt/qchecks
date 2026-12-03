@@ -77,7 +77,8 @@ EXPLAIN = {
            "early, middle and late, and asks for them back. Typical causes: the server runs a shorter max length "
            "than declared, or silently truncates long prompts."),
     "Q6": ("Sampling parameters must do what they say: temperature 0 is (near-)repeatable, temperature 1 varies, "
-           "`seed` repeats, `stop` stops, `max_tokens` caps. Typical cause: a proxy or server that drops them."),
+           "`seed` repeats, `stop` stops, `max_tokens` caps. Typical cause: a proxy or server that drops them. "
+           "Batched serving is not bit-exact at temperature 0, so one diverging sample of three is tolerated."),
     "Q7": ("Short answers (half easy, half harder: letter counts, reversals, ranking) at temperature 0 where the "
            "listing allows it, compared with a reference endpoint for the same model on the same items. Only items the "
            "reference gets right in every reference sample count. Typical causes: a smaller or different model served "
@@ -416,10 +417,27 @@ def run_q5(ctx: Ctx) -> CheckResult:
 
 
 # ===================================================================== Q6
+def q6_t0_ok(s0: list[float], s1: list[float], t: dict) -> bool:
+    """Is temperature 0 honoured, given pairwise similarities of 3 samples at temperature 0 and at 1?
+
+    strict (v0.1.0): at least q6_t0_min_pairs of the 3 pairs are near-identical. A server that batches
+    requests is not bit-deterministic at temperature 0 (batch composition changes the floating-point
+    reduction order), so one sample of three can diverge on a correct listing; the Colab arm saw this
+    on 18 of 42 llama.cpp runs, clean ones included.
+    relative (v0.1.1): the closest temperature-0 pair is near-identical, or it is clearly closer than the
+    closest temperature-1 pair (by q6_t0_margin). A server that ignores temperature fails both.
+    """
+    if t.get("q6_t0_rule", "strict") == "strict":
+        return sum(s >= t["q6_t0_similarity"] for s in s0) >= t["q6_t0_min_pairs"]
+    best0, best1 = max(s0), max(s1)
+    return best0 >= t["q6_t0_similarity"] or best0 >= best1 + t["q6_t0_margin"]
+
+
 def run_q6(ctx: Ctx) -> CheckResult:
     L, t = ctx.listing, ctx.thresholds
-    req = ("temperature 0 near-repeatable; temperature 1 varies; same seed repeats; stop strings stop; "
-           "max_tokens caps the completion.")
+    req = (("temperature 0 near-repeatable (closest pair of 3 near-identical, or clearly closer than at "
+            "temperature 1)" if t.get("q6_t0_rule", "strict") == "relative" else "temperature 0 near-repeatable")
+           + "; temperature 1 varies; same seed repeats; stop strings stop; max_tokens caps the completion.")
     r = CheckResult("Q6", NAMES["Q6"], NA, req, explanation=EXPLAIN["Q6"], applicability="required")
     rng = ctx.rng("Q6")
     m = _Meter(ctx.client, CAPS["Q6"])
@@ -444,10 +462,11 @@ def run_q6(ctx: Ctx) -> CheckResult:
     if temp_app != "n/a":
         t0 = [c.chat(msgs, temperature=0, max_tokens=48, think=False) for _ in range(3)]
         s0 = sims([x.text for x in t0])
-        ok0 = all(x.ok for x in t0) and sum(s >= t["q6_t0_similarity"] for s in s0) >= t["q6_t0_min_pairs"]
-        sub["temperature_0"] = {"ok": ok0, "app": temp_app, "similarities": [round(s, 3) for s in s0]}
         t1 = [c.chat(msgs, temperature=1.0, top_p=1.0, max_tokens=48, think=False) for _ in range(3)]
         s1 = sims([x.text for x in t1])
+        ok0 = all(x.ok for x in t0) and q6_t0_ok(s0, s1, t)
+        sub["temperature_0"] = {"ok": ok0, "app": temp_app, "rule": t.get("q6_t0_rule", "strict"),
+                                "similarities": [round(s, 3) for s in s0]}
         ok1 = all(x.ok for x in t1) and min(s1) < t["q6_thigh_max_similarity"]
         sub["temperature_1"] = {"ok": ok1, "app": temp_app, "similarities": [round(s, 3) for s in s1]}
     if seed_app != "n/a":

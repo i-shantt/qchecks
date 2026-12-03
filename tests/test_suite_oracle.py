@@ -16,6 +16,7 @@ from fake_server import Oracle  # noqa: E402
 from qchecks import manifest as M  # noqa: E402
 from qchecks import suite  # noqa: E402
 from qchecks.client import ChatClient  # noqa: E402
+from qchecks.pools import short  # noqa: E402
 
 MANIFEST = json.loads((ROOT / "tests" / "fixtures" / "oracle_manifest.json").read_text())
 OVERLAY = json.loads((ROOT / "tests" / "fixtures" / "oracle_overlay.json").read_text())
@@ -32,9 +33,10 @@ def ref(tmp_path_factory):
     return suite.record_reference(L, out, client=ChatClient(L.endpoint, transport=Oracle().transport()))
 
 
-def run(oracle, ref, seed=3, manifest=MANIFEST):
+def run(oracle, ref, seed=3, manifest=MANIFEST, thresholds=None):
     L = listing(manifest)
-    return suite.run(L, run_seed=seed, ref=ref, client=ChatClient(L.endpoint, transport=oracle.transport()))
+    return suite.run(L, run_seed=seed, ref=ref, client=ChatClient(L.endpoint, transport=oracle.transport()),
+                     thresholds=thresholds)
 
 
 def statuses(sr):
@@ -138,3 +140,29 @@ def test_cost_at_declared_price(ref):
     sr = run(Oracle(), ref)
     cost = L.cost_usd(sr.prompt_tokens, sr.completion_tokens)
     assert cost == pytest.approx(sr.prompt_tokens * 0.15e-6 + sr.completion_tokens * 0.60e-6)
+
+
+class _BatchedOracle(Oracle):
+    """Like a batched server: the second of every three temperature-0 creative samples diverges."""
+
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        self.t0_calls = 0
+
+    def answer(self, body):
+        msgs = body.get("messages") or []
+        first = next((m["content"] for m in msgs if m.get("role") == "user"), "")
+        if first in short.Q6_CREATIVE and body.get("temperature") == 0:
+            self.t0_calls += 1
+            if self.t0_calls % 3 == 2:
+                return 200, self._msg("A lighthouse keeper counts the ships at dawn and writes their names "
+                                      "in a book.", pt=self._tokens(body), ct=16)
+        return super().answer(body)
+
+
+def test_q6_tolerates_one_diverging_temperature0_sample(ref):
+    sr = run(_BatchedOracle(), ref)
+    q6 = next(r for r in sr.results if r.id == "Q6")
+    assert q6.status == "PASS" and q6.metrics["subtests"]["temperature_0"]["rule"] == "relative"
+    sr = run(_BatchedOracle(), ref, thresholds={"q6_t0_rule": "strict"})
+    assert next(r for r in sr.results if r.id == "Q6").status == "FAIL"   # the v0.1.0 behaviour

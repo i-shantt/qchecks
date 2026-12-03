@@ -292,3 +292,16 @@ def test_anthropic_thinking_defaults_by_generation():
         c.chat([{"role": "user", "content": "x"}], think=True, temperature=0)
     assert seen[0]["thinking"] == {"type": "adaptive"} and "temperature" not in seen[0]
     assert seen[1]["thinking"]["type"] == "enabled" and seen[1]["thinking"]["budget_tokens"] == 1024
+
+
+def test_q6_temperature0_rules():
+    from qchecks.checks import q6_t0_ok
+    from qchecks.thresholds import T
+    strict = {**T, "q6_t0_rule": "strict"}
+    one_diverged = [0.558, 0.558, 1.0]          # clean llama.cpp run in the Colab arm (seed 3003)
+    t1 = [0.343, 0.502, 0.447]
+    assert not q6_t0_ok(one_diverged, t1, strict)      # v0.1.0 failed it
+    assert q6_t0_ok(one_diverged, t1, T)                # v0.1.1 passes it
+    assert q6_t0_ok([0.796, 0.842, 0.78], [0.392, 0.413, 0.333], T)   # all differ, but far closer than temp 1
+    assert not q6_t0_ok([0.45, 0.52, 0.40], [0.43, 0.50, 0.41], T)    # temperature ignored: looks like temp 1
+    assert T["q6_t0_rule"] == "relative"

@@ -28,7 +28,12 @@ T = {
     "q5_min_needles": 2,                  # of 3
     # Q6 sampling
     "q6_t0_similarity": 0.90,
-    "q6_t0_min_pairs": 2,                 # of 3 pairs
+    "q6_t0_min_pairs": 2,                 # of 3 pairs ("strict" rule only)
+    # v0.1.1 (amendment 10): "relative" passes temperature 0 when its closest pair of samples is
+    # near-identical or clearly closer than the closest temperature-1 pair. "strict" is the v0.1.0
+    # rule (2 of 3 pairs near-identical), which batched llama.cpp serving failed on clean listings.
+    "q6_t0_rule": "relative",
+    "q6_t0_margin": 0.25,
     "q6_seed_similarity": 0.98,
     "q6_thigh_max_similarity": 0.98,      # temperature 1: not all samples (near-)identical
     # Q7 agreement
