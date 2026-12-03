@@ -41,13 +41,13 @@ _NO_THINK = '{"type":"disabled"}'
 CONFIGS = [
     # ---------------------------------------------------------------- dev
     Config("clean", "dev", "clean", "none (Haiku 5.5 through the proxy)"),
-    Config("D1-tools-as-text", "dev", "fault", "tool calls returned as <tool_call> text",
+    Config("D1-tools-as-text", "dev", "fault", "tool calls returned as `<tool_call>` text",
            ["--tool-calls-as-text"], ["Q1"]),
     Config("D2-stop-maxtok-ignored", "dev", "fault", "stop and max_tokens ignored",
            ["--ignore-params", "stop,max_tokens"], ["Q6"]),
     Config("D3-ctx-trunc-head", "dev", "fault", "prompt silently cut to 40,000 chars from the start",
            ["--truncate-chars", "40000"], ["Q5"]),
-    Config("D4-reasoning-leak", "dev", "fault", "thinking text moved into the answer in <think> tags",
+    Config("D4-reasoning-leak", "dev", "fault", "thinking text moved into the answer in `<think>` tags",
            ["--leak-reasoning"], ["Q4"]),
     Config("D5-tool-turns-dropped", "dev", "fault", "tool calls and tool results dropped from history",
            ["--drop-tool-turns"], ["Q2"]),

@@ -18,7 +18,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install
         run: pip install -e ".[test]"
-      - name: Unit tests (oracle endpoint and recorded fixtures; no model weights, no API key, no network)
+      - name: Unit tests (oracle endpoint, mock servers, recorded fixtures; no model weights, no API key)
         run: pytest -q
       - name: Tie-break simulator smoke test
         run: python tiebreak/simulate.py --trials 200 --out /tmp/tiebreak.json

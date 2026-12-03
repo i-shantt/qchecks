@@ -1,0 +1,108 @@
+{
+ "ties": {
+  "multi_provider_text_models": 56,
+  "models_with_any_price_tie": 35,
+  "models_whose_cheapest_price_is_tied": 25,
+  "largest_tie_group": 6,
+  "cheapest_tie_group_sizes": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "rates": {
+  "detection": {
+   "D1-tools-as-text": 1.0,
+   "D2-stop-maxtok-ignored": 1.0,
+   "D3-ctx-trunc-head": 1.0,
+   "D4-reasoning-leak": 1.0,
+   "D5-tool-turns-dropped": 1.0,
+   "D6-empty-25": 1.0,
+   "S1-sonnet-served-haiku55": 0.95,
+   "H1-tool-args-mangled": 1.0,
+   "H2-reasoning-stripped": 1.0,
+   "H3-ctx-trunc-middle": 1.0,
+   "H4-tool-results-blanked": 1.0,
+   "H5-response-format-ignored": 1.0,
+   "H6-refusal-25": 1.0,
+   "H7-max-tokens-clamped": 1.0,
+   "S2-sonnet-served-haiku45": 0.75
+  },
+  "false_alarm": 0.0,
+  "false_alarm_k": 0,
+  "false_alarm_n": 40,
+  "false_alarm_upper95": 0.08762453925039232,
+  "source": "validation/results/summary.json"
+ },
+ "policies": [
+  {
+   "fault_prior": 0.05,
+   "first_route_faulty": {
+    "documented": 0.05052232142857143,
+    "tiebreak": 0.02953125,
+    "gate": 0.0025089285714285712
+   },
+   "mean_first_route_price_vs_documented": {
+    "documented": 1.0,
+    "tiebreak": 1.0,
+    "gate": 1.0121325335314875
+   }
+  },
+  {
+   "fault_prior": 0.1,
+   "first_route_faulty": {
+    "documented": 0.09953125,
+    "tiebreak": 0.05991071428571428,
+    "gate": 0.007571428571428572
+   },
+   "mean_first_route_price_vs_documented": {
+    "documented": 1.0,
+    "tiebreak": 1.0,
+    "gate": 1.025378985017193
+   }
+  },
+  {
+   "fault_prior": 0.2,
+   "first_route_faulty": {
+    "documented": 0.1996294642857143,
+    "tiebreak": 0.1271607142857143,
+    "gate": 0.027477678571428573
+   },
+   "mean_first_route_price_vs_documented": {
+    "documented": 1.0,
+    "tiebreak": 1.0,
+    "gate": 1.0519129658305018
+   }
+  }
+ ],
+ "rank_flip_rate_all_clean": {
+  "single": 0.0,
+  "two_of_three": 0.0
+ },
+ "rank_flip_rate_all_clean_at_upper95": {
+  "single": 0.06721875,
+  "two_of_three": 0.018683035714285715
+ }
+}

@@ -70,8 +70,12 @@ def load_rates(path: Path | None) -> dict:
         det = {c: v["suite_fail_rate"] for c, v in s["configs"].items() if v["kind"] == "fault"}
         # false alarms from full-suite clean/control runs only (Q7-only controls would understate them)
         clean = [v for v in s["configs"].values() if v["kind"] in ("clean", "control") and v.get("full_suite", True)]
-        fa = sum(v["suite_fail_k"] for v in clean) / max(1, sum(v["n"] for v in clean))
-        return {"detection": det, "false_alarm": fa, "source": str(path.relative_to(HERE.parent))}
+        k, n = sum(v["suite_fail_k"] for v in clean), sum(v["n"] for v in clean)
+        z = 1.96   # Wilson upper bound, for a pessimistic stability estimate
+        centre = (k / n + z * z / (2 * n)) / (1 + z * z / n)
+        half = z * ((k / n * (1 - k / n) + z * z / (4 * n)) / n) ** 0.5 / (1 + z * z / n)
+        return {"detection": det, "false_alarm": k / max(1, n), "false_alarm_k": k, "false_alarm_n": n,
+                "false_alarm_upper95": centre + half, "source": str(path.relative_to(HERE.parent))}
     return {"detection": {"illustrative": 0.9}, "false_alarm": 0.05,
             "source": "illustrative defaults (no validation summary found)"}
 
@@ -150,6 +154,8 @@ def main() -> None:
     res = {"ties": tie_stats(models), "rates": rates,
            "policies": [simulate(models, rates, f, a.trials) for f in (0.05, 0.10, 0.20)],
            "rank_flip_rate_all_clean": stability(models, rates["false_alarm"], a.trials)}
+    if "false_alarm_upper95" in rates:
+        res["rank_flip_rate_all_clean_at_upper95"] = stability(models, rates["false_alarm_upper95"], a.trials)
     for pol in res["policies"]:
         assert pol["mean_first_route_price_vs_documented"]["tiebreak"] == 1.0  # never pays more
     Path(a.out).write_text(json.dumps(res, indent=1))
@@ -163,6 +169,9 @@ def main() -> None:
         print(f"f={pol['fault_prior']:.2f}  first route faulty: documented {e['documented']:.4f}  "
               f"tiebreak {e['tiebreak']:.4f}  gate {e['gate']:.4f}   gate price x{pr['gate']:.3f}")
     print("first-route flips between runs (all clean):", res["rank_flip_rate_all_clean"])
+    if "rank_flip_rate_all_clean_at_upper95" in res:
+        print(f"... at the false-alarm upper bound {rates['false_alarm_upper95']:.3f}:",
+              res["rank_flip_rate_all_clean_at_upper95"])
 
 
 if __name__ == "__main__":

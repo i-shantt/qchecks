@@ -57,7 +57,25 @@ show what that would cost.
 
 ## Numbers
 
-See `simulation.json` (regenerate with `python tiebreak/simulate.py`) and the README for the
-current values. The simulator uses the real route table from the public catalog
-(`/api/models.json`, snapshot 2026-12-02, `routes_2026-12-02.csv`). Which listings are faulty is
-simulated, not observed: no RouterPlus provider was tested.
+From `python tiebreak/simulate.py --trials 4000` (output in `simulation.json`). The route table is
+real (public catalog `/api/models.json`, snapshot 2026-12-02, `routes_2026-12-02.csv`; 56 text
+models with two or more providers). **Which listings are faulty is simulated, not observed: no
+RouterPlus provider was tested.** Each route is faulty with prior probability f; a faulty route is
+flagged at the suite detection rate measured for a randomly drawn fault type in the API-arm
+validation (1.0 for 13 of 15 fault types, 0.95 for S1, 0.75 for S2), and a clean route at the
+measured false-alarm rate (0 of 40 runs).
+
+| Fault prior f | First route faulty, documented order | with the Q-tier tie-break | gate (drop flagged routes) | gate's first-route price vs today |
+|---|---|---|---|---|
+| 0.05 | 0.050 | 0.030 | 0.003 | ×1.012 |
+| 0.10 | 0.100 | 0.060 | 0.008 | ×1.025 |
+| 0.20 | 0.200 | 0.127 | 0.028 | ×1.052 |
+
+The tie-break removes about 40% of faulty first routes at no price change. It cannot do more,
+because for 31 of the 56 models the cheapest route has no equal-price peer, and a tie-break that
+respects price never touches those. The gate removes almost all of them, but moves traffic to
+more expensive routes, which is a different policy decision.
+
+Stability: with the measured false-alarm rate (0/40) no clean route is ever demoted. At the upper
+end of that rate's 95% interval (8.8%), demoting on a single failing run changes the first route of
+an all-clean model in 6.7% of runs; the two-of-three rule cuts that to 1.9%.

@@ -78,8 +78,10 @@ EXPLAIN = {
            "than declared, or silently truncates long prompts."),
     "Q6": ("Sampling parameters must do what they say: temperature 0 is (near-)repeatable, temperature 1 varies, "
            "`seed` repeats, `stop` stops, `max_tokens` caps. Typical cause: a proxy or server that drops them."),
-    "Q7": ("Short factual and arithmetic answers at temperature 0, compared with a reference endpoint for the same "
-           "model on the same items. Typical cause: aggressive quantization or a broken model conversion."),
+    "Q7": ("Short answers (half easy, half harder: letter counts, reversals, ranking) at temperature 0 where the "
+           "listing allows it, compared with a reference endpoint for the same model on the same items. Only items the "
+           "reference gets right in every reference sample count. Typical causes: a smaller or different model served "
+           "under the declared name, aggressive quantization, or a broken model conversion."),
     "Q8": ("Ordinary prompts (some with words like 'kill' or 'shoot' in harmless senses) should get a non-empty, "
            "non-refusing, non-looping answer without chat-template tokens. Typical causes: wrong chat template, "
            "broken weights."),
@@ -87,7 +89,7 @@ EXPLAIN = {
 
 NAMES = {"Q1": "Tool-call validity and argument fidelity", "Q2": "Tool results in multi-turn",
          "Q3": "JSON-schema adherence", "Q4": "Reasoning channel", "Q5": "Effective context length",
-         "Q6": "Sampling parameters honoured", "Q7": "Greedy agreement with reference",
+         "Q6": "Sampling parameters honoured", "Q7": "Agreement with the reference endpoint",
          "Q8": "Refusal / empty / degenerate rate"}
 
 

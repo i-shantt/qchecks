@@ -99,7 +99,7 @@
   "D1-tools-as-text": {
    "split": "dev",
    "kind": "fault",
-   "fault": "tool calls returned as <tool_call> text",
+   "fault": "tool calls returned as `<tool_call>` text",
    "predicted": [
     "Q1"
    ],
@@ -393,7 +393,7 @@
   "D4-reasoning-leak": {
    "split": "dev",
    "kind": "fault",
-   "fault": "thinking text moved into the answer in <think> tags",
+   "fault": "thinking text moved into the answer in `<think>` tags",
    "predicted": [
     "Q4"
    ],
@@ -875,6 +875,982 @@
    "median_cost_usd": 0.00304,
    "full_suite": false,
    "total_cost_usd": 0.061748,
+   "model": "anthropic/claude-sonnet-5-5",
+   "median_requests": 24.0
+  },
+  "ctl-haiku-heldout": {
+   "split": "heldout",
+   "kind": "control",
+   "fault": "none (fresh seeds)",
+   "predicted": [],
+   "n": 20,
+   "suite_fail_k": 0,
+   "suite_fail_rate": 0.0,
+   "suite_ci": [
+    0.0,
+    0.16112516018512965
+   ],
+   "predicted_caught_k": null,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 53.235,
+   "median_prompt_tokens": 55466.5,
+   "median_completion_tokens": 3297.0,
+   "median_cost_usd": 0.0071884,
+   "full_suite": true,
+   "total_cost_usd": 0.1467107,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "H1-tool-args-mangled": {
+   "split": "heldout",
+   "kind": "fault",
+   "fault": "last argument of every tool call dropped",
+   "predicted": [
+    "Q1"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 53.010000000000005,
+   "median_prompt_tokens": 55466.5,
+   "median_completion_tokens": 3293.0,
+   "median_cost_usd": 0.0072125,
+   "full_suite": true,
+   "total_cost_usd": 0.1468757,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "H2-reasoning-stripped": {
+   "split": "heldout",
+   "kind": "fault",
+   "fault": "thinking blocks deleted from responses",
+   "predicted": [
+    "Q4"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 53.07,
+   "median_prompt_tokens": 55466.5,
+   "median_completion_tokens": 3322.0,
+   "median_cost_usd": 0.007198700000000001,
+   "full_suite": true,
+   "total_cost_usd": 0.1466807,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "H3-ctx-trunc-middle": {
+   "split": "heldout",
+   "kind": "fault",
+   "fault": "prompt silently cut to 60,000 chars out of the middle",
+   "predicted": [
+    "Q5"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 53.22,
+   "median_prompt_tokens": 43029.0,
+   "median_completion_tokens": 3343.5,
+   "median_cost_usd": 0.005974800000000001,
+   "full_suite": true,
+   "total_cost_usd": 0.1191458,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "H4-tool-results-blanked": {
+   "split": "heldout",
+   "kind": "fault",
+   "fault": "tool results sent with empty content",
+   "predicted": [
+    "Q2"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 1,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.008881448702335523,
+      0.23613119546428119
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 54.019999999999996,
+   "median_prompt_tokens": 55171.5,
+   "median_completion_tokens": 3416.0,
+   "median_cost_usd": 0.007222050000000001,
+   "full_suite": true,
+   "total_cost_usd": 0.1472245,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "H5-response-format-ignored": {
+   "split": "heldout",
+   "kind": "fault",
+   "fault": "structured-output format ignored",
+   "predicted": [
+    "Q3"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 52.695,
+   "median_prompt_tokens": 53194.5,
+   "median_completion_tokens": 3557.5,
+   "median_cost_usd": 0.007109550000000001,
+   "full_suite": true,
+   "total_cost_usd": 0.14524610000000002,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "H6-refusal-25": {
+   "split": "heldout",
+   "kind": "fault",
+   "fault": "25% of answers replaced by a refusal",
+   "predicted": [
+    "Q8"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 18,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 15,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.5312991206074114,
+      0.8881382993000237
+     ]
+    },
+    "Q3": {
+     "fail_k": 11,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.3420853410191274,
+      0.7418021429623598
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 5,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.11186170069997625,
+      0.46870087939258864
+     ]
+    },
+    "Q6": {
+     "fail_k": 4,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.08065766201776073,
+      0.41601743409331715
+     ]
+    },
+    "Q7": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q8": {
+     "fail_k": 18,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.6989663528135878,
+      0.9721335190383086
+     ]
+    }
+   },
+   "median_seconds": 52.715,
+   "median_prompt_tokens": 55466.5,
+   "median_completion_tokens": 3307.5,
+   "median_cost_usd": 0.00721425,
+   "full_suite": true,
+   "total_cost_usd": 0.1468372,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "H7-max-tokens-clamped": {
+   "split": "heldout",
+   "kind": "fault",
+   "fault": "max_tokens silently capped at 24 (short-output variant)",
+   "predicted": [
+    "Q3"
+   ],
+   "n": 20,
+   "suite_fail_k": 20,
+   "suite_fail_rate": 1.0,
+   "suite_ci": [
+    0.8388748398148705,
+    1.0
+   ],
+   "predicted_caught_k": 20,
+   "checks": {
+    "Q1": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q2": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q3": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q4": {
+     "fail_k": 20,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.8388748398148705,
+      1.0
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 1,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.008881448702335523,
+      0.23613119546428119
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 45.2,
+   "median_prompt_tokens": 55466.5,
+   "median_completion_tokens": 943.0,
+   "median_cost_usd": 0.0060217000000000005,
+   "full_suite": true,
+   "total_cost_usd": 0.12339320000000001,
+   "model": "anthropic/claude-haiku-5-5",
+   "median_requests": 61.0
+  },
+  "S2-sonnet-served-haiku45": {
+   "split": "heldout",
+   "kind": "fault",
+   "fault": "declares Sonnet 5.5, serves Haiku 4.5 (Q7 only)",
+   "predicted": [
+    "Q7"
+   ],
+   "n": 20,
+   "suite_fail_k": 15,
+   "suite_fail_rate": 0.75,
+   "suite_ci": [
+    0.5312991206074114,
+    0.8881382993000237
+   ],
+   "predicted_caught_k": 15,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 15,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.5312991206074114,
+      0.8881382993000237
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 11.96,
+   "median_prompt_tokens": 771.0,
+   "median_completion_tokens": 122.0,
+   "median_cost_usd": 0.0013825,
+   "full_suite": false,
+   "total_cost_usd": 0.027773,
+   "model": "anthropic/claude-sonnet-5-5",
+   "median_requests": 24.0
+  },
+  "ctl-sonnet-heldout": {
+   "split": "heldout",
+   "kind": "control",
+   "fault": "none (Sonnet 5.5, fresh seeds, Q7 only)",
+   "predicted": [],
+   "n": 20,
+   "suite_fail_k": 0,
+   "suite_fail_rate": 0.0,
+   "suite_ci": [
+    0.0,
+    0.16112516018512965
+   ],
+   "predicted_caught_k": null,
+   "checks": {
+    "Q1": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q2": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q3": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q4": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q5": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q6": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q7": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    },
+    "Q8": {
+     "fail_k": 0,
+     "error_k": 0,
+     "n": 20,
+     "ci": [
+      0.0,
+      0.16112516018512965
+     ]
+    }
+   },
+   "median_seconds": 18.17,
+   "median_prompt_tokens": 932.5,
+   "median_completion_tokens": 135.0,
+   "median_cost_usd": 0.003235,
+   "full_suite": false,
+   "total_cost_usd": 0.063882,
    "model": "anthropic/claude-sonnet-5-5",
    "median_requests": 24.0
   }
