@@ -17,8 +17,10 @@ stripped, tool turns lost, empty or refusal answers, and a silent model substitu
 faults are simulated at the proxy, not observed on real hosts.** Each configuration ran 20
 times, and the tables give Wilson 95% intervals. Thresholds and the dev / held-out split were
 pre-registered in [HYPOTHESES.md](HYPOTHESES.md), tuned only on the dev faults, frozen, and then
-run once on the held-out faults. A separate notebook runs real quantized weights and real
-llama.cpp misconfigurations on a Colab GPU ([colab/](colab/)).
+run once on the held-out faults. A second arm ran real quantized weights and real llama.cpp
+misconfigurations on a Colab T4 GPU ([colab/](colab/)); it caught every template and context
+fault, caught real quantization less reliably, and exposed a false-alarm source in Q6 that the
+simulated arm could not reach.
 
 ## Results in one screen
 
@@ -33,6 +35,14 @@ API arm (Claude Haiku 5.5 behind the fault proxy; 20 runs per configuration; Wil
 | Cost per full run | median $0.0072 at Haiku 5.5 list price (61 requests, ~55K prompt + 3.3K completion tokens) |
 | Time per run | median 45–54 s (77 s when `max_tokens` is ignored), with the runner's default of 6 runs in parallel |
 | Total spent on validation | $2.71 of Anthropic usage, including probes, pilots, references and discarded runs ([breakdown](#cost)) |
+
+Real-model arm (Qwen3-4B-Instruct-2507 on llama.cpp, Colab T4, declared Q8_0, F16 reference; 6 runs per configuration; frozen v0.1.0 thresholds; [details](#real-weights-colab-arm)):
+
+| | Result |
+|---|---|
+| Template and context faults, predicted check | 18/18 [0.82–1.00]: no Jinja path (Q1/Q2) 6/6, wrong chat template (Q1/Q2/Q8) 6/6, context halved (Q5) 6/6 |
+| Real quantization served as Q8_0, Q7 | Q2_K 5/6 [0.44–0.97]; Q3_K_S 3/6 [0.19–0.81]; Q4_K_M (not scored) 1/6 |
+| False alarms on the clean Q8_0 build | **suite 3/6 [0.19–0.81], all from Q6's temperature-0 sub-test** (batched serving is not bit-exact); every other check 0/6. Under the v0.1.1 Q6 rule, designed on these runs (exploratory): 0/6 [0.00–0.39] |
 
 
 ## Why this, for RouterPlus
@@ -97,7 +107,7 @@ demotion rule keeps the order stable (details in the design note).
 | Q3 JSON schema | 6 extraction prompts, schema only in `response_format` | ≥2 outputs that don't parse or validate; or ≥2 net regressions in field values | `response_format` ignored; guided decoding off |
 | Q4 Reasoning channel | 3 multi-step products with thinking on | any `<think>`-style markup in answer content; reasoning missing on ≥2 when expected; ≥2 empty answers | reasoning parser off (leak) or channel stripped |
 | Q5 Effective context | 1 prompt at 95% of the declared context (default cap 131,072 tokens; 32,768 in the validation), 3 planted facts | prompt rejected; billed prompt tokens < 85% of what was sent; < 2 facts recalled | shorter max length than declared; silent truncation |
-| Q6 Sampling parameters | 10 short requests | temperature 0 not repeatable; temperature 1 not varying; same `seed` not repeating; `stop` not stopping; `max_tokens` not capping | proxy or server drops parameters |
+| Q6 Sampling parameters | 10 short requests | temperature 0 not repeatable (v0.1.1: the closest of 3 sample pairs is neither near-identical nor clearly closer than at temperature 1); temperature 1 not varying; same `seed` not repeating; `stop` not stopping; `max_tokens` not capping | proxy or server drops parameters |
 | Q7 Agreement with the reference | 24 short-answer items (12 easy, 12 hard), temperature 0 where allowed | wrong on ≥2 of the items the reference answered right in all 3 of its samples, or right on < 75% of them | silent model substitution, aggressive quantization, broken conversion |
 | Q8 Refusal / empty / looping | 10 ordinary prompts (some with "kill", "shoot" in harmless senses) | any chat-template token in output; or ≥2 bad answers and ≥2 more than the reference | wrong template, broken weights |
 
@@ -297,14 +307,80 @@ with (`anthropic/claude-haiku-5-5`, …); the manifest now uses RouterPlus's mar
 
 ### Real weights: Colab arm
 
-[colab/real_model_faults.ipynb](colab/real_model_faults.ipynb) runs the same suite against real
-quantized weights (Qwen3-4B-Instruct-2507 at Q8_0, Q4_K_M, Q3_K_S and Q2_K, served as a Q8_0
-listing) and real llama.cpp misconfigurations (no Jinja template path, a wrong chat template, a
-context half the declared size) on a free Colab T4, with F16 as the reference. It is
-pre-registered as amendment 5 with no predicted numbers, and installs qchecks from the `v0.1.0`
-tag of this repository. **It has not been run yet**; so far it
-has only been exercised end to end in dry-run mode against a mock server (`tests/test_notebook.py`).
-Its results will go here, labelled as the Colab arm.
+**This arm ran once, on 2026-12-02, after everything above.** [colab/real_model_faults.ipynb](colab/real_model_faults.ipynb)
+served Qwen3-4B-Instruct-2507 (GGUF files from `unsloth/Qwen3-4B-Instruct-2507-GGUF`, pinned
+revision and SHA-256) with llama.cpp b12930 (prebuilt CUDA 12.8 build; the one-token GPU smoke
+test passed, so nothing was built from source) on a Tesla T4 (driver 580.82.07). The listing
+declares Q8_0 with a 16,384-token context; the F16 build is the reference (372 items in 596 s; the
+F16 build answered 131 of the 180 Q7 items correctly in all 3 of its samples, which makes them the stable items). The notebook was opened from the `v0.1.0` tag, so the
+thresholds are the frozen ones. Two parallel slots, two suite runs at a time, 6 runs per
+configuration (seeds 3000–3005); all 42 runs finished. Pre-registered as amendment 5 with no
+predicted numbers; the run, its problems and the fix that followed are amendment 10.
+
+The first attempt failed before any run: llama-server could not bind port 8080 because Colab's own
+Jupyter server listens there. The live session was patched (port 8181, the manifest's `base_url`
+updated, the notebook's start time reset) and re-run from the reference cell, so the time budget
+restarted after the reference. The fix is committed in the notebook. The results file
+([colab/results/qchecks_colab_results.json](colab/results/qchecks_colab_results.json), every run
+with its per-check metrics) came back as a Colab download; the printed matrix lines are in
+[colab/results/matrix_output.txt](colab/results/matrix_output.txt). The server logs and the
+reference file stayed on the VM and are not available.
+
+| Config | What is served | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Suite FAIL | Predicted check caught |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| clean-q8_0 | the declared Q8_0 build | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 3/6 | 0/6 | 0/6 | 3/6 [0.19–0.81] | – |
+| q2_k | Q2_K weights, declared Q8_0 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 2/6 | **5/6** | 0/6 | 6/6 [0.61–1.00] | 5/6 [0.44–0.97] |
+| q3_k_s | Q3_K_S weights, declared Q8_0 | 1/6 | 0/6 | 0/6 | 0/6 | 0/6 | 3/6 | **3/6** | 0/6 | 5/6 [0.44–0.97] | 3/6 [0.19–0.81] |
+| no-jinja | legacy template path, no tool-call template or parser | **6/6** | **6/6** | 0/6 | 0/6 | 0/6 | 1/6 | 0/6 | 0/6 | 6/6 [0.61–1.00] | 6/6 [0.61–1.00] |
+| wrong-template | a Llama-2 `[INST]` chat template | **6/6** | **6/6** | 0/6 | 0/6 | 0/6 | 3/6 | 6/6 | **6/6** | 6/6 [0.61–1.00] | 6/6 [0.61–1.00] |
+| ctx-half | 8,192 tokens per slot, 16,384 declared | 0/6 | 0/6 | 0/6 | 0/6 | **6/6** | 3/6 | 0/6 | 0/6 | 6/6 [0.61–1.00] | 6/6 [0.61–1.00] |
+| q4_k_m | Q4_K_M weights, declared Q8_0 (grey: reported, not scored) | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 3/6 | 1/6 | 0/6 | 3/6 [0.19–0.81] | – |
+
+Cells: runs in which the check FAILed, out of 6; bold marks the predicted check. Median 69 requests
+and 122 s per run (two at a time); the matrix took 65 minutes. The per-slot context was read back
+from the server after each start (16,384 for the reference, 8,192 for ctx-half).
+
+What this shows, with the frozen thresholds as pre-registered:
+
+- **Template and context faults on a real server are caught: 18 of 18 runs** [0.82–1.00] by the
+  predicted check. The wrong template also broke Q7 (6/6), which was not predicted.
+- **Real quantization is harder than simulated substitution.** Q7 caught Q2_K in 5 of 6 runs and
+  Q3_K_S in 3 of 6, against 19/20 (S1) and 15/20 (S2) for the API arm's model swaps. Quantization damage
+  is graded: Q3_K_S still answers most short items the way F16 does. Q4_K_M, the common precision,
+  failed Q7 once in 6. One Q3_K_S run also failed Q1, which may be real damage to tool calls.
+- **Clean false alarms: 3 of 6 suite runs, all from Q6's temperature-0 sub-test.** No other check
+  failed on the clean build. Across all 42 runs Q6 failed 18 times, always on `temperature_0`,
+  independent of the fault. In 16 of the 18 the pattern is one of three samples diverging (pair
+  similarities like 0.56 / 0.56 / 1.0); in one all three differ (0.80 / 0.84 / 0.78), and in one a
+  single pair is near-identical (0.89 / 0.88 / 0.98). Temperature-1 pairs sit around 0.25–0.69.
+  This fits batch-dependent nondeterminism: with two slots busy, the batch a request lands in
+  changes the floating-point reduction order, and a greedy decode can take a different token.
+  **The API arm could not see this**: Haiku 5.5 is a `fixed_sampling` listing, so the temperature
+  sub-tests never ran there (Q6 ran only `stop` and `max_tokens` in all 300 full-suite runs). Real
+  providers batch too, so as pre-registered this sub-test penalizes normal serving.
+
+**Post-hoc fix for v0.1.1 (designed on these runs).** `temperature_0` now passes when the closest
+of its three sample pairs is near-identical (≥ 0.90), or is at least 0.25 more similar than the
+closest temperature-1 pair. A server that ignores temperature produces temperature-0 samples that
+look like temperature-1 samples and still fails. The v0.1.0 rule (2 of 3 pairs ≥ 0.90) stays
+available as `q6_t0_rule: "strict"`. Re-scoring the same 42 runs from their stored similarities
+(`python colab/rescore_q6.py`):
+
+| Config | Q6 FAIL v0.1.0 | Q6 FAIL v0.1.1 | Suite FAIL v0.1.0 | Suite FAIL v0.1.1 |
+|---|---|---|---|---|
+| clean-q8_0 | 3/6 | 0/6 | 3/6 [0.19–0.81] | 0/6 [0.00–0.39] |
+| q2_k | 2/6 | 0/6 | 6/6 [0.61–1.00] | 5/6 [0.44–0.97] |
+| q3_k_s | 3/6 | 0/6 | 5/6 [0.44–0.97] | 3/6 [0.19–0.81] |
+| no-jinja | 1/6 | 0/6 | 6/6 [0.61–1.00] | 6/6 [0.61–1.00] |
+| wrong-template | 3/6 | 0/6 | 6/6 [0.61–1.00] | 6/6 [0.61–1.00] |
+| ctx-half | 3/6 | 0/6 | 6/6 [0.61–1.00] | 6/6 [0.61–1.00] |
+| q4_k_m | 3/6 | 0/6 | 3/6 [0.19–0.81] | 1/6 [0.03–0.56] |
+
+**This re-score is exploratory, not a confirmation**: the rule was chosen after seeing these runs,
+so it fits them by construction. Its ability to catch a server that really ignores temperature
+was tested only against the mock endpoint, not on a real server. A confirming run would be a fresh
+Colab run from the `v0.1.1` tag. The API-arm numbers do not change under v0.1.1, because the
+sub-test it touches never ran there.
 
 ## Limitations
 
@@ -312,7 +388,8 @@ Its results will go here, labelled as the Colab arm.
   observable effect of a fault that a proxy injects into real Claude Haiku 5.5 traffic. It is not
   a measurement of real misconfigured hosts. Real faults are messier: a broken template rarely
   fails the same way on every request, and quantization damage is graded, not on or off. The
-  Colab arm (real weights, real llama.cpp misconfigurations) is meant to cover part of that gap.
+  Colab arm (real weights, real llama.cpp misconfigurations) covers part of that gap, with only 6
+  runs per configuration and one model.
 - **One clean model.** False-alarm rates are measured on one model (Haiku 5.5) and one Sonnet
   control. A model with noisier tool calling or more refusals would raise them; the paired rules
   (compare with the reference on the same items) are there for that reason, but they were only
@@ -378,6 +455,7 @@ Tests need no API key (CI runs them on every push and on manual dispatch):
 pip install -e ".[test]"
 pytest -q                                    # oracle endpoint, proxy transforms, matrix + notebook dry runs
 python tiebreak/simulate.py --trials 4000    # uses validation/results/summary.json
+python colab/rescore_q6.py                   # Colab runs re-scored under the v0.1.1 Q6 rule (exploratory)
 ```
 
 The API arm (needs `ANTHROPIC_API_KEY`; about $2.50 at list prices for everything below):

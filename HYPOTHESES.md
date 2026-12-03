@@ -340,3 +340,38 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
      Q7 reference sampled 3 times, `seed` left undeclared (two batched slots), per-slot context
      asserted, one-token GPU smoke test before trusting the prebuilt binary, install pinned to the
      `v0.1.0` tag.
+
+10. **2026-12-02, after the Colab arm ran: its results, a Q6 false-alarm source, and v0.1.1.**
+    - *How it ran.* The notebook was opened from the `v0.1.0` tag on a Tesla T4 (driver 580.82.07)
+      with llama.cpp b12930's prebuilt CUDA 12.8 build. The one-token smoke test passed, so nothing
+      was built from source. The first attempt failed before any run because llama-server could
+      not bind port 8080, which Colab's own Jupyter server holds. The live session was patched
+      (port 8181, manifest `base_url`, start time reset) and re-run from the reference cell, so the
+      time budget restarted after the reference. The port fix was then committed to the notebook.
+      The F16 reference took 596 s for 372 items, and 131 of its 180 Q7 items were stable. With
+      `REPEATS = 6` (seeds 3000–3005), all 42 runs (7 configurations × 6) finished in 64.6 minutes.
+      Thresholds were the frozen v0.1.0 ones. The results JSON came back as a Colab download and is
+      committed under `colab/results/`; the server logs and reference file stayed on the VM.
+    - *Results, frozen thresholds.* The predicted check caught the fault in 6/6 runs for no-jinja
+      (Q1/Q2), 6/6 for wrong-template (Q1/Q2/Q8) and 6/6 for ctx-half (Q5), 18/18 in all. Q7 caught
+      Q2_K in 5/6 runs and Q3_K_S in 3/6. Grey Q4_K_M: Q7 1/6. The clean Q8_0 build had a suite
+      FAIL in 3/6 runs, every one from Q6, and every other check was 0/6. Off-target: wrong-template
+      also failed Q7 6/6, and one Q3_K_S run failed Q1.
+    - *What went wrong.* All 18 of the 42 runs with a Q6 FAIL failed it on the `temperature_0`
+      sub-test, whatever the configuration. Usually one of the three temperature-0 samples diverged
+      while the other two were identical. This fits batch-dependent nondeterminism in a server
+      with 2 busy slots. The simulated arm could not have found it: the API listing is
+      `fixed_sampling`, so the temperature sub-tests never ran there (verified: in all 300
+      full-suite API runs, Q6 ran only `stop` and `max_tokens`). As registered, the sub-test
+      penalizes normal batched serving.
+    - *Change for v0.1.1, made after seeing these runs.* New threshold `q6_t0_rule: "relative"`
+      with `q6_t0_margin: 0.25`: `temperature_0` passes if its closest sample pair has similarity
+      ≥ 0.90, or is at least 0.25 above the closest temperature-1 pair. `q6_t0_rule: "strict"`
+      restores the v0.1.0 rule (2 of 3 pairs ≥ 0.90). Package version 0.1.1. The API-arm results
+      are unchanged because the sub-test never ran there.
+    - *Exploratory re-score, not a confirmation.* Re-deciding Q6 in the 42 stored runs
+      (`colab/rescore_q6.py`): clean suite FAIL goes 3/6 → 0/6; Q6 FAIL goes 18/42 → 0/42; every
+      predicted-check count is unchanged. The rule was designed on these runs, so this only shows
+      that it does what it was built to do. Whether it still catches a server that ignores
+      temperature has been tested only against the mock endpoint. A fresh Colab run from `v0.1.1`
+      would be the confirmation.
