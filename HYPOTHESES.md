@@ -145,9 +145,11 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
    value appears in the extracted string. The reference outcomes were re-derived from the cached
    replies (`validation/regrade_reference.py`), not re-queried.
 
-4. **2026-12-02, before any API run: the validation moves from a local model to the Anthropic
-   API behind the fault proxy ("API arm").** The owner of the laptop asked that no local model
-   be served. Before that request, the local arm had recorded its CPU reference and two clean
+4. **2026-12-02, committed before any fault run or reference recording, after small API pilots
+   (listed below): the validation moves from a local model to the Anthropic API behind the fault
+   proxy ("API arm").** *(Heading corrected after review: it first said "before any API run", which
+   was wrong, because the pilots below came first.)* I chose not to serve models locally. Before
+   that decision, the local arm had recorded its CPU reference and two clean
    runs (both PASS); it never started a fault configuration. Those files are removed from the
    tree (they remain in the history at commit 728b338), the model weights and llama.cpp binaries
    are deleted, and no local result is reported anywhere. Everything above this amendment that
@@ -180,7 +182,15 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
    - Q6: the temperature and seed sub-tests are N/A under `fixed_sampling`; `stop` and
      `max_tokens` apply. (Haiku 5.5 returns HTTP 400 for a non-default temperature.)
 
-   Check changes, made for this arm before any API run:
+   API calls made before this amendment was committed (all logged in the spend log, $0.015 in
+   total): 10 behaviour probes (thinking modes, structured outputs, sampling, stop sequences) on
+   Haiku 5.5, Sonnet 5.5 and Haiku 4.5; 10 multiplication prompts to Haiku 5.5 with adaptive
+   thinking (the Q4 probe below); and the 64-item × 2-model Q7 pilot on the S1 pair below. Haiku
+   4.5, the model S2 serves, received exactly two of the behaviour probes (one arithmetic question
+   with thinking disabled, and one request that was rejected because Haiku 4.5 does not take
+   adaptive thinking). It never saw a Q7 pilot item.
+
+   Check changes, made for this arm before any fault run (and after the pilots above):
    - **Q4 pool.** Two-digit sums are replaced by four-digit × three-digit products with "Think it
      through, then give just the number." Reason: adaptive thinking decides for itself whether to
      think, and a trivial sum may get no thinking, which Q4 would count as missing reasoning. In a
@@ -244,15 +254,15 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
 
 5. **2026-12-02, before it has run: a real-model arm in Google Colab.** To complement the
    simulated faults, `colab/real_model_faults.ipynb` serves real quantized weights on a Colab T4
-   (never on the author's laptop): Qwen3-4B-Instruct-2507 GGUF files from
+   (never on the author's own machine): Qwen3-4B-Instruct-2507 GGUF files from
    `unsloth/Qwen3-4B-Instruct-2507-GGUF` pinned by revision and SHA-256, with llama.cpp release
    b12930. The declared listing is Q8_0; F16 is the reference endpoint. Configurations: clean Q8_0;
    Q4_K_M, Q3_K_S and Q2_K served under the Q8_0 declaration (predicted: Q7, strength unknown);
    llama-server's legacy template path without Jinja (predicted: Q1/Q2); a wrong chat template
    (Llama-2 `[INST]` format, predicted: Q1/Q2/Q8); a server context of half the declared length
    (predicted: Q5). Thresholds are the frozen ones from the API arm. The number of runs per
-   configuration is whatever fits in the notebook's time budget (default 8), so the intervals will
-   be wide. No numbers are predicted here because none of this has been run or piloted; results
+   configuration is whatever fits in the notebook's time budget (default 6, set after review; first
+   written as 8), so the intervals will be wide. No numbers are predicted here because none of this has been run or piloted; results
    will be reported in their own README section, labelled as the Colab arm, including misses.
 
 6. **2026-12-02, dev phase: Q5 needle wording.** The first dev pass was stopped after 36 runs
@@ -286,3 +296,47 @@ Misses are reported as misses. If a held-out fault is not caught, the README say
    (`validation/regrade_q7.py`), with no requests re-sent. Q8 was left as registered, although D6
    showed it catching a 25% empty-answer fault in only 14 of 20 runs (the suite as a whole caught
    all 20, mostly through Q7). Every other threshold is unchanged. This ends the dev phase.
+
+9. **2026-12-02, after the held-out runs: corrections from an independent review.** Nothing in
+   this amendment changes a threshold, re-runs a request or alters a committed result.
+   - *Timeline.* Amendment 4's heading said "before any API run". That was wrong: the behaviour
+     probes, the Q4 multiplication probe and the 64-item Q7 pilot on the S1 pair (Sonnet 5.5 vs
+     Haiku 5.5) came first. The correct statement is "committed before any fault run or
+     reference recording, after a pilot on the S1 pair". Haiku 4.5 (S2's served model) received
+     only two behaviour probes and no pilot item. The heading is corrected in place, with a note.
+   - *Discarded runs.* The 36-run first dev pass (amendment 6) and the 7 dev runs replaced under
+     amendment 7 were deleted from disk before this review, so they cannot be committed. Their
+     cost is in the spend total: $0.2224 for the first pass with 2 Q5 diagnostics, and about
+     $0.05 for the 7 replaced runs (part of the $1.0781 dev matrix figure).
+   - *Hypothesis 1, held-out only.* H1–H5 and H7: 20/20 each; H6: 18/20 (meets the 90% bar); S2:
+     15/20 (does not). 7 of 8 held-out faults meet the bar. Two caveats on how independent that is:
+     H7 (`max_tokens` clamped) fails every check that needs a long answer (Q1–Q4, 20/20 each), so it
+     tests "long outputs break" more than Q3 specifically; and H1 ≈ D1 (tool calls), H3 ≈ D3
+     (truncation), H4 ≈ D5 (tool history) are near-siblings of dev faults. S1's 19/20 is a tuning
+     result (amendment 8), not evidence.
+   - *Manifest semantics, changed in the code after the freeze; the committed runs used the frozen
+     code.* (a) The schema says a missing `response_format` key means "no constraint", so Q3 is
+     now required when the key is absent (it was N/A); only a declared list without `json_schema`
+     makes it N/A. (b) Undeclared `tools`, `temperature`, `stop` and `max_tokens` now run as probes
+     (INFO) whenever they are not declared; before, a `tools` or `stop` key missing from a present
+     map made those tests N/A, a missing map made `stop` required, and `max_tokens` was always
+     required. (c) `fixed_sampling` no longer suppresses `seed` (the schema names
+     only temperature, top_p and top_k). (d) `chat_api: "responses"` listings are reported as
+     unsupported (qchecks 0.1 does not speak the Responses API) instead of being tested on Chat
+     Completions. (e) Anthropic thinking defaults to `adaptive` for Claude 5-generation models.
+     For the validation manifest, (a), (b), (d) and (e) change nothing, since it declares `tools`,
+     `stop`, `max_tokens` and `json_schema` and the overlay sets thinking explicitly; (c) adds an
+     undeclared `seed` probe to Q6 (2 requests, INFO only), so no committed status would differ.
+   - *Validation manifest.* Model ids are now RouterPlus marketplace ids (`claude-haiku-5-5`,
+     `claude-sonnet-5-5`, previously `anthropic/…`), and `prompt_logging` is `retained`, which is
+     what a host fronting the Anthropic API should declare. The raw run files and reference caches
+     keep the ids they were recorded with.
+   - *Names.* The threshold `q7_max_net_regressions` is renamed `q7_max_wrong_stable` (it counts
+     wrong answers on stable items, not a net figure); the value is unchanged at 1.
+   - *Tie-break simulation.* It now uses the pooled off-target FAIL rate (5/260, 1.9%) as the
+     false-alarm point estimate instead of 0/40, models `priority` (0 for lab APIs), and reports
+     open-weight models and a "lab APIs never faulty" scenario separately. See tiebreak/DESIGN.md.
+   - *Colab arm (amendment 5, not yet run).* Runs per configuration 8 → 6 in 2 interleaved rounds,
+     Q7 reference sampled 3 times, `seed` left undeclared (two batched slots), per-slot context
+     asserted, one-token GPU smoke test before trusting the prebuilt binary, install pinned to the
+     `v0.1.0` tag.
