@@ -26,7 +26,7 @@ class Endpoint:
     think_on_extra: dict = field(default_factory=dict)   # merged when a check asks for thinking
     anthropic_version: str = "2023-06-01"
     anthropic_thinking_budget: int = 1024
-    drop_sampling: bool = False      # fixed_sampling listing: never send temperature (other than 1) or top_p
+    drop_sampling: bool = False      # fixed_sampling listing: leave out temperature and top_p (not seed)
     anthropic_thinking: str = "auto"   # auto: adaptive for Claude 5-generation models, budgeted for older ones
     anthropic_json: str = "output_config"   # how json_schema is requested on Anthropic: output_config | tool
 
@@ -114,10 +114,11 @@ class ChatClient:
              response_format: dict | None = None, think: bool | None = False,
              extra: dict | None = None) -> Reply:
         """Send one request. `think=False` asks for no reasoning, `True` asks for it, `None` leaves the default."""
-        if self.ep.drop_sampling:   # the gateway drops these for fixed_sampling listings; seed is untouched
-            if temperature != 1:
-                temperature = None
-            top_p = None
+        if self.ep.drop_sampling:
+            # Schema (fixed_sampling): the provider refuses temperature other than 1, top_p and top_k, and
+            # "The gateway leaves them out on every route of the model". So qchecks leaves out temperature
+            # (even 1, as the gateway does) and top_p; seed is not on that list and is sent.
+            temperature = top_p = None
         if self.ep.dialect == "anthropic":
             url, body = self._anthropic_body(messages, tools, tool_choice, temperature, top_p, stop,
                                              max_tokens, response_format, think)
