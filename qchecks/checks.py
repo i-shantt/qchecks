@@ -188,7 +188,7 @@ def run_q1(ctx: Ctx) -> CheckResult:
            f"(at most {t['q1_max_structural_failures']} of {ITEMS['Q1']} invalid where the reference was valid); "
            f"exact name+arguments no worse "
            f"than the reference (net regressions ≤ {t['q1_max_net_regressions']}).")
-    app = {"yes": "required", "no": "n/a", "undeclared": "probe"}[L.declares("tools")]
+    app = "required" if L.declares("tools") == "yes" else "probe"
     if L.tool_calls_only:
         app = "required"
     r = CheckResult("Q1", NAMES["Q1"], NA, req, explanation=EXPLAIN["Q1"], applicability=app)
@@ -239,7 +239,7 @@ def run_q2(ctx: Ctx) -> CheckResult:
     L, t = ctx.listing, ctx.thresholds
     req = (f"The final answer uses the values returned by the tools (net regressions vs reference ≤ "
            f"{t['q2_max_net_regressions']} of {ITEMS['Q2']}).")
-    app = {"yes": "required", "no": "n/a", "undeclared": "probe"}[L.declares("tools")]
+    app = "required" if L.declares("tools") == "yes" else "probe"
     if L.tool_calls_only:
         app = "n/a"
     r = CheckResult("Q2", NAMES["Q2"], NA, req, explanation=EXPLAIN["Q2"], applicability=app)
@@ -288,7 +288,9 @@ def run_q3(ctx: Ctx) -> CheckResult:
            f"of {ITEMS['Q3']} invalid); field accuracy no worse than reference (net regressions ≤ "
            f"{t['q3_max_net_regressions']}).")
     rfs = L.response_formats()
-    app = "probe" if rfs is None else ("required" if "json_schema" in rfs else "n/a")
+    # No constraint (key absent): the gateway sends json_schema requests here, so Q3 is required.
+    # A declared list without json_schema: the gateway skips this listing for such requests (N/A).
+    app = "required" if (rfs is None or "json_schema" in rfs) else "n/a"
     if L.tool_calls_only:
         app = "n/a"
     r = CheckResult("Q3", NAMES["Q3"], NA, req, explanation=EXPLAIN["Q3"], applicability=app)
@@ -425,12 +427,14 @@ def run_q6(ctx: Ctx) -> CheckResult:
     sub: dict[str, dict] = {}
 
     def app_for(param: str) -> str:
-        d = L.declares(param)
-        return {"yes": "required", "no": "n/a", "undeclared": "probe"}[d]
+        return "required" if L.declares(param) == "yes" else "probe"
 
-    temp_app = "n/a" if L.fixed_sampling else ("n/a" if L.declares("temperature") == "no" else "required")
-    seed_app = "n/a" if L.fixed_sampling else app_for("seed")
-    stop_app = "n/a" if (L.chat_api == "responses" or L.declares("stop") == "no") else "required"
+    # fixed_sampling: the gateway leaves temperature/top_p/top_k out on every route (seed is unaffected).
+    temp_app = "n/a" if L.fixed_sampling else app_for("temperature")
+    seed_app = app_for("seed")
+    # chat_api "responses" listings are reported as unsupported by suite.run before reaching here.
+    stop_app = app_for("stop")
+    maxtok_app = app_for("max_tokens")
     prompt = rng.choice(short.Q6_CREATIVE)
     msgs = [{"role": "user", "content": prompt}]
 
@@ -462,11 +466,13 @@ def run_q6(ctx: Ctx) -> CheckResult:
     rep = c.chat([{"role": "user", "content": "Write a 300-word essay about trains."}], temperature=0,
                  max_tokens=k, think=False)
     ct = rep.completion_tokens if rep.completion_tokens is not None else len(rep.text.split())
-    sub["max_tokens"] = {"ok": rep.ok and ct <= k and rep.finish_reason == "length", "app": "required",
+    sub["max_tokens"] = {"ok": rep.ok and ct <= k and rep.finish_reason == "length", "app": maxtok_app,
                          "limit": k, "completion_tokens": ct, "finish_reason": rep.finish_reason}
     req_fail = [name for name, s in sub.items() if s["app"] == "required" and not s["ok"]]
     probe_fail = [name for name, s in sub.items() if s["app"] == "probe" and not s["ok"]]
-    r.status = ERROR if m.over() else (FAIL if req_fail else PASS)
+    any_required = any(s["app"] == "required" for s in sub.values())
+    r.applicability = "required" if any_required else "probe"
+    r.status = ERROR if m.over() else (FAIL if req_fail else PASS if any_required else INFO)
     r.metrics = {"subtests": sub, "failed": req_fail, "probe_failed": probe_fail}
     skipped = [x for x in ("temperature_0", "temperature_1", "seed", "stop") if x not in sub]
     r.summary = ((f"failed: {', '.join(req_fail)}" if req_fail else "all applicable sub-tests passed")
@@ -490,7 +496,7 @@ def run_q7(ctx: Ctx) -> CheckResult:
     t = ctx.thresholds
     n_easy = ITEMS["Q7"] // 2
     req = (f"On items the reference endpoint answers correctly in every reference sample: at most "
-           f"{t['q7_max_net_regressions']} wrong, and at least {t['q7_min_agreement']:.0%} right.")
+           f"{t['q7_max_wrong_stable']} wrong, and at least {t['q7_min_agreement']:.0%} right.")
     app = "required" if ctx.ref else "probe"
     r = CheckResult("Q7", NAMES["Q7"], NA, req, explanation=EXPLAIN["Q7"], applicability=app)
     rng = ctx.rng("Q7")
@@ -501,7 +507,7 @@ def run_q7(ctx: Ctx) -> CheckResult:
     reg = sum(1 for g in stable if not g["correct"])
     imp = sum(1 for g in graded if g["ref"] and not g["ref"].get("correct") and g["correct"])
     agreement = (len(stable) - reg) / len(stable) if stable else None
-    fail = bool(stable) and (agreement < t["q7_min_agreement"] or reg > t["q7_max_net_regressions"])
+    fail = bool(stable) and (agreement < t["q7_min_agreement"] or reg > t["q7_max_wrong_stable"])
     r.status = ERROR if capped else _decide(fail, app)
     r.metrics = {"n": len(graded), "correct": correct, "stable_items": len(stable) if ctx.ref else None,
                  "agreement": agreement, "regressions": reg, "improvements": imp,

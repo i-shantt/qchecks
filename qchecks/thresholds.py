@@ -33,7 +33,8 @@ T = {
     "q6_thigh_max_similarity": 0.98,      # temperature 1: not all samples (near-)identical
     # Q7 agreement
     "q7_min_agreement": 0.75,
-    "q7_max_net_regressions": 1,          # FAIL at >= 2 wrong on stable items (amendment 8; was 2)
+    "q7_max_wrong_stable": 1,             # FAIL at >= 2 wrong on stable items (amendment 8; was 2;
+                                          # named q7_max_net_regressions until the post-review rename)
     # Q8 refusal / empty / degenerate
     "q8_max_bad": 1,                      # FAIL needs >= 2 bad ...
     "q8_max_net_bad": 1,                  # ... and net bad vs reference >= 2

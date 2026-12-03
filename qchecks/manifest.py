@@ -39,16 +39,26 @@ class Listing:
     extra: dict = field(default_factory=dict)
 
     def declares(self, param: str) -> str:
-        """'yes', 'no' or 'undeclared'. RouterPlus: absent key = unsupported, once the map exists."""
+        """'yes', 'no' (map present, key absent) or 'undeclared' (no map).
+
+        RouterPlus reads an absent key as unsupported, but chat-route enforcement "will use them when
+        it ships"; until then requests carrying the parameter still reach the listing, so qchecks runs
+        undeclared parameters as probes (INFO), never as N/A and never as FAIL.
+        """
         if self.supported_parameters is None:
             return "undeclared"
         return "yes" if param in self.supported_parameters else "no"
 
     def response_formats(self) -> list[str] | None:
+        """Declared response_format types, or None when there is no constraint.
+
+        The schema: "Absent = no constraint" (the gateway routes every response_format type to this
+        listing), so an absent key, or an absent map, returns None.
+        """
         if self.supported_parameters is None:
             return None
         rf = self.supported_parameters.get("response_format")
-        return list(rf.get("values", [])) if isinstance(rf, dict) else []
+        return list(rf.get("values", [])) if isinstance(rf, dict) else None
 
     def cost_usd(self, prompt_tokens: int, completion_tokens: int) -> float | None:
         if self.prompt_usd_per_m is None or self.completion_usd_per_m is None:

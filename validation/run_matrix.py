@@ -1,6 +1,6 @@
 """Run the seeded-fault matrix against the Anthropic API through the fault proxy (amendment 4).
 
-  python validation/run_matrix.py reference [--model anthropic/claude-haiku-5-5]
+  python validation/run_matrix.py reference [--model claude-haiku-5-5]
   python validation/run_matrix.py run --split dev [--configs a,b] [--repeats 20] [--workers 6] --budget-usd 3
   python validation/run_matrix.py run --split heldout --allow-heldout ...
 

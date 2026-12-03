@@ -249,7 +249,7 @@ def test_q7_hard_pool():
 def test_q5_retries_once_on_model_refusal():
     from qchecks import suite
     man = json.loads((ROOT / "validation" / "manifest.anthropic.json").read_text())
-    L = M.listings(man, ["anthropic/claude-haiku-5-5"], base_url_override="http://h/v1",
+    L = M.listings(man, ["claude-haiku-5-5"], base_url_override="http://h/v1",
                    overlay={"*": {"context_cap": 4000}})[0]
     seen = {"probes": 0}
 
@@ -277,3 +277,18 @@ def test_q5_retries_once_on_model_refusal():
     seen["probes"] = 0
     sr = suite.run(L, only=["Q5"], client=ChatClient(L.endpoint, transport=httpx.MockTransport(make(2))))
     assert sr.results[0].status == "ERROR"
+
+
+def test_anthropic_thinking_defaults_by_generation():
+    seen = []
+
+    def handler(req):
+        seen.append(json.loads(req.content))
+        return httpx.Response(200, json={"content": [{"type": "text", "text": "1"}], "stop_reason": "end_turn",
+                                         "usage": {"input_tokens": 1, "output_tokens": 1}})
+
+    for model in ("claude-haiku-5-5", "claude-haiku-4-5"):
+        c = ChatClient(Endpoint("http://h/v1", dialect="anthropic", model=model), transport=httpx.MockTransport(handler))
+        c.chat([{"role": "user", "content": "x"}], think=True, temperature=0)
+    assert seen[0]["thinking"] == {"type": "adaptive"} and "temperature" not in seen[0]
+    assert seen[1]["thinking"]["type"] == "enabled" and seen[1]["thinking"]["budget_tokens"] == 1024

@@ -27,6 +27,8 @@ Response-side faults
   --leak-reasoning         thinking text is moved into the answer text inside <think>...</think>
   --empty-rate P           with probability P the answer text is replaced by ""
   --refusal-rate P         with probability P the answer text is replaced by a refusal
+  --seed N                 seed for those draws (default 0). The draw sequence is fixed, but which
+                           request gets which draw still depends on arrival order across parallel runs
 
 Only non-streaming POST .../messages and .../chat/completions bodies are modified; everything else
 passes through. Uses httpx for the upstream (HTTPS) and the standard library for the listener.
@@ -301,7 +303,8 @@ def build_faults(a) -> Faults:
                   truncate_mode=a.truncate_mode, drop_tool_turns=a.drop_tool_turns, serve_model=a.serve_model,
                   serve_thinking=json.loads(a.serve_thinking) if a.serve_thinking else None,
                   clamp_max_tokens=a.clamp_max_tokens, mangle_tool_args=a.mangle_tool_args,
-                  leak_reasoning=a.leak_reasoning, empty_rate=a.empty_rate, refusal_rate=a.refusal_rate)
+                  leak_reasoning=a.leak_reasoning, empty_rate=a.empty_rate, refusal_rate=a.refusal_rate,
+                  seed=a.seed)
 
 
 def parser() -> argparse.ArgumentParser:
@@ -322,6 +325,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--leak-reasoning", action="store_true")
     p.add_argument("--empty-rate", type=float, default=0.0)
     p.add_argument("--refusal-rate", type=float, default=0.0)
+    p.add_argument("--seed", type=int, default=0, help="seed for --empty-rate/--refusal-rate draws")
     return p
 
 

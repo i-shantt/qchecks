@@ -6,6 +6,7 @@ Replies are normalised into one `Reply` type so the checks never look at dialect
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -25,7 +26,8 @@ class Endpoint:
     think_on_extra: dict = field(default_factory=dict)   # merged when a check asks for thinking
     anthropic_version: str = "2023-06-01"
     anthropic_thinking_budget: int = 1024
-    drop_sampling: bool = False      # fixed_sampling listing: never send temperature/top_p/seed
+    drop_sampling: bool = False      # fixed_sampling listing: never send temperature (other than 1) or top_p
+    anthropic_thinking: str = "auto"   # auto: adaptive for Claude 5-generation models, budgeted for older ones
     anthropic_json: str = "output_config"   # how json_schema is requested on Anthropic: output_config | tool
 
 
@@ -112,8 +114,10 @@ class ChatClient:
              response_format: dict | None = None, think: bool | None = False,
              extra: dict | None = None) -> Reply:
         """Send one request. `think=False` asks for no reasoning, `True` asks for it, `None` leaves the default."""
-        if self.ep.drop_sampling:   # as RouterPlus does for fixed_sampling listings
-            temperature = top_p = seed = None
+        if self.ep.drop_sampling:   # the gateway drops these for fixed_sampling listings; seed is untouched
+            if temperature != 1:
+                temperature = None
+            top_p = None
         if self.ep.dialect == "anthropic":
             url, body = self._anthropic_body(messages, tools, tool_choice, temperature, top_p, stop,
                                              max_tokens, response_format, think)
@@ -225,8 +229,14 @@ class ChatClient:
         if stop:
             body["stop_sequences"] = stop
         if think is True:
-            body["thinking"] = {"type": "enabled", "budget_tokens": self.ep.anthropic_thinking_budget}
-            body["max_tokens"] = max(body["max_tokens"], self.ep.anthropic_thinking_budget + 256)
+            mode = self.ep.anthropic_thinking
+            if mode == "auto":   # budget_tokens returns 400 on Claude 5-generation models
+                mode = "enabled" if re.search(r"-(3|4)(-|$)", self.ep.model) else "adaptive"
+            if mode == "adaptive":
+                body["thinking"] = {"type": "adaptive"}
+            else:
+                body["thinking"] = {"type": "enabled", "budget_tokens": self.ep.anthropic_thinking_budget}
+                body["max_tokens"] = max(body["max_tokens"], self.ep.anthropic_thinking_budget + 256)
         return self.ep.base_url.rstrip("/") + "/messages", body
 
     def _parse_anthropic(self, data: dict) -> Reply:

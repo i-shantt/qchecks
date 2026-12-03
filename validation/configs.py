@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-HAIKU = "anthropic/claude-haiku-5-5"
-SONNET = "anthropic/claude-sonnet-5-5"
+HAIKU = "claude-haiku-5-5"
+SONNET = "claude-sonnet-5-5"
 
 # Reference caches, recorded once by `run_matrix.py reference`.
 REFS = {HAIKU: "results/reference.haiku-5-5.json", SONNET: "results/reference.sonnet-5-5.q7.json"}

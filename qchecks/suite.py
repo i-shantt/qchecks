@@ -64,6 +64,18 @@ def run(listing: Listing, *, run_seed: int = 0, ref: dict | None = None, only: l
     sr = SuiteResult(listing.provider_id, listing.model_id, run_seed,
                      _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"))
     t0 = time.monotonic()
+    if listing.chat_api == "responses":
+        # RouterPlus calls these listings on the provider's Responses API (POST /responses). qchecks 0.1
+        # speaks Chat Completions and Anthropic Messages only, so it reports the listing as unsupported
+        # instead of testing a route the gateway never uses.
+        for cid in only or ALL:
+            sr.results.append(C.CheckResult(cid, C.NAMES[cid], C.ERROR, "", applicability="n/a",
+                                            summary="unsupported: chat_api \"responses\" (qchecks 0.1 does not "
+                                                    "speak the Responses API)"))
+        sr.seconds = time.monotonic() - t0
+        if own:
+            client.close()
+        return sr
     try:
         for cid in only or ALL:
             try:

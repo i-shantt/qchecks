@@ -1,5 +1,5 @@
 {
-  "anthropic/claude-haiku-5-5": {
+  "claude-haiku-5-5": {
     "think_off_extra": {
       "thinking": {
         "type": "disabled"
@@ -14,7 +14,7 @@
     "reasoning": true,
     "context_cap": 32768
   },
-  "anthropic/claude-sonnet-5-5": {
+  "claude-sonnet-5-5": {
     "think_off_extra": {
       "thinking": {
         "type": "between_tools"

@@ -83,24 +83,49 @@ def test_reasoning_leak_fails_q4(ref):
     assert statuses(sr)["Q4"] == "FAIL"
 
 
-def test_undeclared_parameters_are_probes_not_failures(ref):
+def test_no_parameter_map_makes_q6_and_tools_probes(ref):
+    """No supported_parameters map: tools and sampling checks are probes (INFO), never FAIL."""
     man = json.loads(json.dumps(MANIFEST))
     del man["models"][0]["supported_parameters"]
-    sr = run(Oracle(faults=Faults(drop_params=["response_format", "seed"])), ref, manifest=man)
+    sr = run(Oracle(faults=Faults(drop_params=["stop", "max_tokens", "seed", "temperature"],
+                                  tool_calls_as_text=True)), ref, manifest=man)
     st = statuses(sr)
-    assert st["Q3"] == "INFO"            # would fail, but json_schema is not declared
-    assert st["Q6"] == "PASS"            # seed is only probed
+    assert st["Q1"] == "INFO" and st["Q6"] == "INFO"
     q6 = next(r for r in sr.results if r.id == "Q6")
-    assert "seed" in q6.metrics["probe_failed"]
+    assert {"stop", "max_tokens", "seed"} <= set(q6.metrics["probe_failed"]) and not q6.metrics["failed"]
 
 
-def test_fixed_sampling_skips_temperature_and_seed(ref):
+def test_response_format_absent_means_no_constraint(ref):
+    """Schema: response_format "Absent = no constraint", so the gateway sends json_schema requests here
+    and Q3 is required; a declared list without json_schema makes Q3 N/A."""
+    man = json.loads(json.dumps(MANIFEST))
+    del man["models"][0]["supported_parameters"]["response_format"]
+    assert statuses(run(Oracle(faults=Faults(drop_params=["response_format"])), ref, manifest=man))["Q3"] == "FAIL"
+    man["models"][0]["supported_parameters"]["response_format"] = {"type": "enum", "values": ["text"]}
+    assert statuses(run(Oracle(), ref, manifest=man))["Q3"] == "N/A"
+
+
+def test_declared_tools_absent_key_is_probe(ref):
+    man = json.loads(json.dumps(MANIFEST))
+    del man["models"][0]["supported_parameters"]["tools"]
+    st = statuses(run(Oracle(faults=Faults(tool_calls_as_text=True)), ref, manifest=man))
+    assert st["Q1"] == "INFO"
+
+
+def test_fixed_sampling_skips_temperature_not_seed(ref):
     man = json.loads(json.dumps(MANIFEST))
     man["models"][0]["fixed_sampling"] = True
-    sr = run(Oracle(faults=Faults(drop_params=["temperature", "seed"])), ref, manifest=man)
+    sr = run(Oracle(faults=Faults(drop_params=["temperature"])), ref, manifest=man)
     q6 = next(r for r in sr.results if r.id == "Q6")
     assert q6.status == "PASS"
-    assert "temperature_0" not in q6.metrics["subtests"] and "seed" not in q6.metrics["subtests"]
+    assert "temperature_0" not in q6.metrics["subtests"] and q6.metrics["subtests"]["seed"]["ok"]
+
+
+def test_responses_chat_api_is_reported_unsupported(ref):
+    man = json.loads(json.dumps(MANIFEST))
+    man["models"][0]["chat_api"] = "responses"
+    sr = run(Oracle(), ref, manifest=man)
+    assert sr.verdict == "INCOMPLETE" and all("unsupported" in r.summary for r in sr.results)
 
 
 def test_without_reference_q7_is_info(ref):

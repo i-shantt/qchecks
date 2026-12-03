@@ -1,6 +1,6 @@
 """Re-derive Q7 status (and the suite verdict) of recorded dev runs under the frozen Q7 threshold.
 
-Amendment 8 changed q7_max_net_regressions from 2 to 1 after the dev runs. Q7's decision depends only
+Amendment 8 changed q7_max_wrong_stable from 2 to 1 after the dev runs. Q7's decision depends only
 on its recorded metrics (wrong answers and agreement on stable items), so no request is re-sent.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ for p in sorted((HERE / "results" / "raw").glob("*.jsonl")):
                 continue
             m = c["metrics"]
             fail = bool(m.get("stable_items")) and (m["agreement"] < T["q7_min_agreement"]
-                                                   or m["regressions"] > T["q7_max_net_regressions"])
+                                                   or m["regressions"] > T["q7_max_wrong_stable"])
             new = "FAIL" if fail else "PASS"
             if new != c["status"]:
                 c["status"] = new
