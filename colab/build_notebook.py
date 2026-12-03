@@ -19,7 +19,8 @@ def code(s):
 md("""
 # qchecks: real-model fault arm (Google Colab)
 
-**Expected runtime: about 70–90 minutes on a free Colab T4 GPU** (add 10–20 minutes if the prebuilt llama.cpp
+**Expected runtime: about 90 minutes on a free Colab T4 GPU** (measured on 2026-12-02: about 25 minutes of setup,
+downloads and the F16 reference, then about 65 minutes for the matrix; add 10–20 minutes if the prebuilt llama.cpp
 binary cannot run on this VM and the notebook builds it from source).
 Set *Runtime → Change runtime type → T4 GPU* before running, then *Runtime → Run all*.
 
@@ -32,13 +33,15 @@ Set *Runtime → Change runtime type → T4 GPU* before running, then *Runtime �
   for the paired checks (Q1, Q2, Q3, Q7, Q8).
 - **Output.** `qchecks_colab_results.json` (every run plus the summary) and `qchecks_colab_results.md` (a table with
   Wilson 95% intervals), offered for download at the end and also zipped with the logs.
-- **Time budget.** Rough budget: setup and downloads 10–15 min, F16 reference (Q7 items sampled 3 times) 10–15 min,
-  then about 1 minute per run with 2 runs in parallel: 7 configurations × 6 runs ≈ 45 min. No new run starts after
+- **Time budget.** Measured: setup and downloads about 15 min, F16 reference (Q7 items sampled 3 times) about 10 min,
+  then a median of about 2 minutes per run with 2 runs in parallel, plus one server start per configuration per
+  round: 7 configurations × 6 runs ≈ 65 min. No new run starts after
   `TIME_BUDGET_MIN` minutes. Configurations are interleaved in `ROUNDS` rounds, so a cut-off removes runs from every
   configuration rather than whole configurations. Runs are appended to a file as they finish; re-running the matrix
   cell after a disconnect resumes where it stopped.
 
-This is amendment 5 in `HYPOTHESES.md`. Thresholds are the package's frozen ones; nothing is tuned here.
+This is amendment 5 in `HYPOTHESES.md` (first run and its results: amendment 10). Thresholds are the package's
+frozen ones for the tag in `REPO_REF`; nothing is tuned here.
 """)
 
 code('''
@@ -48,11 +51,11 @@ NOTEBOOK_START = time.time()
 
 QCHECKS_SOURCE = "git"          # "git": pip install from GitHub; "upload": upload a .whl or a .zip of the repo
 REPO_URL = "https://github.com/i-shantt/qchecks"   # edit if the repository has another name
-REPO_REF = "v0.1.0"               # the tag that carries the frozen thresholds
+REPO_REF = "v0.1.1"               # v0.1.1: Q6 tolerates batched temperature-0 divergence; "v0.1.0" re-scores as first run
 REPEATS = 6                     # runs per configuration (seeds 3000, 3001, ...)
 ROUNDS = 2                      # interleave configurations in this many rounds
 Q7_SAMPLES = 3                  # reference samples per Q7 item (2-slot llama.cpp at temperature 0 is not bit-deterministic)
-TIME_BUDGET_MIN = 85            # no new run starts after this many minutes from the top of the notebook
+TIME_BUDGET_MIN = 100           # no new run starts after this many minutes from the top of the notebook
 WORKERS = 2                     # concurrent suite runs = llama-server parallel slots
 CTX_DECLARED = 16384            # the listing's declared context_length (per slot on the server)
 DRY_RUN = False                 # True: no GPU, no downloads; serves a mock endpoint (for testing the notebook)

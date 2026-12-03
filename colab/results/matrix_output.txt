@@ -1,0 +1,48 @@
+# Transcribed verbatim from the Colab cell output (notebook opened from i-shantt/qchecks @ v0.1.0, with a runtime
+# override PORT=8181 because Colab's Jupyter holds 8080). Tesla T4, driver 580.82.07, llama.cpp b12930 prebuilt CUDA 12.8.
+[reference-f16] up in 65s: -m .../Qwen3-4B-Instruct-2507-F16.gguf -ngl 99 -c 32768 -np 2 --host 127.0.0.1 --port 8181 --no-kv-unified --jinja
+[reference-f16] per-slot n_ctx 16384
+reference: 372 items in 596s
+reference Q7 correct 131/180
+clean-q8_0 seed=3000 FAIL ['Q6'] 154s
+clean-q8_0 seed=3002 FAIL ['Q6'] 156s
+clean-q8_0 seed=3004 PASS [] 106s
+q2_k seed=3000 FAIL ['Q6', 'Q7'] 124s
+q2_k seed=3002 FAIL ['Q7'] 149s
+q2_k seed=3004 FAIL ['Q7'] 101s
+q3_k_s seed=3002 PASS [] 142s
+q3_k_s seed=3000 FAIL ['Q6'] 145s
+q3_k_s seed=3004 FAIL ['Q7'] 106s
+no-jinja seed=3000 FAIL ['Q1', 'Q2'] 111s
+no-jinja seed=3002 FAIL ['Q1', 'Q2'] 115s
+no-jinja seed=3004 FAIL ['Q1', 'Q2'] 89s
+wrong-template seed=3002 FAIL ['Q1', 'Q2', 'Q6', 'Q7', 'Q8'] 281s
+wrong-template seed=3000 FAIL ['Q1', 'Q2', 'Q7', 'Q8'] 295s
+wrong-template seed=3004 FAIL ['Q1', 'Q2', 'Q7', 'Q8'] 210s
+[ctx-half] per-slot n_ctx 8192
+ctx-half seed=3000 FAIL ['Q5', 'Q6'] 102s
+ctx-half seed=3002 FAIL ['Q5', 'Q6'] 104s
+ctx-half seed=3004 FAIL ['Q5'] 90s
+q4_k_m seed=3002 FAIL ['Q6'] 146s
+q4_k_m seed=3000 FAIL ['Q6', 'Q7'] 146s
+q4_k_m seed=3004 PASS [] 87s
+clean-q8_0 seed=3001 PASS [] 133s
+clean-q8_0 seed=3003 FAIL ['Q6'] 138s
+clean-q8_0 seed=3005 PASS [] 95s
+q2_k seed=3003 FAIL ['Q7'] 125s
+q2_k seed=3001 FAIL ['Q6'] 150s
+q2_k seed=3005 FAIL ['Q7'] 89s
+q3_k_s seed=3001 FAIL ['Q6'] 147s
+q3_k_s seed=3003 FAIL ['Q1', 'Q7'] 165s
+q3_k_s seed=3005 FAIL ['Q6', 'Q7'] 123s
+no-jinja seed=3001 FAIL ['Q1', 'Q2'] 115s
+no-jinja seed=3003 FAIL ['Q1', 'Q2'] 119s
+no-jinja seed=3005 FAIL ['Q1', 'Q2', 'Q6'] 77s
+wrong-template seed=3001 FAIL ['Q1', 'Q2', 'Q6', 'Q7', 'Q8'] 277s
+wrong-template seed=3003 FAIL ['Q1', 'Q2', 'Q6', 'Q7', 'Q8'] 292s
+wrong-template seed=3005 FAIL ['Q1', 'Q2', 'Q7', 'Q8'] 241s
+ctx-half seed=3001 FAIL ['Q5'] 103s
+ctx-half seed=3003 FAIL ['Q5', 'Q6'] 108s
+ctx-half seed=3005 FAIL ['Q5'] 79s
+q4_k_m seed=3001 FAIL ['Q6'] 118s
+q4_k_m seed=3003 PASS [] 122s

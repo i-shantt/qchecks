@@ -1,0 +1,153 @@
+{
+ "note": "exploratory; the v0.1.1 rule was designed on these runs",
+ "thresholds": {
+  "q6_t0_similarity": 0.9,
+  "q6_t0_min_pairs": 2,
+  "q6_t0_rule": "relative",
+  "q6_t0_margin": 0.25,
+  "q6_seed_similarity": 0.98,
+  "q6_thigh_max_similarity": 0.98
+ },
+ "rows": [
+  {
+   "config": "clean-q8_0",
+   "n": 6,
+   "v0.1.0": {
+    "q6_fail": 3,
+    "suite_fail": 3,
+    "suite_ci": [
+     0.18761630498040816,
+     0.8123836950195918
+    ]
+   },
+   "v0.1.1": {
+    "q6_fail": 0,
+    "suite_fail": 0,
+    "suite_ci": [
+     0.0,
+     0.39033429165637346
+    ]
+   }
+  },
+  {
+   "config": "q2_k",
+   "n": 6,
+   "v0.1.0": {
+    "q6_fail": 2,
+    "suite_fail": 6,
+    "suite_ci": [
+     0.6096657083436265,
+     1.0
+    ]
+   },
+   "v0.1.1": {
+    "q6_fail": 0,
+    "suite_fail": 5,
+    "suite_ci": [
+     0.4364971749742326,
+     0.969946630588185
+    ]
+   }
+  },
+  {
+   "config": "q3_k_s",
+   "n": 6,
+   "v0.1.0": {
+    "q6_fail": 3,
+    "suite_fail": 5,
+    "suite_ci": [
+     0.4364971749742326,
+     0.969946630588185
+    ]
+   },
+   "v0.1.1": {
+    "q6_fail": 0,
+    "suite_fail": 3,
+    "suite_ci": [
+     0.18761630498040816,
+     0.8123836950195918
+    ]
+   }
+  },
+  {
+   "config": "no-jinja",
+   "n": 6,
+   "v0.1.0": {
+    "q6_fail": 1,
+    "suite_fail": 6,
+    "suite_ci": [
+     0.6096657083436265,
+     1.0
+    ]
+   },
+   "v0.1.1": {
+    "q6_fail": 0,
+    "suite_fail": 6,
+    "suite_ci": [
+     0.6096657083436265,
+     1.0
+    ]
+   }
+  },
+  {
+   "config": "wrong-template",
+   "n": 6,
+   "v0.1.0": {
+    "q6_fail": 3,
+    "suite_fail": 6,
+    "suite_ci": [
+     0.6096657083436265,
+     1.0
+    ]
+   },
+   "v0.1.1": {
+    "q6_fail": 0,
+    "suite_fail": 6,
+    "suite_ci": [
+     0.6096657083436265,
+     1.0
+    ]
+   }
+  },
+  {
+   "config": "ctx-half",
+   "n": 6,
+   "v0.1.0": {
+    "q6_fail": 3,
+    "suite_fail": 6,
+    "suite_ci": [
+     0.6096657083436265,
+     1.0
+    ]
+   },
+   "v0.1.1": {
+    "q6_fail": 0,
+    "suite_fail": 6,
+    "suite_ci": [
+     0.6096657083436265,
+     1.0
+    ]
+   }
+  },
+  {
+   "config": "q4_k_m",
+   "n": 6,
+   "v0.1.0": {
+    "q6_fail": 3,
+    "suite_fail": 3,
+    "suite_ci": [
+     0.18761630498040816,
+     0.8123836950195918
+    ]
+   },
+   "v0.1.1": {
+    "q6_fail": 0,
+    "suite_fail": 1,
+    "suite_ci": [
+     0.030053369411815023,
+     0.5635028250257673
+    ]
+   }
+  }
+ ]
+}
