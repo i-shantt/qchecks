@@ -1,36 +1,145 @@
 {
  "ties": {
-  "multi_provider_text_models": 56,
-  "models_with_any_price_tie": 35,
-  "models_whose_cheapest_price_is_tied": 25,
-  "largest_tie_group": 6,
-  "cheapest_tie_group_sizes": [
-   3,
-   3,
-   3,
-   3,
-   3,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2
-  ]
+  "all": {
+   "models": 56,
+   "cheapest_price_tied": 25,
+   "any_price_tie": 35,
+   "cheapest_tie_includes_lab_api": 13,
+   "cheapest_tie_group_sizes": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "cheapest_tied_models": [
+    "amazon/ergo-1.0",
+    "claude-fable-5",
+    "claude-haiku-4-5",
+    "claude-opus-4-7",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-opus-5-5",
+    "claude-sonnet-4-6",
+    "claude-sonnet-5-5",
+    "deepseek/deepseek-v3.2",
+    "google/gemini-2.5-flash",
+    "google/gemini-2.5-pro",
+    "google/gemini-3.1-flash-lite",
+    "google/gemini-3.5-flash",
+    "gpt-4.1-mini",
+    "gpt-4o",
+    "gpt-4o-mini",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "gpt-6-luna",
+    "inclusionai/ling-3.0-flash",
+    "meta/muse-spark-open",
+    "xiaomi/mimo-v2.6-flash"
+   ]
+  },
+  "open": {
+   "models": 31,
+   "cheapest_price_tied": 3,
+   "any_price_tie": 13,
+   "cheapest_tie_includes_lab_api": 0,
+   "cheapest_tie_group_sizes": [
+    3,
+    2,
+    2
+   ],
+   "cheapest_tied_models": [
+    "amazon/ergo-1.0",
+    "deepseek/deepseek-v3.2",
+    "xiaomi/mimo-v2.6-flash"
+   ]
+  },
+  "proprietary": {
+   "models": 21,
+   "cheapest_price_tied": 20,
+   "any_price_tie": 20,
+   "cheapest_tie_includes_lab_api": 13,
+   "cheapest_tie_group_sizes": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "cheapest_tied_models": [
+    "claude-fable-5",
+    "claude-haiku-4-5",
+    "claude-opus-4-7",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-opus-5-5",
+    "claude-sonnet-4-6",
+    "claude-sonnet-5-5",
+    "google/gemini-2.5-flash",
+    "google/gemini-2.5-pro",
+    "google/gemini-3.1-flash-lite",
+    "google/gemini-3.5-flash",
+    "gpt-4.1-mini",
+    "gpt-4o",
+    "gpt-4o-mini",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "gpt-6-luna"
+   ]
+  },
+  "unknown": {
+   "models": 4,
+   "cheapest_price_tied": 2,
+   "any_price_tie": 2,
+   "cheapest_tie_includes_lab_api": 0,
+   "cheapest_tie_group_sizes": [
+    2,
+    2
+   ],
+   "cheapest_tied_models": [
+    "inclusionai/ling-3.0-flash",
+    "meta/muse-spark-open"
+   ]
+  }
  },
  "rates": {
   "detection": {
@@ -50,59 +159,196 @@
    "H7-max-tokens-clamped": 1.0,
    "S2-sonnet-served-haiku45": 0.75
   },
-  "false_alarm": 0.0,
-  "false_alarm_k": 0,
-  "false_alarm_n": 40,
-  "false_alarm_upper95": 0.08762453925039232,
+  "false_alarm": 0.019230769230769232,
+  "false_alarm_definition": "runs with a Q7 or Q8 FAIL, over Haiku full-suite configurations whose fault targets neither check: clean, D1-tools-as-text, D2-stop-maxtok-ignored, D3-ctx-trunc-head, D4-reasoning-leak, D5-tool-turns-dropped, ctl-haiku-heldout, H1-tool-args-mangled, H2-reasoning-stripped, H3-ctx-trunc-middle, H4-tool-results-blanked, H5-response-format-ignored, H7-max-tokens-clamped",
+  "false_alarm_k": 5,
+  "false_alarm_n": 260,
+  "false_alarm_upper95": 0.04422038186765602,
+  "clean_suite_fail_k": 0,
+  "clean_suite_fail_n": 40,
+  "clean_upper95": 0.08762453925039232,
   "source": "validation/results/summary.json"
  },
- "policies": [
-  {
-   "fault_prior": 0.05,
-   "first_route_faulty": {
-    "documented": 0.05052232142857143,
-    "tiebreak": 0.02953125,
-    "gate": 0.0025089285714285712
-   },
-   "mean_first_route_price_vs_documented": {
-    "documented": 1.0,
-    "tiebreak": 1.0,
-    "gate": 1.0121325335314875
+ "scenarios": {
+  "open_weight": {
+   "models": 31,
+   "policies": [
+    {
+     "fault_prior": 0.05,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.05056451612903226,
+      "tiebreak": 0.04595161290322581,
+      "gate": 0.0021854838709677417
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.023566189019716
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.0
+    },
+    {
+     "fault_prior": 0.1,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.09986290322580645,
+      "tiebreak": 0.09133064516129032,
+      "gate": 0.0054919354838709675
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.0425262207182922
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.0
+    },
+    {
+     "fault_prior": 0.2,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.19970967741935483,
+      "tiebreak": 0.184,
+      "gate": 0.018508064516129033
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.0838555979973175
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.0
+    }
+   ],
+   "stability": {
+    "at_point_estimate": {
+     "single": 0.0034516129032258064,
+     "two_of_three": 0.00018548387096774192
+    },
+    "at_upper95": {
+     "single": 0.00817741935483871,
+     "two_of_three": 0.0010241935483870969
+    }
    }
   },
-  {
-   "fault_prior": 0.1,
-   "first_route_faulty": {
-    "documented": 0.09953125,
-    "tiebreak": 0.05991071428571428,
-    "gate": 0.007571428571428572
-   },
-   "mean_first_route_price_vs_documented": {
-    "documented": 1.0,
-    "tiebreak": 1.0,
-    "gate": 1.025378985017193
+  "all_labs_clean": {
+   "models": 56,
+   "policies": [
+    {
+     "fault_prior": 0.05,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.03879017857142857,
+      "tiebreak": 0.028919642857142856,
+      "gate": 0.0020535714285714285
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.0172326811283567
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.004138392857142857
+    },
+    {
+     "fault_prior": 0.1,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.07642410714285715,
+      "tiebreak": 0.057566964285714284,
+      "gate": 0.006071428571428571
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.0291648401778353
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.004044642857142857
+    },
+    {
+     "fault_prior": 0.2,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.1533482142857143,
+      "tiebreak": 0.12022321428571428,
+      "gate": 0.019955357142857143
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.0574264574510264
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.0040267857142857145
+    }
+   ],
+   "stability": {
+    "at_point_estimate": {
+     "single": 0.016236607142857143,
+     "two_of_three": 0.0010223214285714286
+    },
+    "at_upper95": {
+     "single": 0.03595982142857143,
+     "two_of_three": 0.005084821428571429
+    }
    }
   },
-  {
-   "fault_prior": 0.2,
-   "first_route_faulty": {
-    "documented": 0.1996294642857143,
-    "tiebreak": 0.1271607142857143,
-    "gate": 0.027477678571428573
-   },
-   "mean_first_route_price_vs_documented": {
-    "documented": 1.0,
-    "tiebreak": 1.0,
-    "gate": 1.0519129658305018
+  "all_naive": {
+   "models": 56,
+   "policies": [
+    {
+     "fault_prior": 0.05,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.05052232142857143,
+      "tiebreak": 0.02989732142857143,
+      "gate": 0.0030535714285714285
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.016950311602026
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.014772321428571428
+    },
+    {
+     "fault_prior": 0.1,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.09953125,
+      "tiebreak": 0.060504464285714286,
+      "gate": 0.008540178571428572
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.030254289773035
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.02404017857142857
+    },
+    {
+     "fault_prior": 0.2,
+     "false_alarm": 0.019230769230769232,
+     "first_route_faulty": {
+      "documented": 0.1996294642857143,
+      "tiebreak": 0.12841517857142856,
+      "gate": 0.029379464285714287
+     },
+     "mean_first_route_price_vs_documented": {
+      "documented": 1.0,
+      "tiebreak": 1.0,
+      "gate": 1.056445461558023
+     },
+     "lab_first_route_demoted_by_tiebreak": 0.04057142857142857
+    }
+   ],
+   "stability": {
+    "at_point_estimate": {
+     "single": 0.016236607142857143,
+     "two_of_three": 0.0010223214285714286
+    },
+    "at_upper95": {
+     "single": 0.03595982142857143,
+     "two_of_three": 0.005084821428571429
+    }
    }
   }
- ],
- "rank_flip_rate_all_clean": {
-  "single": 0.0,
-  "two_of_three": 0.0
- },
- "rank_flip_rate_all_clean_at_upper95": {
-  "single": 0.06721875,
-  "two_of_three": 0.018683035714285715
  }
 }

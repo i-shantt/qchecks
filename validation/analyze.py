@@ -51,6 +51,25 @@ def main() -> None:
             "median_requests": statistics.median(r["requests"] for r in runs),
         }
         rows.append(cfg)
+    # Off-target FAILs: Q7 or Q8 failing in Haiku full-suite configurations whose fault targets neither
+    # (used as the false-alarm point estimate in tiebreak/simulate.py).
+    ot_cfgs = [c.name for c in CONFIGS if c.only is None and not set(c.predicted) & {"Q7", "Q8"}
+               and c.name not in ("D6-empty-25", "H6-refusal-25")]
+    ot_runs = ot_fails = 0
+    detail = {}
+    for name in ot_cfgs:
+        p = RAW / f"{name}.jsonl"
+        if not p.exists():
+            continue
+        runs = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+        f = sum(1 for r in runs if any(c["id"] in ("Q7", "Q8") and c["status"] == "FAIL" for c in r["checks"]))
+        ot_runs += len(runs)
+        ot_fails += f
+        if f:
+            detail[name] = f
+    out["off_target"] = {"definition": "runs with a Q7 or Q8 FAIL, over Haiku full-suite configurations whose "
+                                       "fault targets neither check: " + ", ".join(ot_cfgs),
+                         "fails": ot_fails, "runs": ot_runs, "by_config": detail}
     (HERE / "results" / "summary.json").write_text(json.dumps(out, indent=1))
 
     lines = ["| Config | Split | Fault | " + " | ".join(CHECKS) + " | Suite FAIL | Predicted check caught |",

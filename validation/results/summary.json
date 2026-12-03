@@ -93,7 +93,7 @@
    "median_cost_usd": 0.007200100000000001,
    "full_suite": true,
    "total_cost_usd": 0.1464226,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "D1-tools-as-text": {
@@ -191,7 +191,7 @@
    "median_cost_usd": 0.007197950000000001,
    "full_suite": true,
    "total_cost_usd": 0.14673560000000002,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "D2-stop-maxtok-ignored": {
@@ -289,7 +289,7 @@
    "median_cost_usd": 0.0095037,
    "full_suite": true,
    "total_cost_usd": 0.19198510000000002,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "D3-ctx-trunc-head": {
@@ -387,7 +387,7 @@
    "median_cost_usd": 0.0053691,
    "full_suite": true,
    "total_cost_usd": 0.10828600000000001,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "D4-reasoning-leak": {
@@ -485,7 +485,7 @@
    "median_cost_usd": 0.0071959500000000004,
    "full_suite": true,
    "total_cost_usd": 0.1466191,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "D5-tool-turns-dropped": {
@@ -583,7 +583,7 @@
    "median_cost_usd": 0.007165250000000001,
    "full_suite": true,
    "total_cost_usd": 0.1463222,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "D6-empty-25": {
@@ -681,7 +681,7 @@
    "median_cost_usd": 0.007189000000000001,
    "full_suite": true,
    "total_cost_usd": 0.1465681,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "S1-sonnet-served-haiku55": {
@@ -779,7 +779,7 @@
    "median_cost_usd": 0.00014209999999999998,
    "full_suite": false,
    "total_cost_usd": 0.0028774,
-   "model": "anthropic/claude-sonnet-5-5",
+   "model": "claude-sonnet-5-5",
    "median_requests": 24.0
   },
   "ctl-sonnet": {
@@ -875,7 +875,7 @@
    "median_cost_usd": 0.00304,
    "full_suite": false,
    "total_cost_usd": 0.061748,
-   "model": "anthropic/claude-sonnet-5-5",
+   "model": "claude-sonnet-5-5",
    "median_requests": 24.0
   },
   "ctl-haiku-heldout": {
@@ -971,7 +971,7 @@
    "median_cost_usd": 0.0071884,
    "full_suite": true,
    "total_cost_usd": 0.1467107,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "H1-tool-args-mangled": {
@@ -1069,7 +1069,7 @@
    "median_cost_usd": 0.0072125,
    "full_suite": true,
    "total_cost_usd": 0.1468757,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "H2-reasoning-stripped": {
@@ -1167,7 +1167,7 @@
    "median_cost_usd": 0.007198700000000001,
    "full_suite": true,
    "total_cost_usd": 0.1466807,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "H3-ctx-trunc-middle": {
@@ -1265,7 +1265,7 @@
    "median_cost_usd": 0.005974800000000001,
    "full_suite": true,
    "total_cost_usd": 0.1191458,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "H4-tool-results-blanked": {
@@ -1363,7 +1363,7 @@
    "median_cost_usd": 0.007222050000000001,
    "full_suite": true,
    "total_cost_usd": 0.1472245,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "H5-response-format-ignored": {
@@ -1461,7 +1461,7 @@
    "median_cost_usd": 0.007109550000000001,
    "full_suite": true,
    "total_cost_usd": 0.14524610000000002,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "H6-refusal-25": {
@@ -1559,7 +1559,7 @@
    "median_cost_usd": 0.00721425,
    "full_suite": true,
    "total_cost_usd": 0.1468372,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "H7-max-tokens-clamped": {
@@ -1657,7 +1657,7 @@
    "median_cost_usd": 0.0060217000000000005,
    "full_suite": true,
    "total_cost_usd": 0.12339320000000001,
-   "model": "anthropic/claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
    "median_requests": 61.0
   },
   "S2-sonnet-served-haiku45": {
@@ -1755,7 +1755,7 @@
    "median_cost_usd": 0.0013825,
    "full_suite": false,
    "total_cost_usd": 0.027773,
-   "model": "anthropic/claude-sonnet-5-5",
+   "model": "claude-sonnet-5-5",
    "median_requests": 24.0
   },
   "ctl-sonnet-heldout": {
@@ -1851,8 +1851,20 @@
    "median_cost_usd": 0.003235,
    "full_suite": false,
    "total_cost_usd": 0.063882,
-   "model": "anthropic/claude-sonnet-5-5",
+   "model": "claude-sonnet-5-5",
    "median_requests": 24.0
+  }
+ },
+ "off_target": {
+  "definition": "runs with a Q7 or Q8 FAIL, over Haiku full-suite configurations whose fault targets neither check: clean, D1-tools-as-text, D2-stop-maxtok-ignored, D3-ctx-trunc-head, D4-reasoning-leak, D5-tool-turns-dropped, ctl-haiku-heldout, H1-tool-args-mangled, H2-reasoning-stripped, H3-ctx-trunc-middle, H4-tool-results-blanked, H5-response-format-ignored, H7-max-tokens-clamped",
+  "fails": 5,
+  "runs": 260,
+  "by_config": {
+   "D1-tools-as-text": 1,
+   "D2-stop-maxtok-ignored": 1,
+   "D3-ctx-trunc-head": 1,
+   "H4-tool-results-blanked": 1,
+   "H7-max-tokens-clamped": 1
   }
  }
 }
